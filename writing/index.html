@@ -103,6 +103,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
       <div class="step"><div class="num">4</div><div><b>答えの理由を1文</b><div class="en"><span class="blank">It is cheaper and healthier than eating out</span>.</div><div class="mut">外食より安くて健康的だから。</div></div></div>
       <div class="step"><div class="num pre">印</div><div><span class="printed">印刷済み</span><div class="en pre">Best wishes,</div></div></div>
     </div>
+    <div class="tip" style="margin-top:10px"><b>順番は入れかえてもOK</b><br>公式の解答例では、<b>先に相手の質問に答えて(理由もつけて)</b>から、「I have two questions.」と質問を2つ書く順番になっています。問題の指示に順番の決まりはないので、このアプリの順番でも、公式例の順番でもOK。<b>自分が書きやすい方に決めて、毎回同じ順で書く</b>のがおすすめ。</div>
     <div class="warn"><b>0点・減点にならないために</b><br>・質問は必ず<b>下線部の特徴</b>(値段・大きさ・場所・人数・種類など)を聞く。関係ない質問はダメ<br>・相手が<b>メールにもう書いていること</b>は聞かない<br>・質問は指示どおり必ず<b>2つ</b><br>・最後の相手の質問に<b>必ず答える</b>。「I think so.」だけで終わらせず、質問の文を使って答える</div>
     <h3>下線部への質問が思いつかないとき</h3>
     <div class="card">
@@ -355,7 +356,15 @@ var MAIL=[
  ['Ben','This summer, I went to [[a summer camp]] in the mountains for a week. We cooked our meals outside and watched the stars at night. I made many new friends there. Do you think children should spend more time in nature?',
   'この夏、山のサマーキャンプに1週間行ったよ。外でごはんを作って、夜は星を見たんだ。新しい友達もたくさんできたよ。子どもはもっと自然の中で過ごすべきだと思う?',
   [[1,'Your summer camp sounds wonderful. I’m sure the stars were beautiful.'],[2,'I have two questions. How many people were at the camp? How much did it cost?'],[3,'As for your question, I think children should spend more time in nature.'],[4,'They can stay healthy and learn many things there.']],
-  'サマーキャンプ、すばらしそうだね。星はきっときれいだっただろうね。質問が2つあるよ。キャンプには何人いたの? いくらかかったの? あなたの質問だけど、子どもはもっと自然の中で過ごすべきだと思うよ。自然の中なら健康でいられるし、多くのことを学べるからね。']
+  'サマーキャンプ、すばらしそうだね。星はきっときれいだっただろうね。質問が2つあるよ。キャンプには何人いたの? いくらかかったの? あなたの質問だけど、子どもはもっと自然の中で過ごすべきだと思うよ。自然の中なら健康でいられるし、多くのことを学べるからね。'],
+ ['Kate','Last Sunday, I joined [[a beach clean-up]] with people from my town. We worked in small groups and picked up a lot of plastic bottles. It was hard work, but it felt good. Do you think more students will do volunteer work in the future?',
+  '先週の日曜日、町の人たちと海岸のごみ拾いに参加したよ。小さなグループに分かれて、たくさんのペットボトルを拾ったんだ。大変だったけど、気持ちよかったよ。将来、ボランティアをする生徒は増えると思う?',
+  [[1,'That sounds like great work. The beach must be clean now.'],[2,'I have two questions. How long did the clean-up take? How many people joined it?'],[3,'As for your question, I think more students will do volunteer work.'],[4,'Many schools give students chances to help their towns.']],
+  'すばらしい活動だね。海岸はきっときれいになったね。質問が2つあるよ。ごみ拾いにはどのくらい時間がかかったの? 何人参加したの? あなたの質問だけど、ボランティアをする生徒は増えると思うよ。多くの学校が、生徒に町の役に立つ機会をくれるからね。'],
+ ['Sam','My grandmother bought [[a tablet]] last month. Now she uses it to read the news and talk with me on video calls. She says it is easy to use. Do you think more elderly people will use the Internet in the future?',
+  '先月、おばあちゃんがタブレットを買ったんだ。今はニュースを読んだり、ぼくとビデオ通話をしたりするのに使っているよ。使いやすいって言ってる。将来、インターネットを使うお年寄りは増えると思う?',
+  [[1,'That is wonderful. Video calls are a good way to stay in touch.'],[2,'I have two questions. How big is the tablet? Was it expensive?'],[3,'As for your question, I think more elderly people will use the Internet.'],[4,'It helps them shop and see a doctor without going out.']],
+  'すてきだね。ビデオ通話は連絡を取り合うのにいい方法だね。質問が2つあるよ。タブレットはどのくらいの大きさ? 高かった? あなたの質問だけど、インターネットを使うお年寄りは増えると思うよ。外出しなくても買い物や病院の相談ができるからね。']
 ];
 // OP label 1=意見・まとめ 2=理由 3=説明
 var OP=[
@@ -388,7 +397,13 @@ var OP=[
   '生徒は制服を着るべきだと思います。理由は2つあります。まず、毎朝着る服を選ばなくてすみます。時間を節約して、すぐに準備ができます。次に、制服だと全員が同じ見た目になります。その結果、生徒はファッションのことで悩まなくなります。これらの理由で、制服は良い考えです。'],
  ['Should families make time to eat dinner together?','家族は一緒に夕食を食べる時間を作るべきですか。',
   [[1,'I think families should make time to eat dinner together. I have two reasons.'],[2,'First, family members can talk about their day.'],[3,'This helps them understand each other better.'],[2,'Second, children can learn good table manners from their parents.'],[3,'These manners will be useful when they become adults.'],[1,'For these reasons, eating dinner together is important.']],
-  '家族は一緒に夕食を食べる時間を作るべきだと思います。理由は2つあります。まず、家族がその日のことを話せます。これはお互いをもっと理解するのに役立ちます。次に、子どもは親から良い食事のマナーを学べます。このマナーは大人になったときに役立ちます。これらの理由で、一緒に夕食を食べることは大切です。']
+  '家族は一緒に夕食を食べる時間を作るべきだと思います。理由は2つあります。まず、家族がその日のことを話せます。これはお互いをもっと理解するのに役立ちます。次に、子どもは親から良い食事のマナーを学べます。このマナーは大人になったときに役立ちます。これらの理由で、一緒に夕食を食べることは大切です。'],
+ ['Do you think people need a car if they live in a city?','都市に住んでいる人に車は必要だと思いますか。',
+  [[1,'I do not think people need a car if they live in a city. I have two reasons.'],[2,'First, there are many trains and buses in cities.'],[3,'People can go almost anywhere without a car.'],[2,'Second, having a car costs a lot of money.'],[3,'For example, people have to pay for gas and parking.'],[1,'For these reasons, I think city people do not need a car.']],
+  '都市に住んでいる人に車は必要ないと思います。理由は2つあります。まず、都市には電車やバスがたくさんあります。車がなくてもほとんどどこへでも行けます。次に、車を持つにはたくさんお金がかかります。例えば、ガソリン代や駐車場代を払わなければなりません。これらの理由で、都市の人に車は必要ないと思います。'],
+ ['Is it a good idea for students to study with their friends?','生徒が友達と一緒に勉強するのは良い考えですか。',
+  [[1,'I think it is a good idea for students to study with their friends. I have two reasons.'],[2,'First, they can teach each other.'],[3,'When they explain something to a friend, they understand it better.'],[2,'Second, studying together is more fun.'],[3,'As a result, they can study for a longer time.'],[1,'For these reasons, studying with friends is a good idea.']],
+  '生徒が友達と一緒に勉強するのは良い考えだと思います。理由は2つあります。まず、お互いに教え合えます。友達に何かを説明すると、自分もよりよく理解できます。次に、一緒に勉強する方が楽しいです。その結果、長い時間勉強できます。これらの理由で、友達と勉強するのは良い考えです。']
 ];
 var CHK={
  mail:['感想を2文書いた','下線部の「特徴」について質問を2つ書いた(メールに書いてあることは聞かない)','相手の最後の質問に、質問の文を使って答えた','答えの理由を書いた','40〜50語に収まっている(印刷済みの文は数えない)','文の最初は大文字、最後はピリオドか「?」'],

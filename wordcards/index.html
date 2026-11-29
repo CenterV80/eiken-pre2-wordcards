@@ -25,7 +25,8 @@ select,input[type=search]{background:var(--card);border:1px solid var(--line);bo
 .seg button[aria-pressed=true]{background:var(--ac);color:var(--aci)}
 .row{display:flex;gap:8px;margin-top:10px;align-items:center}
 .opt{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--mut);white-space:nowrap}
-.opt input{width:18px;height:18px;accent-color:var(--ac)}
+.opt input{width:22px;height:22px;accent-color:var(--ac)}
+.pastb{display:inline-block;font-size:.68rem;font-weight:700;color:var(--aci);background:var(--ac);border-radius:6px;padding:0 6px;line-height:1.6;vertical-align:middle}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
 .meta{font-size:.8rem;color:var(--mut);margin-top:6px;display:flex;justify-content:space-between}
@@ -68,9 +69,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
   <div class="row">
     <select id="cat" aria-label="分野"></select>
   </div>
-  <div class="row">
+  <div class="row" style="flex-wrap:wrap;row-gap:6px">
     <label class="opt"><input type="checkbox" id="todo">未習得のみ</label>
     <label class="opt"><input type="checkbox" id="shuf">シャッフル</label>
+    <label class="opt"><input type="checkbox" id="past">過去問に出た語</label>
     <label class="opt"><input type="checkbox" id="rev">日→英</label>
   </div>
   <div class="bar"><i id="prog"></i></div>
@@ -96,7 +98,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
   </section>
 </div>
 <script id="d" type="text/plain">#動詞
-accept|受け入れる
+accept|受け入れる|1
 achieve|達成する
 act|行動する、演じる
 add|加える
@@ -110,7 +112,7 @@ allow|許す、許可する
 announce|発表する
 annoy|いらいらさせる
 answer|答える
-apologize|謝る
+apologize|謝る|1
 appear|現れる、〜のように見える
 apply|申し込む、応用する
 appreciate|感謝する、正しく評価する
@@ -121,9 +123,9 @@ arrive|到着する
 ask|尋ねる、頼む
 attach|取り付ける、添付する
 attack|攻撃する
-attend|出席する
+attend|出席する|1
 attract|引きつける
-avoid|避ける
+avoid|避ける|1
 bake|(パンなどを)焼く
 ban|禁止する
 bark|ほえる
@@ -137,13 +139,13 @@ believe|信じる
 belong|所属する
 bend|曲げる
 bite|かむ
-blame|責める
+blame|責める|1
 bless|祝福する
 blow|吹く
 boil|沸かす、ゆでる
 book|予約する
 borrow|借りる
-bother|悩ませる、迷惑をかける
+bother|悩ませる、迷惑をかける|1
 bow|おじぎする
 break|壊す
 breathe|呼吸する
@@ -160,12 +162,12 @@ camp|キャンプする
 cancel|取り消す
 care|気にかける
 carry|運ぶ
-catch|捕まえる
+catch|捕まえる|1
 cause|引き起こす
 celebrate|祝う
 change|変える
 charge|請求する、充電する
-chase|追いかける
+chase|追いかける|1
 chat|おしゃべりする
 cheat|不正をする、だます
 check|確認する
@@ -176,21 +178,21 @@ clap|拍手する
 clean|掃除する
 climb|登る
 close|閉める
-collect|集める
+collect|集める|1
 combine|組み合わせる
 come|来る
 comfort|慰める
 communicate|意思を伝え合う
 compare|比較する
 compete|競争する
-complain|不平を言う
+complain|不平を言う|1
 complete|完成させる
 concentrate|集中する
 concern|心配させる、関係する
 confirm|確認する
 confuse|混乱させる
 congratulate|祝う
-connect|つなぐ
+connect|つなぐ|1
 consider|よく考える、みなす
 consist|成り立つ
 contact|連絡する
@@ -233,7 +235,7 @@ develop|発達させる、開発する
 die|死ぬ
 dig|掘る
 disagree|意見が合わない
-disappear|消える
+disappear|消える|1
 discover|発見する
 discuss|話し合う
 dislike|嫌う
@@ -248,17 +250,17 @@ dress|服を着せる
 drink|飲む
 drive|運転する
 drop|落とす
-dry|乾かす
+dry|乾かす|1
 earn|稼ぐ
 eat|食べる
-educate|教育する
+educate|教育する|1
 elect|選挙で選ぶ
 encourage|励ます
 end|終える
 enjoy|楽しむ
-enter|入る
+enter|入る|1
 entertain|楽しませる
-escape|逃げる
+escape|逃げる|1
 establish|設立する
 estimate|見積もる
 examine|調べる、診察する
@@ -269,10 +271,10 @@ exercise|運動する
 exist|存在する
 expand|拡大する
 expect|期待する、予想する
-experience|経験する
+experience|経験する|1
 explain|説明する
 explode|爆発する
-explore|探検する
+explore|探検する|1
 express|表現する
 fail|失敗する
 fall|落ちる
@@ -290,14 +292,14 @@ fly|飛ぶ
 fold|折りたたむ
 follow|従う、ついて行く
 forget|忘れる
-forgive|許す
+forgive|許す|1
 form|形成する
 found|設立する
 freeze|凍る
 frighten|怖がらせる
 fry|揚げる、炒める
 gain|得る
-gather|集める
+gather|集める|1
 get|得る
 give|与える
 glow|輝く
@@ -310,12 +312,12 @@ hang|掛ける
 happen|起こる
 hate|ひどく嫌う
 have|持っている
-heal|治す、癒す
+heal|治す、癒す|1
 hear|聞こえる
 heat|熱する
 help|手伝う
-hide|隠す
-hire|雇う
+hide|隠す|1
+hire|雇う|1
 hit|打つ
 hold|持つ、開催する
 hope|望む
@@ -325,11 +327,11 @@ hurry|急ぐ
 hurt|傷つける
 identify|特定する
 ignore|無視する
-imagine|想像する
-improve|改善する
+imagine|想像する|1
+improve|改善する|1
 include|含む
 increase|増える、増やす
-influence|影響を与える
+influence|影響を与える|1
 inform|知らせる
 injure|けがをさせる
 insist|主張する
@@ -383,7 +385,7 @@ matter|重要である
 mean|意味する
 measure|測る
 meet|会う
-melt|溶ける
+melt|溶ける|1
 mention|言及する
 miss|逃す、恋しく思う
 mix|混ぜる
@@ -391,7 +393,7 @@ move|動く、引っ越す
 multiply|掛ける、増やす
 name|名づける
 need|必要とする
-notice|気づく
+notice|気づく|1
 obey|従う
 observe|観察する
 obtain|得る
@@ -399,7 +401,7 @@ occur|起こる
 offer|申し出る、提供する
 open|開ける
 operate|操作する、手術する
-order|注文する、命令する
+order|注文する、命令する|1
 organize|組織する、整理する
 overcome|克服する
 owe|借りがある
@@ -410,10 +412,10 @@ park|駐車する
 participate|参加する
 pass|通る、手渡す
 pay|払う
-perform|演じる、行う
+perform|演じる、行う|1
 permit|許可する
 persuade|説得する
-pick|摘む、選ぶ
+pick|摘む、選ぶ|1
 plan|計画する
 plant|植える
 play|遊ぶ、演奏する
@@ -433,7 +435,7 @@ press|押す
 pretend|ふりをする
 prevent|防ぐ
 print|印刷する
-produce|生産する
+produce|生産する|1
 promise|約束する
 pronounce|発音する
 protect|守る
@@ -443,36 +445,36 @@ publish|出版する
 pull|引く
 punish|罰する
 purchase|購入する
-push|押す
+push|押す|1
 put|置く
-quit|やめる
+quit|やめる|1
 rain|雨が降る
 raise|上げる、育てる
 reach|着く、届く
 react|反応する
 read|読む
-realize|気づく、実現する
+realize|気づく、実現する|1
 receive|受け取る
 recognize|認識する
-recommend|勧める
+recommend|勧める|1
 record|記録する
 recover|回復する
 recycle|再利用する
-reduce|減らす
+reduce|減らす|1
 refuse|拒む
-regret|後悔する
+regret|後悔する|1
 reject|拒絶する
 relax|くつろぐ
 release|放つ、公開する
 rely|頼る
 remain|残る、〜のままである
 remember|覚えている
-remind|思い出させる
+remind|思い出させる|1
 remove|取り除く
-rent|賃借りする
-repair|修理する
+rent|賃借りする|1
+repair|修理する|1
 repeat|繰り返す
-replace|取り替える
+replace|取り替える|1
 reply|返事をする
 report|報告する
 represent|代表する、表す
@@ -483,7 +485,7 @@ research|研究する
 reserve|予約する
 respect|尊敬する
 respond|応答する
-rest|休む
+rest|休む|1
 retire|引退する
 return|戻る、返す
 reuse|再使用する
@@ -507,7 +509,7 @@ scream|悲鳴をあげる
 search|探す
 see|見る
 seem|〜のように見える
-select|選ぶ
+select|選ぶ|1
 sell|売る
 send|送る
 separate|分ける
@@ -516,7 +518,7 @@ set|置く、設定する
 settle|解決する、定住する
 shake|振る
 shape|形づくる
-share|共有する
+share|共有する|1
 shine|輝く
 shoot|撃つ
 shop|買い物をする
@@ -531,7 +533,7 @@ skate|スケートをする
 ski|スキーをする
 skip|飛ばす、抜かす
 sleep|眠る
-slide|滑る
+slide|滑る|1
 slip|滑る、滑り落ちる
 smell|においがする
 smile|ほほえむ
@@ -558,10 +560,10 @@ struggle|奮闘する
 study|勉強する
 succeed|成功する
 suffer|苦しむ
-suggest|提案する
+suggest|提案する|1
 supply|供給する
 support|支える、支持する
-suppose|思う、仮定する
+suppose|思う、仮定する|1
 surprise|驚かせる
 surround|囲む
 survive|生き残る
@@ -589,7 +591,7 @@ translate|翻訳する
 transport|輸送する
 travel|旅行する
 treat|扱う、治療する
-trust|信頼する
+trust|信頼する|1
 try|試す
 turn|回す、曲がる
 type|タイプする
@@ -608,7 +610,7 @@ wander|歩き回る
 want|欲しい
 warn|警告する
 wash|洗う
-waste|浪費する
+waste|浪費する|1
 watch|見る、見守る
 water|水をやる
 wave|手を振る
@@ -617,7 +619,7 @@ weigh|重さがある、重さを量る
 welcome|歓迎する
 win|勝つ
 wish|願う
-wonder|不思議に思う
+wonder|不思議に思う|1
 work|働く
 worry|心配する
 wrap|包む
@@ -639,8 +641,8 @@ approach|近づく
 approve|承認する
 assist|手伝う
 assume|想定する
-attempt|試みる
-award|授与する
+attempt|試みる|1
+award|授与する|1
 balance|釣り合わせる
 bathe|入浴する
 bet|賭ける
@@ -653,7 +655,7 @@ browse|閲覧する
 bump|ぶつかる
 capture|捕らえる
 challenge|挑戦する
-claim|主張する
+claim|主張する|1
 classify|分類する
 coach|指導する
 collapse|崩壊する
@@ -702,15 +704,15 @@ evaluate|評価する
 evolve|進化する
 exaggerate|誇張する
 exhibit|展示する
-export|輸出する
+export|輸出する|1
 expose|さらす
 extend|延長する
 fade|薄れる
 fasten|締める
 fetch|取ってくる
 flash|ぴかっと光る
-flood|あふれさせる、氾濫する
-focus|集中する
+flood|あふれさせる、氾濫する|1
+focus|集中する|1
 forbid|禁じる
 force|強いる
 frown|顔をしかめる
@@ -753,14 +755,14 @@ nominate|指名する
 occupy|占める
 oppose|反対する
 overlook|見落とす、見渡す
-pause|一時停止する
+pause|一時停止する|1
 perceive|気づく
 plug|プラグを差し込む
 possess|所有する
 postpone|延期する
 proceed|進む
 promote|促進する、昇進させる
-propose|提案する
+propose|提案する|1
 pursue|追求する
 qualify|資格を得る
 quote|引用する
@@ -781,7 +783,7 @@ rotate|回転する
 scatter|まき散らす
 schedule|予定する
 scold|しかる
-scratch|ひっかく
+scratch|ひっかく|1
 seek|探し求める
 sew|縫う
 shrink|縮む
@@ -791,7 +793,7 @@ snow|雪が降る
 specialize|専門とする
 squeeze|しぼる
 stretch|伸ばす
-strike|打つ
+strike|打つ|1
 submit|提出する
 substitute|代わりに用いる
 sweep|掃く
@@ -802,7 +804,7 @@ terrify|怖がらせる
 thrive|繁栄する
 tolerate|我慢する
 trace|たどる
-transfer|移す、乗り換える
+transfer|移す、乗り換える|1
 trap|閉じ込める
 tremble|震える
 unite|結合する
@@ -842,7 +844,7 @@ grind|すりつぶす
 hammer|ハンマーで打つ
 inquire|問い合わせる
 insert|挿入する
-interact|交流する、相互に作用する
+interact|交流する、相互に作用する|1
 iron|アイロンをかける
 lick|なめる
 mop|モップでふく
@@ -851,7 +853,7 @@ navigate|進路を決める、操作する
 offend|怒らせる
 outline|概要を述べる
 overflow|あふれる
-paste|貼り付ける
+paste|貼り付ける|1
 peel|皮をむく
 pinch|つねる
 pop|はじける
@@ -916,7 +918,7 @@ anxious|心配して、切望して
 apparent|明らかな
 appropriate|適切な
 asleep|眠って
-available|利用できる
+available|利用できる|1
 average|平均の
 awake|目が覚めて
 aware|気づいて
@@ -934,7 +936,7 @@ blank|空白の
 blind|目の見えない
 bold|大胆な
 bored|退屈した
-boring|退屈な
+boring|退屈な|1
 brave|勇敢な
 brief|短い
 bright|明るい、頭のよい
@@ -948,7 +950,7 @@ careless|不注意な
 casual|気軽な、普段着の
 central|中心の
 certain|確かな、ある
-cheap|安い
+cheap|安い|1
 cheerful|陽気な
 chemical|化学の
 chief|主な
@@ -958,7 +960,7 @@ classical|古典の
 clear|明らかな、澄んだ
 clever|賢い
 cloudy|曇った
-cold|寒い、冷たい
+cold|寒い、冷たい|1
 colorful|色鮮やかな
 comfortable|快適な
 commercial|商業の
@@ -967,11 +969,11 @@ compact|小型の
 competitive|競争の激しい
 complex|複雑な
 complicated|複雑な
-confident|自信のある
+confident|自信のある|1
 confused|混乱した
 conscious|意識して
 constant|絶え間ない
-convenient|便利な
+convenient|便利な|1
 cool|涼しい、かっこいい
 cozy|居心地のよい
 crazy|狂った、夢中な
@@ -982,7 +984,7 @@ cruel|残酷な
 cultural|文化的な
 curious|好奇心の強い
 current|現在の
-cute|かわいい
+cute|かわいい|1
 daily|毎日の
 damp|湿った
 dangerous|危険な
@@ -1049,7 +1051,7 @@ extreme|極端な
 fair|公平な
 faithful|忠実な
 false|誤った
-familiar|よく知られた、精通した
+familiar|よく知られた、精通した|1
 famous|有名な
 fantastic|すばらしい
 far|遠い
@@ -1099,12 +1101,12 @@ grand|壮大な
 grateful|感謝している
 great|すばらしい、偉大な
 greedy|欲張りな
-guilty|有罪の、罪悪感のある
+guilty|有罪の、罪悪感のある|1
 handsome|ハンサムな
 handy|便利な
 happy|幸せな
 hard|難しい、かたい
-harmful|有害な
+harmful|有害な|1
 harsh|厳しい
 healthy|健康な
 heavy|重い
@@ -1194,13 +1196,13 @@ musical|音楽の
 mysterious|神秘的な
 narrow|狭い
 national|国の
-native|生まれた土地の、母国の
+native|生まれた土地の、母国の|1
 natural|自然の
 nearby|近くの
 neat|きちんとした
-necessary|必要な
-negative|否定的な
-nervous|緊張した
+necessary|必要な|1
+negative|否定的な|1
+nervous|緊張した|1
 new|新しい
 nice|すてきな
 noisy|うるさい
@@ -1217,7 +1219,7 @@ optional|任意の
 oral|口頭の
 ordinary|ふつうの
 organic|有機の
-original|最初の、独創的な
+original|最初の、独創的な|1
 outdoor|屋外の
 overall|全体的な
 overseas|海外の
@@ -1227,7 +1229,7 @@ particular|特定の
 past|過去の
 patient|忍耐強い
 peaceful|平和な
-perfect|完璧な
+perfect|完璧な|1
 permanent|永続的な
 personal|個人的な
 physical|身体の、物理的な
@@ -1251,7 +1253,7 @@ pretty|かわいい
 previous|前の
 primary|主要な、初等の
 private|私的な
-professional|専門的な、プロの
+professional|専門的な、プロの|1
 profitable|もうかる
 proper|適切な
 proud|誇りに思う
@@ -1265,7 +1267,7 @@ raw|生の
 ready|準備ができて
 real|本当の
 realistic|現実的な
-reasonable|道理にかなった、手ごろな
+reasonable|道理にかなった、手ごろな|1
 recent|最近の
 regular|定期的な、ふつうの
 relative|相対的な
@@ -1274,7 +1276,7 @@ reliable|信頼できる
 religious|宗教の
 remarkable|注目すべき
 remote|遠隔の、人里離れた
-responsible|責任のある
+responsible|責任のある|1
 rich|金持ちの、豊かな
 right|正しい、右の
 rough|粗い、おおよその
@@ -1299,14 +1301,14 @@ severe|厳しい
 shallow|浅い
 sharp|鋭い
 short|短い、背が低い
-shy|恥ずかしがりの
+shy|恥ずかしがりの|1
 sick|病気の
 significant|重要な、かなりの
 silent|静かな
 silly|ばかげた
 similar|似ている
-simple|簡単な、質素な
-sincere|誠実な
+simple|簡単な、質素な|1
+sincere|誠実な|1
 single|たった一つの、独身の
 slight|わずかな
 slim|ほっそりした
@@ -1336,7 +1338,7 @@ stiff|かたい、こわばった
 still|静止した
 straight|まっすぐな
 strange|奇妙な、見知らぬ
-strict|厳しい
+strict|厳しい|1
 strong|強い
 stupid|ばかな
 successful|成功した
@@ -1378,7 +1380,7 @@ unhappy|不幸な
 unique|独特な
 universal|普遍的な
 unknown|未知の
-unlikely|ありそうにない
+unlikely|ありそうにない|1
 unusual|珍しい
 urban|都会の
 urgent|緊急の
@@ -1407,7 +1409,7 @@ wild|野生の
 willing|進んで〜する
 wise|賢い
 wonderful|すばらしい
-wooden|木製の
+wooden|木製の|1
 worried|心配した
 worth|価値がある
 wrong|間違った
@@ -1473,13 +1475,13 @@ upcoming|来るべき、近く公開の
 upper|上の
 user-friendly|使いやすい
 windy|風の強い
-worldwide|世界的な
+worldwide|世界的な|1
 worthwhile|やりがいのある
 #副詞・前置詞・接続詞など
 about|約、〜について
 above|〜の上に
-abroad|海外へ
-absolutely|まったく、絶対に
+abroad|海外へ|1
+absolutely|まったく、絶対に|1
 according|(according to で)〜によれば
 accordingly|それに応じて
 across|〜を横切って
@@ -1523,14 +1525,14 @@ by|〜によって、〜のそばに
 carefully|注意深く
 certainly|確かに
 clearly|はっきりと
-closely|密接に、注意深く
+closely|密接に、注意深く|1
 commonly|一般に
 completely|完全に
 constantly|絶えず
 correctly|正しく
 currently|現在は
 definitely|確かに、絶対に
-despite|〜にもかかわらず
+despite|〜にもかかわらず|1
 directly|直接に
 down|下へ
 downstairs|階下へ
@@ -1551,12 +1553,12 @@ everywhere|どこでも
 exactly|正確に
 except|〜を除いて
 extremely|極めて
-fairly|かなり、公平に
+fairly|かなり、公平に|1
 finally|ついに
 first|最初に
 forever|永遠に
 formerly|以前は
-forward|前へ
+forward|前へ|1
 fortunately|幸運にも
 frankly|率直に言えば
 frequently|しばしば
@@ -1565,7 +1567,7 @@ further|さらに
 furthermore|さらに
 generally|一般に
 gently|優しく
-gradually|しだいに
+gradually|しだいに|1
 greatly|大いに
 hardly|ほとんど〜ない
 here|ここに
@@ -1612,7 +1614,7 @@ otherwise|さもなければ
 outdoors|屋外で
 outside|外側に
 over|〜の上に、〜を越えて
-overnight|一晩中、一夜で
+overnight|一晩中、一夜で|1
 partly|部分的に
 perhaps|ひょっとすると
 personally|個人的には
@@ -1626,14 +1628,14 @@ quickly|速く
 quietly|静かに
 quite|かなり、まったく
 rapidly|急速に
-rarely|めったに〜ない
+rarely|めったに〜ない|1
 rather|むしろ、かなり
 really|本当に
 recently|最近
 regularly|定期的に
 relatively|比較的
 seldom|めったに〜ない
-seriously|真剣に、深刻に
+seriously|真剣に、深刻に|1
 shortly|まもなく
 similarly|同様に
 simply|単に
@@ -1666,7 +1668,7 @@ toward|〜の方へ
 truly|本当に
 twice|2回、2倍
 typically|典型的に、たいてい
-unfortunately|不運にも
+unfortunately|不運にも|1
 unless|〜でない限り
 until|〜までずっと
 unlike|〜と違って
@@ -1704,7 +1706,7 @@ ideally|理想的には
 increasingly|ますます
 largely|大部分は
 literally|文字通り
-loudly|大声で
+loudly|大声で|1
 mentally|精神的に
 moreover|そのうえ
 neatly|きちんと
@@ -1722,7 +1724,7 @@ successfully|うまく
 totally|まったく
 traditionally|伝統的に
 unexpectedly|思いがけなく
-widely|広く
+widely|広く|1
 #名詞:生活・家庭・食べ物
 address|住所
 alarm|目覚まし時計、警報
@@ -1738,14 +1740,14 @@ basement|地下室
 basket|かご
 bath|風呂
 bathroom|浴室、トイレ
-battery|電池
+battery|電池|1
 bed|ベッド
 bedroom|寝室
 bell|鐘、ベル
 belt|ベルト
 bill|請求書、紙幣
 birthday|誕生日
-blanket|毛布
+blanket|毛布|1
 boot|ブーツ
 bottle|びん
 bowl|ボウル、どんぶり
@@ -1796,14 +1798,14 @@ father|父
 fence|塀、柵
 floor|床、階
 fork|フォーク
-frame|額縁、枠
+frame|額縁、枠|1
 friend|友達
 friendship|友情
 furniture|家具
 garage|車庫
 garbage|生ごみ
-garden|庭
-gate|門
+garden|庭|1
+gate|門|1
 gift|贈り物
 girl|少女
 glass|ガラス、コップ
@@ -1868,13 +1870,13 @@ pet|ペット
 photo|写真
 photograph|写真
 pillow|まくら
-plate|皿
+plate|皿|1
 pocket|ポケット
 pot|なべ、つぼ
-purse|財布、ハンドバッグ
+purse|財布、ハンドバッグ|1
 refrigerator|冷蔵庫
 ribbon|リボン
-roof|屋根
+roof|屋根|1
 room|部屋、余地
 rope|ロープ
 rubbish|ごみ
@@ -1908,7 +1910,7 @@ teenager|10代の若者
 telephone|電話
 tissue|ティッシュ
 toilet|トイレ
-tool|道具
+tool|道具|1
 toothbrush|歯ブラシ
 towel|タオル
 toy|おもちゃ
@@ -1968,7 +1970,7 @@ grain|穀物、粒
 ham|ハム
 honey|はちみつ
 ice cream|アイスクリーム
-ingredient|材料
+ingredient|材料|1
 jam|ジャム
 juice|ジュース
 lemon|レモン
@@ -1993,7 +1995,7 @@ pizza|ピザ
 pork|豚肉
 potato|じゃがいも
 pumpkin|かぼちゃ
-recipe|調理法、レシピ
+recipe|調理法、レシピ|1
 restaurant|レストラン
 rice|米、ご飯
 salad|サラダ
@@ -2029,7 +2031,7 @@ chef|シェフ
 cooking|料理
 dining|食事
 feast|ごちそう、祝宴
-leftover|残り物
+leftover|残り物|1
 lunchbox|弁当箱
 portion|一人前、部分
 alarm clock|目覚まし時計
@@ -2091,7 +2093,7 @@ achievement|達成、業績
 activity|活動
 alphabet|アルファベット
 art|芸術、美術
-assignment|課題、宿題
+assignment|課題、宿題|1
 attendance|出席
 author|著者
 biology|生物学
@@ -2099,7 +2101,7 @@ blackboard|黒板
 board|板、委員会
 bookstore|書店
 brain|脳、頭脳
-campus|キャンパス
+campus|キャンパス|1
 career|経歴、職業
 certificate|証明書
 chalk|チョーク
@@ -2123,11 +2125,11 @@ discussion|議論
 dormitory|寮
 draft|下書き
 education|教育
-effort|努力
+effort|努力|1
 elementary school|小学校
 encyclopedia|百科事典
 English|英語
-entrance|入学、入口
+entrance|入学、入口|1
 essay|作文、随筆
 exam|試験
 examination|試験
@@ -2136,7 +2138,7 @@ experiment|実験
 explanation|説明
 fact|事実
 faculty|学部、能力
-failure|失敗
+failure|失敗|1
 geography|地理
 grade|成績、学年
 graduation|卒業
@@ -2145,7 +2147,7 @@ graph|グラフ
 gym|体育館
 handwriting|筆跡
 high school|高校
-hint|ヒント
+hint|ヒント|1
 history|歴史
 idea|考え
 information|情報
@@ -2156,7 +2158,7 @@ junior high school|中学校
 kindergarten|幼稚園
 knowledge|知識
 lab|実験室
-laboratory|実験室
+laboratory|実験室|1
 language|言語
 lesson|授業、教訓
 librarian|司書
@@ -2167,7 +2169,7 @@ math|数学
 mathematics|数学
 meaning|意味
 memory|記憶、思い出
-mistake|間違い
+mistake|間違い|1
 music|音楽
 novel|小説
 paragraph|段落
@@ -2181,7 +2183,7 @@ principal|校長
 problem|問題
 professor|教授
 program|プログラム、番組
-progress|進歩
+progress|進歩|1
 project|計画、課題
 pronunciation|発音
 psychology|心理学
@@ -2197,17 +2199,17 @@ scholar|学者
 scholarship|奨学金
 school|学校
 science|科学
-score|得点
-semester|学期
+score|得点|1
+semester|学期|1
 sentence|文
-skill|技能
+skill|技能|1
 social studies|社会科
 solution|解決策、答え
 spelling|つづり
 student|学生
 subject|教科、主題
 summary|要約
-talent|才能
+talent|才能|1
 task|課題、仕事
 teacher|先生
 term|学期、用語
@@ -2256,17 +2258,17 @@ level|水準、レベル
 list|一覧表
 material|材料、資料
 method|方法
-opinion|意見
+opinion|意見|1
 passage|一節、通路
-presentation|発表
+presentation|発表|1
 proverb|ことわざ
-purpose|目的
+purpose|目的|1
 quotation|引用
 sample|見本
 section|部分、区画
 source|源、出典
-speech|演説
-statement|声明、陳述
+speech|演説|1
+statement|声明、陳述|1
 strategy|戦略
 symbol|象徴、記号
 system|体系、制度
@@ -2304,10 +2306,10 @@ clerk|店員、事務員
 client|顧客
 colleague|同僚
 committee|委員会
-community|地域社会
+community|地域社会|1
 company|会社、仲間
 competition|競争
-conference|会議
+conference|会議|1
 contract|契約
 council|議会
 country|国、田舎
@@ -2321,9 +2323,9 @@ customs|税関
 deadline|締め切り
 debt|借金
 decision|決定
-delivery|配達
+delivery|配達|1
 democracy|民主主義
-discount|割引
+discount|割引|1
 duty|義務、関税
 economy|経済
 election|選挙
@@ -2337,13 +2339,13 @@ expense|費用
 facility|施設
 factory|工場
 farm|農場
-farmer|農家
+farmer|農家|1
 fee|料金
 finance|財政
 firefighter|消防士
 freedom|自由
 fund|基金、資金
-government|政府
+government|政府|1
 growth|成長
 guard|警備員
 headquarters|本部
@@ -2364,7 +2366,7 @@ leader|指導者
 license|免許
 loan|貸付、ローン
 manager|経営者、管理者
-market|市場
+market|市場|1
 mayor|市長
 meeting|会議
 member|会員
@@ -2381,7 +2383,7 @@ officer|役人、警官
 organization|組織
 partner|仲間、共同経営者
 pension|年金
-policy|政策、方針
+policy|政策、方針|1
 politician|政治家
 politics|政治
 population|人口
@@ -2390,13 +2392,13 @@ poverty|貧困
 president|大統領、社長
 price|価格
 prison|刑務所
-product|製品
+product|製品|1
 production|生産
 profession|職業
 profit|利益
 property|財産、不動産
-quality|品質
-receipt|領収書
+quality|品質|1
+receipt|領収書|1
 receptionist|受付係
 region|地域
 reputation|評判
@@ -2407,7 +2409,7 @@ revenue|歳入、収益
 rival|競争相手
 safety|安全
 salary|給料
-sale|販売、特売
+sale|販売、特売|1
 salesperson|販売員
 secretary|秘書
 security|安全、警備
@@ -2417,10 +2419,10 @@ society|社会
 soldier|兵士
 staff|職員
 state|州、国家、状態
-statue|像
+statue|像|1
 stock|在庫、株
 supermarket|スーパーマーケット
-survey|調査
+survey|調査|1
 tax|税金
 team|チーム
 union|組合、連合
@@ -2431,15 +2433,15 @@ wealth|富
 welfare|福祉
 worker|労働者
 workplace|職場
-advantage|利点
+advantage|利点|1
 aid|援助
 ambassador|大使
 apology|謝罪
 argument|議論、口論
 battle|戦い
 benefit|利益、恩恵
-border|国境、境界
-campaign|運動、キャンペーン
+border|国境、境界|1
+campaign|運動、キャンペーン|1
 ceremony|儀式
 choice|選択
 coupon|クーポン
@@ -2523,7 +2525,7 @@ fisherman|漁師
 gardener|庭師
 hairdresser|美容師
 inspector|検査官
-instructor|指導者
+instructor|指導者|1
 interpreter|通訳者
 investor|投資家
 manufacturer|製造業者
@@ -2538,7 +2540,7 @@ proposal|提案
 publisher|出版社
 recruit|新入社員
 retailer|小売業者
-sailor|船員
+sailor|船員|1
 shift|交代勤務
 startup|新興企業
 supervisor|監督者
@@ -2548,7 +2550,7 @@ trainee|研修生
 transaction|取引
 translator|翻訳者
 vendor|販売業者
-veterinarian|獣医
+veterinarian|獣医|1
 wholesale|卸売
 workforce|労働力
 #名詞:自然・環境・動物
@@ -2573,14 +2575,14 @@ cherry blossom|桜の花
 cliff|がけ
 climate|気候
 cloud|雲
-coast|海岸
+coast|海岸|1
 coral|サンゴ
 cow|牛
 creature|生き物
-crop|作物
+crop|作物|1
 crow|カラス
 deer|シカ
-desert|砂漠
+desert|砂漠|1
 dinosaur|恐竜
 dog|犬
 dolphin|イルカ
@@ -2592,7 +2594,7 @@ earthquake|地震
 ecology|生態学
 ecosystem|生態系
 elephant|ゾウ
-environment|環境
+environment|環境|1
 extinction|絶滅
 farmland|農地
 feather|羽
@@ -2615,7 +2617,7 @@ hill|丘
 horse|馬
 hurricane|ハリケーン
 ice|氷
-insect|昆虫
+insect|昆虫|1
 island|島
 jungle|ジャングル
 lake|湖
@@ -2661,7 +2663,7 @@ shore|岸
 sky|空
 snake|ヘビ
 soil|土壌
-species|種(しゅ)
+species|種(しゅ)|1
 spider|クモ
 spring|春、泉
 squirrel|リス
@@ -2688,7 +2690,7 @@ volcano|火山
 waterfall|滝
 weather|天気
 whale|クジラ
-wildlife|野生生物
+wildlife|野生生物|1
 wind|風
 wing|翼
 winter|冬
@@ -2706,12 +2708,12 @@ chimpanzee|チンパンジー
 cloudburst|豪雨
 conservation|保護
 continent|大陸
-countryside|田舎
+countryside|田舎|1
 crab|カニ
 crocodile|ワニ
 deforestation|森林伐採
-disaster|災害
-eco-friendly|環境に優しい
+disaster|災害|1
+eco-friendly|環境に優しい|1
 emission|排出
 endangered species|絶滅危惧種
 energy|エネルギー
@@ -2762,7 +2764,7 @@ woodpecker|キツツキ
 zebra|シマウマ
 alligator|ワニ(アリゲーター)
 bat|コウモリ
-beaver|ビーバー
+beaver|ビーバー|1
 biodiversity|生物多様性
 blossoming|開花
 bud|つぼみ
@@ -2853,7 +2855,7 @@ drone|ドローン
 electricity|電気
 electron|電子
 element|要素、元素
-engine|エンジン
+engine|エンジン|1
 equation|方程式
 equipment|装備、機器
 evolution|進化
@@ -2909,7 +2911,7 @@ satellite|衛星
 scientist|科学者
 screen|画面
 sensor|センサー
-signal|信号
+signal|信号|1
 smartphone|スマートフォン
 software|ソフトウェア
 space|宇宙、空間
@@ -2927,7 +2929,7 @@ vaccine|ワクチン
 virus|ウイルス
 voltage|電圧
 volume|音量、体積
-website|ウェブサイト
+website|ウェブサイト|1
 weight|重さ
 wire|針金、電線
 X-ray|エックス線
@@ -2973,7 +2975,7 @@ nitrogen|窒素
 nuclear power|原子力
 online shopping|ネット通販
 percentage|割合
-physicist|物理学者
+physicist|物理学者|1
 pixel|画素
 plastic bag|ビニール袋
 power plant|発電所
@@ -3018,21 +3020,21 @@ length|長さ
 line|線
 number|数
 oval|楕円
-pattern|模様、型
+pattern|模様、型|1
 proportion|割合、比率
 pyramid|ピラミッド
 quantity|量
-rate|割合、速度
+rate|割合、速度|1
 ratio|比率
 rectangle|長方形
 scale|規模、目盛り
 sphere|球
-square|正方形、広場
+square|正方形、広場|1
 unit|単位
 width|幅
 #名詞:健康・体
 accident|事故
-ache|痛み
+ache|痛み|1
 allergy|アレルギー
 ambulance|救急車
 ankle|足首
@@ -3045,7 +3047,7 @@ body|体
 breath|息
 cancer|がん
 cheek|ほお
-chest|胸
+chest|胸|1
 chin|あご
 clinic|診療所
 dentist|歯医者
@@ -3086,7 +3088,7 @@ nose|鼻
 nutrition|栄養
 operation|手術、操作
 pain|痛み
-pharmacy|薬局
+pharmacy|薬局|1
 pill|錠剤
 pulse|脈
 recovery|回復
@@ -3211,7 +3213,7 @@ adventure|冒険
 airline|航空会社
 airplane|飛行機
 airport|空港
-aisle|通路
+aisle|通路|1
 arrival|到着
 attraction|呼び物、名所
 avenue|大通り
@@ -3252,7 +3254,7 @@ highway|幹線道路
 hotel|ホテル
 inn|宿屋
 itinerary|旅程
-journey|旅行
+journey|旅行|1
 landmark|目印、名所
 lane|車線、小道
 lobby|ロビー
@@ -3261,26 +3263,26 @@ map|地図
 monument|記念碑
 motorcycle|オートバイ
 museum|博物館
-palace|宮殿
+palace|宮殿|1
 parking lot|駐車場
 passenger|乗客
 passport|パスポート
 path|小道
 pedestrian|歩行者
-platform|ホーム
+platform|ホーム|1
 plaza|広場
 port|港
 post office|郵便局
 railroad|鉄道
 railway|鉄道
-reservation|予約
+reservation|予約|1
 resort|行楽地
 road|道路
 route|道筋
 seat|座席
 ship|船
 sidewalk|歩道
-sightseeing|観光
+sightseeing|観光|1
 signpost|道標
 souvenir|記念品
 station|駅
@@ -3303,7 +3305,7 @@ trail|小道、跡
 transportation|輸送、交通機関
 trip|旅行
 truck|トラック
-tunnel|トンネル
+tunnel|トンネル|1
 vacation|休暇
 view|眺め、意見
 visa|ビザ
@@ -3317,7 +3319,7 @@ check-in|搭乗・宿泊手続き
 crew|乗組員
 detour|回り道
 district|地区
-helicopter|ヘリコプター
+helicopter|ヘリコプター|1
 hostel|簡易宿泊所
 jet lag|時差ぼけ
 lighthouse|灯台
@@ -3398,7 +3400,7 @@ waiting room|待合室
 window seat|窓側の席
 youth hostel|ユースホステル
 #名詞:文化・娯楽・スポーツ
-actor|俳優
+actor|俳優|1
 actress|女優
 amusement park|遊園地
 animation|アニメーション
@@ -3416,7 +3418,7 @@ cartoon|漫画
 celebration|祝賀
 champion|優勝者
 championship|選手権
-character|登場人物、性格
+character|登場人物、性格|1
 choir|合唱団
 chorus|合唱
 cinema|映画館
@@ -3428,7 +3430,7 @@ contestant|出場者
 costume|衣装
 craft|工芸
 dancer|踊り手
-documentary|記録映画
+documentary|記録映画|1
 drama|演劇
 drum|太鼓
 entertainment|娯楽
@@ -3441,7 +3443,7 @@ fireworks|花火
 folk|民俗の人々、民謡
 football|フットボール
 game|試合、ゲーム
-gallery|美術館
+gallery|美術館|1
 golf|ゴルフ
 guitar|ギター
 gymnastics|体操
@@ -3527,7 +3529,7 @@ surfing|サーフィン
 teammate|チームメート
 theme park|テーマパーク
 track|トラック、走路
-training|訓練
+training|訓練|1
 video game|テレビゲーム
 admirer|ファン、崇拝者
 applause|拍手
@@ -3607,7 +3609,7 @@ anxiety|不安
 appearance|外見、出現
 approval|承認
 aspect|側面
-attitude|態度
+attitude|態度|1
 base|基礎
 basis|基盤、根拠
 behavior|ふるまい
@@ -3627,7 +3629,7 @@ consequence|結果
 contrast|対照
 courage|勇気
 curiosity|好奇心
-danger|危険
+danger|危険|1
 date|日付
 day|日
 death|死
@@ -3668,14 +3670,14 @@ horror|恐怖
 humor|ユーモア
 image|像、印象
 imagination|想像力
-impact|影響
+impact|影響|1
 importance|重要性
-impression|印象
+impression|印象|1
 improvement|改善
 independence|独立
 instance|例
 intention|意図
-joy|喜び
+joy|喜び|1
 kindness|親切
 loss|損失
 luck|運
@@ -3726,7 +3728,7 @@ size|大きさ
 sorrow|悲しみ
 spirit|精神
 status|地位、状況
-strength|力、強み
+strength|力、強み|1
 sympathy|同情
 temper|気性、かんしゃく
 tension|緊張
@@ -3734,7 +3736,7 @@ thought|考え
 threat|脅威
 time|時間
 truth|真実
-value|価値
+value|価値|1
 variety|多様性
 version|版
 way|道、方法
@@ -3792,32 +3794,61 @@ recognition|認識、承認
 reduction|削減
 reflection|反射、熟考
 replacement|交換、代わり
-requirement|必要条件
+requirement|必要条件|1
 response|反応、返答
 selection|選択
 shortcut|近道
 suggestion|提案
 tendency|傾向
-uncertainty|不確かさ</script>
+uncertainty|不確かさ
+#過去問に出た語(追加)
+altogether|全部で、まったく|1
+announcement|発表、アナウンス|1
+atomic|原子の|1
+audio|音声の、オーディオ|1
+boiled|ゆでた|1
+brightly|明るく|1
+cooperation|協力|1
+dam|ダム|1
+embarrassed|恥ずかしい、きまりが悪い|1
+engage|(engage in で)〜に参加する・従事する|1
+erase|消す|1
+guitarist|ギタリスト|1
+inconvenience|不便、迷惑|1
+movement|運動、動き|1
+nervously|緊張して、そわそわと|1
+part-time|パートタイムの|1
+popularity|人気|1
+randomly|無作為に|1
+reconsider|考え直す|1
+regard|(regard A as B)AをBとみなす|1
+restart|再起動する、再開する|1
+separately|別々に|1
+shadow|影|1
+soothe|なだめる、(痛みを)和らげる|1
+stationery|文房具|1
+surf|サーフィンをする、(ネットを)見て回る|1
+tightly|しっかりと、きつく|1
+torn|破れた(tear の過去分詞)|1</script>
 <script>
 (function(){
 var W=[],C=[],cur='';
 document.getElementById('d').textContent.split('\n').forEach(function(l){
   if(!l)return;
   if(l[0]==='#'){cur=l.slice(1);C.push(cur);return;}
-  var i=l.indexOf('|');W.push({w:l.slice(0,i),m:l.slice(i+1),c:cur});
+  var x=l.split('|');W.push({w:x[0],m:x[1],c:cur,p:x[2]==='1'});
 });
 var K='pre2known',kn={};
 try{kn=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(kn))}catch(e){}}
 var $=function(id){return document.getElementById(id)};
-var cat=$('cat'),todo=$('todo'),shuf=$('shuf'),rev=$('rev'),q=$('q');
+var cat=$('cat'),todo=$('todo'),shuf=$('shuf'),rev=$('rev'),past=$('past'),q=$('q');
 var o=document.createElement('option');o.value='';o.textContent='すべて（'+W.length+'語）';cat.append(o);
 C.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c+'（'+W.filter(function(w){return w.c===c}).length+'語）';cat.append(o)});
 var mode='card',deck=[],p=0,shown=false,lim=150;
-try{var s=JSON.parse(localStorage.getItem('pre2ui')||'{}');if(s.cat!=null)cat.value=s.cat;todo.checked=!!s.todo;shuf.checked=!!s.shuf;rev.checked=!!s.rev}catch(e){}
-function saveUi(){try{localStorage.setItem('pre2ui',JSON.stringify({cat:cat.value,todo:todo.checked,shuf:shuf.checked,rev:rev.checked}))}catch(e){}}
-function scope(){return W.filter(function(w){return !cat.value||w.c===cat.value})}
+try{var s=JSON.parse(localStorage.getItem('pre2ui')||'null');if(s){if(s.cat!=null)cat.value=s.cat;todo.checked=!!s.todo;shuf.checked=!!s.shuf;rev.checked=!!s.rev;past.checked=!!s.past}else{todo.checked=true}}catch(e){todo.checked=true}
+function saveUi(){try{localStorage.setItem('pre2ui',JSON.stringify({cat:cat.value,todo:todo.checked,shuf:shuf.checked,rev:rev.checked,past:past.checked}))}catch(e){}}
+function scope(){return W.filter(function(w){return (!cat.value||w.c===cat.value)&&(!past.checked||w.p)})}
 function stats(){
   var s=scope(),d=s.filter(function(w){return kn[w.w]}).length;
   $('stat').textContent='覚えた '+d+' / '+s.length;
@@ -3837,6 +3868,7 @@ function show(){
   $('cm').className='m h';
   $('tag').textContent=w.c;
   if(kn[w.w]){var s=document.createElement('span');s.className='done-mark';s.textContent=' ・覚えた';$('tag').append(s)}
+  if(w.p){var pb=document.createElement('span');pb.className='pastb';pb.textContent='過去問に出た';$('tag').append(document.createTextNode(' '),pb)}
   $('pos').textContent=(p+1)+' / '+deck.length;
 }
 function flip(){if(!deck.length)return;shown=!shown;$('cm').className=shown?'m':'m h'}
@@ -3868,7 +3900,7 @@ function list(){
   var f=document.createDocumentFragment();
   a.slice(0,lim).forEach(function(w){
     var r=document.createElement('div');r.className='it'+(kn[w.w]?' k':'');
-    var b=document.createElement('b');b.textContent=w.w;
+    var b=document.createElement('b');b.textContent=w.w;if(w.p){var pb=document.createElement('span');pb.className='pastb';pb.textContent='過去問';b.append(document.createElement('br'),pb)}
     var s=document.createElement('span');s.textContent=w.m;
     var c=document.createElement('button');c.className='ck';c.textContent=kn[w.w]?'✓':'';
     c.setAttribute('aria-label',w.w+' 覚えた');c.setAttribute('aria-pressed',kn[w.w]?'true':'false');
@@ -3891,7 +3923,7 @@ function setMode(m){
 function refresh(){saveUi();lim=150;if(mode==='card')build();else list()}
 $('mCard').addEventListener('click',function(){setMode('card')});
 $('mList').addEventListener('click',function(){setMode('list')});
-[cat,todo,shuf].forEach(function(el){el.addEventListener('change',refresh)});
+[cat,todo,shuf,past].forEach(function(el){el.addEventListener('change',refresh)});
 rev.addEventListener('change',function(){saveUi();show()});
 setMode('card');
 })();

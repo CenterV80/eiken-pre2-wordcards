@@ -7,8 +7,8 @@
 | おすすめ順 | アプリ | URL | 内容 |
 |---|---|---|---|
 | 1 | 文法(図解) | https://centerv80.github.io/eiken-pre2-wordcards/grammar/ | 16単元を図解・例文(読み上げ)・確認問題で |
-| 2 | 単語カード | https://centerv80.github.io/eiken-pre2-wordcards/wordcards/ | 英単語 3,692 語(12分野) |
-| 2 | 熟語カード | https://centerv80.github.io/eiken-pre2-wordcards/idioms/ | 熟語 204(5分野) |
+| 2 | 単語カード | https://centerv80.github.io/eiken-pre2-wordcards/wordcards/ | 英単語 3,720 語(12分野+過去問に出た語)・過去問マーク付き |
+| 2 | 熟語カード | https://centerv80.github.io/eiken-pre2-wordcards/idioms/ | 熟語 241(5分野+過去問に出た熟語)・過去問マーク付き |
 | 3 | 読解 | https://centerv80.github.io/eiken-pre2-wordcards/reading/ | 大問1〜4の解き方の図解と練習問題・和訳 |
 | 3 | リスニング | https://centerv80.github.io/eiken-pre2-wordcards/listening/ | 第1部〜第3部を端末の読み上げ音声で練習 |
 | 4 | ライティング練習 | https://centerv80.github.io/eiken-pre2-wordcards/writing/ | Eメール問題・意見論述の型、練習問題 |

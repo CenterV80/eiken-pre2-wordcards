@@ -66,8 +66,8 @@ svg .ln{stroke:var(--ac);stroke-width:2;fill:none}
 
   <h2>学習アプリ</h2>
   <a class="app-card" href="grammar/"><div class="icon" aria-hidden="true">文</div><div class="body"><span class="step">STEP 1 まずここから</span><div class="title">文法(図解)</div><div class="desc">16単元を図で理解して確認問題</div><div class="prog" data-p="gr" hidden></div></div><div class="arrow" aria-hidden="true">›</div></a>
-  <a class="app-card" href="wordcards/"><div class="icon" aria-hidden="true">単</div><div class="body"><span class="step">STEP 2 毎日少しずつ</span><div class="title">単語カード</div><div class="desc">3,692語・12分野</div><div class="prog" data-p="wc" hidden></div><div class="bar" data-b="wc" hidden><i></i></div></div><div class="arrow" aria-hidden="true">›</div></a>
-  <a class="app-card" href="idioms/"><div class="icon" aria-hidden="true">熟</div><div class="body"><span class="step">STEP 2 毎日少しずつ</span><div class="title">熟語カード</div><div class="desc">204の熟語・5分野</div><div class="prog" data-p="id" hidden></div><div class="bar" data-b="id" hidden><i></i></div></div><div class="arrow" aria-hidden="true">›</div></a>
+  <a class="app-card" href="wordcards/"><div class="icon" aria-hidden="true">単</div><div class="body"><span class="step">STEP 2 毎日少しずつ</span><div class="title">単語カード</div><div class="desc">3,720語・12分野・過去問マーク付き</div><div class="prog" data-p="wc" hidden></div><div class="bar" data-b="wc" hidden><i></i></div></div><div class="arrow" aria-hidden="true">›</div></a>
+  <a class="app-card" href="idioms/"><div class="icon" aria-hidden="true">熟</div><div class="body"><span class="step">STEP 2 毎日少しずつ</span><div class="title">熟語カード</div><div class="desc">241の熟語・過去問マーク付き</div><div class="prog" data-p="id" hidden></div><div class="bar" data-b="id" hidden><i></i></div></div><div class="arrow" aria-hidden="true">›</div></a>
   <a class="app-card" href="reading/"><div class="icon" aria-hidden="true">読</div><div class="body"><span class="step">STEP 3</span><div class="title">読解(リーディング)</div><div class="desc">大問1〜4の解き方と練習問題・和訳</div></div><div class="arrow" aria-hidden="true">›</div></a>
   <a class="app-card" href="listening/"><div class="icon" aria-hidden="true">聞</div><div class="body"><span class="step">STEP 3</span><div class="title">リスニング</div><div class="desc">第1部〜第3部を読み上げ音声で練習</div></div><div class="arrow" aria-hidden="true">›</div></a>
   <a class="app-card" href="writing/"><div class="icon" aria-hidden="true">作</div><div class="body"><span class="step">STEP 4</span><div class="title">ライティング練習</div><div class="desc">Eメール問題・意見を書く問題を型で練習</div><div class="prog" data-p="wr" hidden></div></div><div class="arrow" aria-hidden="true">›</div></a>
@@ -82,11 +82,11 @@ svg .ln{stroke:var(--ac);stroke-width:2;fill:none}
   function set(k,txt,ratio){var p=document.querySelector('[data-p="'+k+'"]');if(!p)return;p.textContent=txt;p.hidden=false;var b=document.querySelector('[data-b="'+k+'"]');if(b&&ratio!=null){b.hidden=false;b.firstChild.style.width=Math.min(100,ratio*100)+'%'}}
   function cnt(key){try{return Object.keys(JSON.parse(localStorage.getItem(key)||'{}')||{}).length}catch(e){return 0}}
   try{
-    var n=cnt('pre2known');if(n)set('wc','覚えた '+n+' / 3692語',n/3692);
-    n=cnt('pre2idioms');if(n)set('id','覚えた '+n+' / 204',n/204);
+    var n=cnt('pre2known');if(n)set('wc','覚えた '+n+' / 3720語',n/3720);
+    n=cnt('pre2idioms');if(n)set('id','覚えた '+n+' / 241',n/241);
     n=cnt('gr_done');if(n)set('gr','クリアした単元 '+n+' / 16');
     var d=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^w3_(mail|op)_\d+$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||'""');if(v&&String(v).trim())d++}}
-    if(d)set('wr','書いた問題 '+d+' / 16題');
+    if(d)set('wr','書いた問題 '+d+' / 20題');
   }catch(e){}
 })();
 </script>

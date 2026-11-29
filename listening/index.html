@@ -46,6 +46,7 @@ select{font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);bor
 .warn{background:var(--warnsoft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
 .tip{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
 button:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tmr{margin-top:10px;text-align:center;font-weight:700;font-size:1.1rem;color:var(--ac)}
 </style>
 </head>
 <body>
@@ -74,6 +75,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-of
   <button class="btn pri play" id="playBtn">▶ 音声を流す</button>
   <div class="opts" id="opts"></div>
   <div class="row" style="margin-top:8px"><button class="btn" id="showOpt" hidden>選択肢を文字で見る</button></div>
+  <div class="tmr" id="tmr" hidden></div>
   <div class="fb" id="fb" aria-live="polite"></div>
   <div id="after" hidden>
     <h3>スクリプト</h3><div class="script" id="script"></div>
@@ -96,7 +98,10 @@ var P1=[
  [[['W','You look happy, Ken.'],['M','I passed my driving test today!'],['W','Congratulations! When will you get a car?']],['Maybe next year, when I save enough money.','I practiced very hard.','My father drives a red car.'],0,'女:うれしそうね、ケン。\n男:今日、運転免許の試験に受かったんだ!\n女:おめでとう! 車はいつ買うの?\n→ 正解:たぶん来年、お金が十分たまったらね。'],
  [[['M','Mom, I can’t find my soccer shoes.'],['W','Did you look under your bed?'],['M','Yes, but they weren’t there.']],['Then check the front door.','You should buy new socks.','Your game was exciting.'],0,'男:お母さん、サッカーシューズが見つからないよ。\n女:ベッドの下は見た?\n男:うん、でもなかった。\n→ 正解:じゃあ玄関を見てみて。'],
  [[['W','Excuse me. Does this bus go to the city library?'],['M','No, it doesn’t. You need to take bus number five.'],['W','Where can I catch it?']],['At the bus stop across the street.','It takes about twenty minutes.','The library closes at six.'],0,'女:すみません。このバスは市立図書館に行きますか。\n男:いいえ、行きません。5番のバスに乗る必要があります。\n女:どこで乗れますか。\n→ 正解:通りの向こう側のバス停です。'],
- [[['M','Lisa, have you finished the science report?'],['W','Not yet. It’s harder than I thought.'],['M','Do you want to work on it together after school?']],['That would be great. Thanks.','I finished it last week.','Science is my favorite subject.'],0,'男:リサ、理科のレポートは終わった?\n女:まだ。思ったより難しくて。\n男:放課後、一緒にやらない?\n→ 正解:それはありがたいな。ありがとう。']
+ [[['M','Lisa, have you finished the science report?'],['W','Not yet. It’s harder than I thought.'],['M','Do you want to work on it together after school?']],['That would be great. Thanks.','I finished it last week.','Science is my favorite subject.'],0,'男:リサ、理科のレポートは終わった?\n女:まだ。思ったより難しくて。\n男:放課後、一緒にやらない?\n→ 正解:それはありがたいな。ありがとう。'],
+
+ [[['M','Excuse me. Do you have this book in the library?'],['W','Let me check. Sorry, someone has borrowed it.'],['M','When will it come back?']],['It should be back next Tuesday.','You can borrow three books.','The library is on the second floor.'],0,'男:すみません。この本は図書館にありますか。\n女:調べますね。すみません、貸し出し中です。\n男:いつ戻ってきますか。\n→ 正解:来週の火曜日に戻る予定です。(When → 時を答える)'],
+ [[['W','Two tickets for the seven o’clock movie, please.'],['M','I’m sorry. That show is sold out.'],['W','Oh no. Is there another one tonight?']],['Yes, there is one at nine.','The movie is two hours long.','Popcorn is five dollars.'],0,'女:7時の映画のチケットを2枚ください。\n男:申し訳ありません。その回は売り切れです。\n女:えっ。今夜ほかの回はありますか。\n→ 正解:はい、9時の回があります。(sold out=売り切れ)'],
 ];
 /* 第2部: [会話, 質問, [選択肢4], 正解, 和訳] */
 var P2=[
@@ -107,7 +112,10 @@ var P2=[
  [[['W','Hello, Green Hotel.'],['M','Hi. I have a reservation for tomorrow, but I need to change it to Friday.'],['W','Certainly. May I have your name?'],['M','It’s John Baker.']],'Why is the man calling?',['To change his reservation.','To cancel his reservation.','To ask about the price.','To find the hotel.'],0,'女:はい、グリーンホテルです。\n男:もしもし。明日の予約をしているのですが、金曜日に変更したいんです。\n女:かしこまりました。お名前をうかがえますか。\n男:ジョン・ベイカーです。\n質問:男性はなぜ電話していますか。(cancel=取り消しではなく change=変更)'],
  [[['M','Emma, are you going to join the tennis club?'],['W','I was thinking about it, but I joined the art club instead.'],['M','Why? You’re good at tennis.'],['W','I know, but I want to try something new.']],'Why did Emma join the art club?',['She wanted to try something new.','She is not good at tennis.','Her friend asked her to.','The tennis club was full.'],0,'男:エマ、テニス部に入るの?\n女:考えていたけど、代わりに美術部に入ったの。\n男:どうして? テニス上手なのに。\n女:そうだけど、何か新しいことに挑戦したいの。\n質問:エマはなぜ美術部に入りましたか。'],
  [[['W','Excuse me. Is this seat taken?'],['M','No, it’s free. Please sit down.'],['W','Thanks. Are you also going to the concert?'],['M','Yes, I am. I’m a big fan of the band.']],'Where are they probably going?',['To a concert.','To a soccer game.','To a movie theater.','To a museum.'],0,'女:すみません。この席は空いていますか。\n男:はい、空いています。どうぞ。\n女:ありがとう。あなたもコンサートに行くんですか。\n男:はい。そのバンドの大ファンなんです。\n質問:2人はおそらくどこへ行くところですか。'],
- [[['M','Mom, can I borrow some money? I want to buy a new video game.'],['W','You got your allowance last week. Did you spend it all?'],['M','Yes, I bought some comic books.'],['W','Then you’ll have to wait until next month.']],'What does the mother tell the boy?',['He has to wait until next month.','He can buy the game today.','He should sell his comic books.','He can borrow money from his father.'],0,'男:お母さん、お金を貸してくれない? 新しいゲームを買いたいんだ。\n女:先週おこづかいをもらったでしょう。全部使ったの?\n男:うん、漫画を買ったんだ。\n女:じゃあ来月まで待たないとね。\n質問:母親は男の子に何と言っていますか。']
+ [[['M','Mom, can I borrow some money? I want to buy a new video game.'],['W','You got your allowance last week. Did you spend it all?'],['M','Yes, I bought some comic books.'],['W','Then you’ll have to wait until next month.']],'What does the mother tell the boy?',['He has to wait until next month.','He can buy the game today.','He should sell his comic books.','He can borrow money from his father.'],0,'男:お母さん、お金を貸してくれない? 新しいゲームを買いたいんだ。\n女:先週おこづかいをもらったでしょう。全部使ったの?\n男:うん、漫画を買ったんだ。\n女:じゃあ来月まで待たないとね。\n質問:母親は男の子に何と言っていますか。'],
+
+ [[['W','Doctor, I have had a headache since yesterday.'],['M','I see. Did you sleep well last night?'],['W','No. I stayed up late to study for a test.'],['M','You need more rest. Try to go to bed early tonight.']],'What does the doctor ask the woman to do?',['Go to bed early.','Take a test.','Study more.','Come back tomorrow.'],0,'女:先生、昨日から頭が痛いんです。\n男:そうですか。昨夜はよく眠れましたか。\n女:いいえ。テスト勉強で遅くまで起きていました。\n男:もっと休む必要がありますね。今夜は早く寝るようにしてください。\n質問:医者は女性に何をするように言っていますか。'],
+ [[['M','Hello, Sunny Hotel. How can I help you?'],['W','Hi. I stayed in Room 305 last night, and I think I left my watch there.'],['M','Just a moment. Yes, we found a watch. Can you come and get it?'],['W','Sure. I’ll come this afternoon.']],'Why is the woman calling the hotel?',['She left her watch there.','She wants to book a room.','She lost her room key.','She wants to change rooms.'],0,'男:サニーホテルです。ご用件は何でしょうか。\n女:もしもし。昨夜305号室に泊まったのですが、時計を置き忘れたようなんです。\n男:少々お待ちください。はい、時計が見つかりました。取りに来られますか。\n女:はい。今日の午後に行きます。\n質問:女性はなぜホテルに電話していますか。'],
 ];
 /* 第3部: [文章, 質問, [選択肢4], 正解, 和訳] */
 var P3=[
@@ -118,10 +126,12 @@ var P3=[
  ['Mr. Kato is a high school teacher. Every morning, he gets up at five and goes jogging in the park. He says jogging helps him feel fresh before work. On weekends, he sometimes runs in marathons with his students.','Why does Mr. Kato go jogging?',['It helps him feel fresh.','His doctor told him to.','He wants to lose weight.','His students asked him to.'],0,'加藤先生は高校の先生だ。毎朝5時に起きて公園でジョギングをする。ジョギングをすると仕事の前にすっきりした気分になると言う。週末には、ときどき生徒と一緒にマラソン大会に出る。\n質問:加藤先生はなぜジョギングをしますか。'],
  ['Good morning, everyone. This is your captain speaking. We will arrive in Sydney in about thirty minutes. The weather in Sydney is sunny, and the temperature is twenty-five degrees. Please fasten your seat belts and return your seats to the upright position.','Where is the speaker?',['On an airplane.','At a train station.','In a classroom.','On a bus.'],0,'皆様、おはようございます。機長です。あと約30分でシドニーに到着します。シドニーの天気は晴れ、気温は25度です。シートベルトをお締めになり、座席を元の位置にお戻しください。\n質問:話し手はどこにいますか。(captain=機長、seat belts がヒント)'],
  ['Mika wanted to buy a new bicycle. It cost three hundred dollars, but she only had one hundred dollars. So she decided to work part-time at a bakery on weekends. After four months, she finally had enough money to buy the bicycle.','How did Mika get the money for the bicycle?',['By working at a bakery.','Her parents gave it to her.','She sold her old bicycle.','She won a contest.'],0,'ミカは新しい自転車を買いたかった。300ドルしたが、100ドルしか持っていなかった。そこで週末にパン屋でアルバイトをすることにした。4か月後、ついに自転車を買えるだけのお金がたまった。\n質問:ミカはどうやって自転車のお金を手に入れましたか。'],
- ['In Japan, many people send New Year’s cards to their friends and family. These cards are called nengajo. In recent years, however, more people send messages by email or social media instead. Some people say this is easier, but others think paper cards are more special.','What is one thing the speaker says about nengajo?',['Some people now send messages online instead.','They are only sent to family members.','They are sent in summer.','Everyone thinks they are easier than email.'],0,'日本では、多くの人が友人や家族に新年のカードを送る。このカードは年賀状と呼ばれる。しかし近年は、その代わりにメールやSNSでメッセージを送る人が増えている。こちらの方が簡単だと言う人もいるが、紙のカードの方が特別だと考える人もいる。\n質問:話し手が年賀状について言っていることの1つは何ですか。']
+ ['In Japan, many people send New Year’s cards to their friends and family. These cards are called nengajo. In recent years, however, more people send messages by email or social media instead. Some people say this is easier, but others think paper cards are more special.','What is one thing the speaker says about nengajo?',['Some people now send messages online instead.','They are only sent to family members.','They are sent in summer.','Everyone thinks they are easier than email.'],0,'日本では、多くの人が友人や家族に新年のカードを送る。このカードは年賀状と呼ばれる。しかし近年は、その代わりにメールやSNSでメッセージを送る人が増えている。こちらの方が簡単だと言う人もいるが、紙のカードの方が特別だと考える人もいる。\n質問:話し手が年賀状について言っていることの1つは何ですか。'],
+ ['Welcome to the Green Valley Cooking School. Today, you will learn how to make Japanese rice balls. First, please wash your hands. Then, take an apron from the table by the door. After the class, you can take your rice balls home.','What do students have to do first?',['Wash their hands.','Take an apron.','Make rice balls.','Go home.'],0,'グリーンバレー料理教室へようこそ。今日はおにぎりの作り方を習います。まず手を洗ってください。それからドアのそばのテーブルからエプロンを取ってください。授業のあと、おにぎりは持ち帰れます。\n質問:生徒が最初にしなければならないことは何ですか。(First がヒント)'],
+ ['Marie Curie was a scientist who was born in Poland in 1867. When she was young, women could not study at universities in Poland, so she moved to France. There, she studied science and later won the Nobel Prize two times. She was the first woman to win the prize.','Why did Marie Curie move to France?',['To study at a university.','To work as a teacher.','To meet her family.','To win a prize.'],0,'マリー・キュリーは1867年にポーランドで生まれた科学者だ。若いころ、ポーランドでは女性が大学で学べなかったので、彼女はフランスへ移った。そこで科学を学び、のちにノーベル賞を2回受賞した。彼女はこの賞を受けた最初の女性だった。\n質問:マリー・キュリーはなぜフランスへ移りましたか。']
 ];
 var PARTS=[P1,P2,P3];
-var TIPS=['<b>本番の放送は1回だけ。</b>慣れてきたら、くり返し再生せずに1回で答える練習をしよう。<br>第1部:会話のあと、最後の発言への応答として正しいものを3つの中から選ぶ。本番では選択肢も音声だけで、問題用紙には書かれていない。<b>最後の発言(特に疑問詞)</b>に集中しよう。','第2部:会話のあとに質問が読まれる。選択肢は問題用紙に書いてある。音声が流れる前に<b>選択肢をざっと読んで</b>、何を聞かれそうか予想しよう。','第3部:短い文章のあとに質問が読まれる。選択肢は問題用紙に書いてある。<b>誰が・何を・なぜ</b>をメモするつもりで聞こう。'];
+var TIPS=['<b>本番の放送は1回だけ、答える時間は1問10秒。</b>音声が終わると10秒タイマーが動きます。慣れてきたら、くり返し再生せずに1回で答える練習をしよう。<br>第1部:会話のあと、最後の発言への応答として正しいものを3つの中から選ぶ。本番では選択肢も音声だけで、問題用紙には書かれていない。<b>最後の発言(特に疑問詞)</b>に集中しよう。','第2部:会話のあとに質問が読まれる。選択肢は問題用紙に書いてある。音声が流れる前に<b>選択肢をざっと読んで</b>、何を聞かれそうか予想しよう。','第3部:短い文章のあとに質問が読まれる。<b>人物の話・お知らせ(アナウンス)・説明文</b>の3タイプが出る。お知らせは「最初に何をするか」「何がもらえるか」、人物の話は「なぜ〜したか」がよく聞かれる。選択肢は問題用紙に書いてある。<b>誰が・何を・なぜ</b>をメモするつもりで聞こう。'];
 var hasTts='speechSynthesis' in window;if(!hasTts){$('noTts').hidden=false;$('playBtn').disabled=true}
 var vW=null,vM=null;
 function pickVoices(){
@@ -138,13 +148,15 @@ function utter(text,who){
   if(vW===vM||!v)u.pitch=who==='M'?.8:1.15;
   return u;
 }
+var tmT=null;function stopTimer(){if(tmT){clearInterval(tmT);tmT=null}$('tmr').hidden=true}
+function startTimer(){stopTimer();var n=10,t=$('tmr');t.hidden=false;t.textContent='解答時間 '+n+' 秒';tmT=setInterval(function(){n--;if(n<=0){stopTimer();if(answered[key()]==null){$('fb').textContent='⏰ 時間切れ!本番では10秒で次の問題に進みます。今回は答えを選んでOK'}return}t.textContent='解答時間 '+n+' 秒'},1000)}
 var part=0,idx=[0,0,0],answered={},right={},ORD={};
 function key(){return part+'-'+idx[part]}
 /* 選択肢の並び順を問題ごとにシャッフル(正解がいつも1番にならないように) */
 function order(n){var k=key();if(!ORD[k]){var a=[];for(var i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}ORD[k]=a}return ORD[k]}
 function show(){
   var list=PARTS[part],d=list[idx[part]];
-  if(hasTts)speechSynthesis.cancel();
+  if(hasTts)speechSynthesis.cancel();stopTimer();
   $('pos').textContent='第'+(part+1)+'部 No.'+(idx[part]+1)+' / '+list.length;
   $('partTip').innerHTML=TIPS[part];
   $('fb').textContent='';$('after').hidden=true;
@@ -154,7 +166,7 @@ function show(){
   opts.forEach(function(t,k){
     var b=el('button',null,part===0?String(k+1):(k+1)+'. '+t);b.dataset.k=k;
     b.addEventListener('click',function(){
-      if(answered[key()]!=null)return;answered[key()]=k;
+      if(answered[key()]!=null)return;answered[key()]=k;stopTimer();
       var ok=k===ans;if(ok)right[key()]=1;
       b.className=ok?'ok':'ng';O.children[ans].className='ok';
       if(part===0)[].forEach.call(O.children,function(x,j){x.textContent=(j+1)+'. '+opts[j]});
@@ -178,6 +190,7 @@ $('playBtn').addEventListener('click',function(){
   if(part===0){var ord=order(d[1].length);d[0].forEach(function(l){q.push(utter(l[1],l[0]))});ord.forEach(function(i,k){q.push(utter('Number '+(k+1)+'. '+d[1][i],'M'))})}
   else if(part===1){d[0].forEach(function(l){q.push(utter(l[1],l[0]))});q.push(utter('Question. '+d[1],'M'))}
   else{q.push(utter(d[0],'W'));q.push(utter('Question. '+d[1],'M'))}
+  stopTimer();q[q.length-1].onend=function(){if(answered[key()]==null)startTimer()};
   q.forEach(function(u){speechSynthesis.speak(u)});
 });
 document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){

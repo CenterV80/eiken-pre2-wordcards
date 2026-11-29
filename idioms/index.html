@@ -26,7 +26,8 @@ select,input[type=search]{background:var(--card);border:1px solid var(--line);bo
 .seg button[aria-pressed=true]{background:var(--ac);color:var(--aci)}
 .row{display:flex;gap:8px;margin-top:10px;align-items:center}
 .opt{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--mut);white-space:nowrap}
-.opt input{width:18px;height:18px;accent-color:var(--ac)}
+.opt input{width:22px;height:22px;accent-color:var(--ac)}
+.pastb{display:inline-block;font-size:.68rem;font-weight:700;color:var(--aci);background:var(--ac);border-radius:6px;padding:0 6px;line-height:1.6;vertical-align:middle}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
 .meta{font-size:.8rem;color:var(--mut);margin-top:6px;display:flex;justify-content:space-between}
@@ -68,9 +69,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
   <div class="row">
     <select id="cat" aria-label="分野"></select>
   </div>
-  <div class="row">
+  <div class="row" style="flex-wrap:wrap;row-gap:6px">
     <label class="opt"><input type="checkbox" id="todo">未習得のみ</label>
     <label class="opt"><input type="checkbox" id="shuf">シャッフル</label>
+    <label class="opt"><input type="checkbox" id="past">過去問に出た熟語</label>
     <label class="opt"><input type="checkbox" id="rev">日→英</label>
   </div>
   <div class="bar"><i id="prog"></i></div>
@@ -107,7 +109,7 @@ care for ~|~の世話をする
 carry out ~|~を実行する
 catch up with ~|~に追いつく
 check in|チェックインする
-check out ~|~を調べる、(ホテルを)チェックアウトする
+check out ~|~を調べる、(ホテルを)チェックアウトする|1
 cheer up ~|~を元気づける
 come across ~|~に偶然出会う
 come back|戻る
@@ -127,11 +129,11 @@ get along with ~|~と仲良くやっていく
 get back|戻る
 get in touch with ~|~と連絡をとる
 get off ~|(乗り物)を降りる
-get on ~|(乗り物)に乗る
+get on ~|(乗り物)に乗る|1
 get over ~|~を乗り越える、(病気)から回復する
 get rid of ~|~を取り除く
 get up|起きる
-give up ~|~をあきらめる、~をやめる
+give up ~|~をあきらめる、~をやめる|1
 go on ~ing|~し続ける
 go out|外出する
 go through ~|~を経験する
@@ -146,16 +148,16 @@ keep up with ~|~に遅れずについていく
 leave ~ behind|~を置き忘れる
 look after ~|~の世話をする
 look for ~|~を探す
-look forward to ~ing|~を楽しみに待つ
+look forward to ~ing|~を楽しみに待つ|1
 look into ~|~を調べる
 look up ~|(辞書などで)~を調べる
 look up to ~|~を尊敬する
 make up for ~|~を埋め合わせる
-make up one's mind|決心する
+make up one's mind|決心する|1
 pass by ~|~のそばを通り過ぎる
 pay for ~|~の代金を払う
 pick up ~|~を拾う、~を車で迎えに行く
-point out ~|~を指摘する
+point out ~|~を指摘する|1
 put off ~|~を延期する
 put on ~|~を身につける
 put up with ~|~を我慢する
@@ -169,7 +171,7 @@ stand for ~|~を表す
 stay up late|夜ふかしする
 take after ~|~に似ている(親など)
 take care of ~|~の世話をする
-take off ~|~を脱ぐ、(飛行機が)離陸する
+take off ~|~を脱ぐ、(飛行機が)離陸する|1
 take part in ~|~に参加する
 take place|行われる、起こる
 talk to ~|~と話す
@@ -194,7 +196,7 @@ be aware of ~|~に気づいている
 be busy with ~|~で忙しい
 be different from ~|~と異なる
 be eager to ~|しきりに~したがっている
-be familiar with ~|~をよく知っている
+be familiar with ~|~をよく知っている|1
 be famous for ~|~で有名である
 be filled with ~|~でいっぱいである
 be fond of ~|~が好きである
@@ -207,12 +209,12 @@ be made from ~|~から作られている(原料)
 be made of ~|~でできている(材料)
 be proud of ~|~を誇りに思う
 be ready for ~|~の準備ができている
-be responsible for ~|~に責任がある
+be responsible for ~|~に責任がある|1
 be satisfied with ~|~に満足している
 be short of ~|~が不足している
 be similar to ~|~に似ている
 be sure to ~|きっと~する
-be tired of ~|~にうんざりしている
+be tired of ~|~にうんざりしている|1
 be used to ~ing|~することに慣れている
 be willing to ~|~するのをいとわない
 be worried about ~|~を心配している
@@ -220,14 +222,14 @@ be worried about ~|~を心配している
 after a while|しばらくして
 all day long|一日中
 all of a sudden|突然
-as soon as ~|~するとすぐに
+as soon as ~|~するとすぐに|1
 at first|最初は
-at last|ついに
+at last|ついに|1
 at once|すぐに
 at the moment|今のところ、ちょうど今
 at the same time|同時に
 before long|まもなく
-by the time ~|~するまでに
+by the time ~|~するまでに|1
 for a long time|長い間
 for a while|しばらくの間
 for the first time|初めて
@@ -245,13 +247,13 @@ these days|最近
 until now|今まで
 #前置詞で始まる表現
 according to ~|~によれば
-ahead of ~|~の前に、~より先に
+ahead of ~|~の前に、~より先に|1
 along with ~|~と一緒に
 as a result|その結果
 at least|少なくとも
 at most|多くても
 because of ~|~のために(理由)
-by mistake|間違って
+by mistake|間違って|1
 by the way|ところで
 for example|例えば
 for free|無料で
@@ -288,7 +290,7 @@ neither A nor B|AもBも~ない
 no longer|もはや~ない
 not only A but also B|AだけでなくBも
 one after another|次々に
-plenty of ~|たくさんの~
+plenty of ~|たくさんの~|1
 so that ~ can …|~が…できるように
 used to ~|以前はよく~した
 would like to ~|~したい(ていねい)
@@ -299,30 +301,68 @@ make friends with ~|~と友達になる
 make a mistake|間違える
 make sure ~|~を確かめる
 take a break|休憩する
-take a look at ~|~を見る
+take a look at ~|~を見る|1
 have a good time|楽しく過ごす
 do one's best|全力を尽くす
 spend 時間 ~ing|~して(時間)を過ごす
-It takes 時間 to ~|~するのに(時間)がかかる</script>
+It takes 時間 to ~|~するのに(時間)がかかる
+#過去問に出た熟語(追加)
+for nothing|無料で、むだに|1
+by chance|偶然に|1
+on average|平均して|1
+on foot|歩いて|1
+in contrast|対照的に|1
+at length|長々と、ついに|1
+be nervous about ~|~のことで緊張している|1
+make fun of ~|~をからかう|1
+be sure of ~|~を確信している|1
+sold out|売り切れで|1
+dig up ~|~を掘り起こす|1
+behind the scenes|舞台裏で、裏方で|1
+turn back|引き返す|1
+remain seated|座ったままでいる|1
+next to ~|~の隣に|1
+except for ~|~を除いて|1
+across from ~|~の向かいに|1
+up to ~|~まで、~次第で|1
+look out|気をつける|1
+out of the question|論外で、不可能で|1
+up in the air|(計画が)未定で|1
+do ~ a favor|~の頼みを聞く|1
+have a word with ~|~とちょっと話す|1
+make a start on ~|~に取りかかる|1
+take over ~|~を引き継ぐ|1
+come to ~|(合計が)~になる|1
+laugh at ~|~を笑う|1
+all over ~|~じゅうで|1
+just like ~|ちょうど~のように|1
+make an excuse|言い訳をする|1
+as long as ~|~する限りは|1
+even if ~|たとえ~でも|1
+succeed in ~|~に成功する|1
+live on ~|~を主食にして生きる|1
+suffer from ~|~に苦しむ|1
+feel like ~ing|~したい気がする|1
+in season|旬で|1</script>
 <script>
 (function(){
 var W=[],C=[],cur='';
 document.getElementById('d').textContent.split('\n').forEach(function(l){
   if(!l)return;
   if(l[0]==='#'){cur=l.slice(1);C.push(cur);return;}
-  var i=l.indexOf('|');W.push({w:l.slice(0,i),m:l.slice(i+1),c:cur});
+  var x=l.split('|');W.push({w:x[0],m:x[1],c:cur,p:x[2]==='1'});
 });
 var K='pre2idioms',kn={};
 try{kn=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(kn))}catch(e){}}
 var $=function(id){return document.getElementById(id)};
-var cat=$('cat'),todo=$('todo'),shuf=$('shuf'),rev=$('rev'),q=$('q');
+var cat=$('cat'),todo=$('todo'),shuf=$('shuf'),rev=$('rev'),past=$('past'),q=$('q');
 var o=document.createElement('option');o.value='';o.textContent='すべて（'+W.length+'語）';cat.append(o);
 C.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c+'（'+W.filter(function(w){return w.c===c}).length+'語）';cat.append(o)});
 var mode='card',deck=[],p=0,shown=false,lim=150;
-try{var s=JSON.parse(localStorage.getItem('pre2idui')||'{}');if(s.cat!=null)cat.value=s.cat;todo.checked=!!s.todo;shuf.checked=!!s.shuf;rev.checked=!!s.rev}catch(e){}
-function saveUi(){try{localStorage.setItem('pre2idui',JSON.stringify({cat:cat.value,todo:todo.checked,shuf:shuf.checked,rev:rev.checked}))}catch(e){}}
-function scope(){return W.filter(function(w){return !cat.value||w.c===cat.value})}
+try{var s=JSON.parse(localStorage.getItem('pre2idui')||'null');if(s){if(s.cat!=null)cat.value=s.cat;todo.checked=!!s.todo;shuf.checked=!!s.shuf;rev.checked=!!s.rev;past.checked=!!s.past}else{todo.checked=true}}catch(e){todo.checked=true}
+function saveUi(){try{localStorage.setItem('pre2idui',JSON.stringify({cat:cat.value,todo:todo.checked,shuf:shuf.checked,rev:rev.checked,past:past.checked}))}catch(e){}}
+function scope(){return W.filter(function(w){return (!cat.value||w.c===cat.value)&&(!past.checked||w.p)})}
 function stats(){
   var s=scope(),d=s.filter(function(w){return kn[w.w]}).length;
   $('stat').textContent='覚えた '+d+' / '+s.length;
@@ -342,6 +382,7 @@ function show(){
   $('cm').className='m h';
   $('tag').textContent=w.c;
   if(kn[w.w]){var s=document.createElement('span');s.className='done-mark';s.textContent=' ・覚えた';$('tag').append(s)}
+  if(w.p){var pb=document.createElement('span');pb.className='pastb';pb.textContent='過去問に出た';$('tag').append(document.createTextNode(' '),pb)}
   $('pos').textContent=(p+1)+' / '+deck.length;
 }
 function flip(){if(!deck.length)return;shown=!shown;$('cm').className=shown?'m':'m h'}
@@ -373,7 +414,7 @@ function list(){
   var f=document.createDocumentFragment();
   a.slice(0,lim).forEach(function(w){
     var r=document.createElement('div');r.className='it'+(kn[w.w]?' k':'');
-    var b=document.createElement('b');b.textContent=w.w;
+    var b=document.createElement('b');b.textContent=w.w;if(w.p){var pb=document.createElement('span');pb.className='pastb';pb.textContent='過去問';b.append(document.createElement('br'),pb)}
     var s=document.createElement('span');s.textContent=w.m;
     var c=document.createElement('button');c.className='ck';c.textContent=kn[w.w]?'✓':'';
     c.setAttribute('aria-label',w.w+' 覚えた');c.setAttribute('aria-pressed',kn[w.w]?'true':'false');
@@ -396,7 +437,7 @@ function setMode(m){
 function refresh(){saveUi();lim=150;if(mode==='card')build();else list()}
 $('mCard').addEventListener('click',function(){setMode('card')});
 $('mList').addEventListener('click',function(){setMode('list')});
-[cat,todo,shuf].forEach(function(el){el.addEventListener('change',refresh)});
+[cat,todo,shuf,past].forEach(function(el){el.addEventListener('change',refresh)});
 rev.addEventListener('change',function(){saveUi();show()});
 setMode('card');
 })();
