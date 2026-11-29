@@ -2,10 +2,14 @@
 
 英検準2級対策のミニWebアプリ2つです。
 
-| アプリ | URL | 内容 |
-|---|---|---|
-| 単語カード | https://centerv80.github.io/eiken-pre2-wordcards/ | 英単語 3,692 語(12分野) |
-| ライティング練習 | https://centerv80.github.io/eiken-pre2-wordcards/writing.html | Eメール問題・意見論述の型、表現集、穴埋め、練習問題 |
+トップページ(親ページ): https://centerv80.github.io/eiken-pre2-wordcards/
+
+| アプリ | URL | ファイル | 内容 |
+|---|---|---|---|
+| 単語カード | https://centerv80.github.io/eiken-pre2-wordcards/wordcards/ | `wordcards/index.html` | 英単語 3,692 語(12分野) |
+| ライティング練習 | https://centerv80.github.io/eiken-pre2-wordcards/writing/ | `writing/index.html` | Eメール問題・意見論述の型、表現集、穴埋め、練習問題 |
+
+トップページ(`index.html`)から各アプリへ進み、各アプリの「← 準2級 学習アプリ トップ」で戻れます。旧URLの `writing.html` は `writing/` へ転送します。
 
 - どちらもHTMLファイル1つだけ。ライブラリ・外部フォント・ビルド作業は不要
 - iPhone / Android / PC のブラウザで動作(ダークモード・ノッチ対応)
@@ -15,7 +19,7 @@
 
 iPhoneでは Safari で開き、共有メニューの「ホーム画面に追加」を選ぶと、アプリのように起動できます。
 
-ローカルで使う場合は `index.html` をブラウザで開くだけです。
+ローカルで使う場合は、各アプリの `index.html` をブラウザで開くだけです。
 
 ## 機能
 
@@ -40,7 +44,7 @@ iPhoneでは Safari で開き、共有メニューの「ホーム画面に追加
 | 名詞:文化・娯楽・スポーツ | 195 |
 | 名詞:抽象・感情・時・人 | 205 |
 
-## ライティング練習(writing.html)
+## ライティング練習(writing/)
 
 2024年度からの新形式(Eメール問題 40〜50語、意見論述 50〜60語)に対応しています。
 
@@ -57,4 +61,4 @@ Eメール問題の「Hi, ○○!」「Thank you for your e-mail.」「Best wish
 
 ## データの編集
 
-単語データは `index.html` 内の `<script id="d" type="text/plain">` にあります。`#分野名` の行で分野を区切り、各行は `英単語|意味` の形式です。
+単語データは `wordcards/index.html` 内の `<script id="d" type="text/plain">` にあります。`#分野名` の行で分野を区切り、各行は `英単語|意味` の形式です。
