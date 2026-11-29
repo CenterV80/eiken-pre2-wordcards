@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="準2級作文">
+<meta name="theme-color" content="#0f6b5c">
+<title>準2級 ライティング練習</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2330;--mut:#667180;--line:#d7dde4;--ac:#0f6b5c;--aci:#fff;--soft:#e3f2ee;--warn:#b5590f;--warnsoft:#fdf0e3;--c1:#2563c9;--c2:#9b3fb5;--c3:#b5590f;--c4:#0f7a3c;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323d;--ac:#45d1b2;--aci:#0b1210;--soft:#163a34;--warn:#f0a35e;--warnsoft:#3a2a1a;--c1:#7aa7f0;--c2:#d48ae6;--c3:#f0a35e;--c4:#5fd38d}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 84px) calc(env(safe-area-inset-left) + 14px)}
+h1{font-size:1.1rem;margin:0 0 10px}
+h2{font-size:1.05rem;margin:22px 0 8px}
+h3{font-size:.95rem;margin:16px 0 6px;color:var(--ac)}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.mut{color:var(--mut);font-size:.88rem}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:9}
+.tabs button{flex:1;max-width:150px;border:0;background:none;font:inherit;font-size:.78rem;font-weight:700;color:var(--mut);padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tabs button b{font-size:1.15rem;line-height:1.2}
+.tabs button[aria-pressed=true]{color:var(--ac)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin:6px 0 10px}
+.seg button{flex:1;border:0;background:none;font:inherit;padding:7px 6px;border-radius:7px;font-size:.86rem;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--aci)}
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.step:first-of-type{border-top:0}
+.num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--ac);color:var(--aci);font-weight:700;font-size:.85rem;display:grid;place-items:center;margin-top:2px}
+.num.pre{background:var(--line);color:var(--mut)}
+.en{font-family:ui-serif,Georgia,"Times New Roman",serif;font-size:1.02rem}
+.blank{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--ac);color:var(--ac);font-weight:700;padding:0 4px}
+.tip{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.warn{background:var(--warnsoft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.phr{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.phr:first-of-type{border-top:0}
+.phr .en{flex:0 0 55%}
+.phr span{flex:1;font-size:.88rem;color:var(--mut)}
+.hide .phr .en{color:transparent;background:var(--bg);border-radius:6px;cursor:pointer}
+.hide .phr .en.show{color:var(--ink);background:none}
+.mis{padding:10px 0;border-top:1px solid var(--line)}
+.mis:first-of-type{border-top:0}
+.mis .ng{color:var(--warn)}
+.mis .ok{color:var(--c4);font-weight:600}
+.btn{font:inherit;font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;cursor:pointer}
+.btn.pri{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--ac);color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.q{font-size:1.05rem;margin:4px 0 12px;white-space:pre-line}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px}
+.opts button.ok{border-color:var(--ac);background:var(--soft)}
+.opts button.ng{border-color:var(--warn);background:var(--warnsoft)}
+.fb{margin-top:10px;font-size:.92rem}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:ui-serif,Georgia,serif;white-space:pre-wrap}
+.mail u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
+.reply-top,.reply-bot{font-family:ui-serif,Georgia,serif;margin:8px 2px;white-space:pre-line}
+.printed{font-size:.75rem;color:var(--mut);font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+textarea{width:100%;min-height:170px;font:inherit;font-family:ui-serif,Georgia,serif;font-size:1.02rem;line-height:1.6;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.wc{font-weight:700;font-size:.92rem;padding:4px 10px;border-radius:999px;background:var(--warnsoft);color:var(--warn)}
+.wc.good{background:var(--soft);color:var(--ac)}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:.92rem}
+.checks input{width:19px;height:19px;margin-top:3px;accent-color:var(--ac);flex:0 0 auto}
+.model .en{line-height:1.8}
+.pre{color:var(--mut)}
+.p1{color:var(--c1);font-weight:600}.p2{color:var(--c2);font-weight:600}.p3{color:var(--c3);font-weight:600}.p4{color:var(--c4);font-weight:600}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;margin-top:6px}
+.legend i{font-style:normal;font-weight:700}
+.prog{font-size:.85rem;color:var(--mut)}
+.lnk{display:inline-block;font-size:.85rem;font-weight:700;color:var(--ac);text-decoration:none;margin:0 0 8px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>準2級 ライティング練習</h1>
+<a class="lnk" href="./">単語カードへ →</a>
+
+<section id="v-learn">
+  <div class="seg" role="group" aria-label="内容">
+    <button data-k="mail" aria-pressed="true">Eメール</button>
+    <button data-k="op" aria-pressed="false">意見を書く</button>
+    <button data-k="mis" aria-pressed="false">よくあるミス</button>
+  </div>
+
+  <div id="learn-mail">
+    <div class="card">
+      <p><b>どんな問題？</b> 外国人の知り合いからのメールに返事を書く。語数は<b>40〜50語</b>。</p>
+      <p class="mut">解答用紙には「Hi, ○○!」「Thank you for your e-mail.」と、最後の「Best wishes,」が<b>最初から印刷</b>されています。その間だけ書けばOK(印刷された文は語数に入らない)。</p>
+    </div>
+    <h2>この順番で書けば完成</h2>
+    <div class="card">
+      <div class="step"><div class="num pre">印</div><div><span class="printed">印刷済み</span><div class="en pre">Hi, Alex!<br>Thank you for your e-mail.</div></div></div>
+      <div class="step"><div class="num">1</div><div><b>感想を2文</b><div class="en">That sounds <span class="blank">fun</span>! I want to <span class="blank">try it</span> too.</div><div class="mut">楽しそうだね! ぼくもやってみたい。</div></div></div>
+      <div class="step"><div class="num">2</div><div><b>下線部の「特徴」について質問を2つ</b><div class="en">I have two questions. <span class="blank">How often</span> do you go there? <span class="blank">Is it</span> expensive?</div><div class="mut">質問が2つあるよ。どのくらい行くの? 高いの?</div></div></div>
+      <div class="step"><div class="num">3</div><div><b>相手の質問に、質問の文を言いかえて答える</b><div class="en">As for your question, I think <span class="blank">more people will cook at home</span>.</div><div class="mut">「Do you think more people will cook at home?」→「I think more people will cook at home.」</div></div></div>
+      <div class="step"><div class="num">4</div><div><b>答えの理由を1文</b><div class="en"><span class="blank">It is cheaper and healthier than eating out</span>.</div><div class="mut">外食より安くて健康的だから。</div></div></div>
+      <div class="step"><div class="num pre">印</div><div><span class="printed">印刷済み</span><div class="en pre">Best wishes,</div></div></div>
+    </div>
+    <div class="warn"><b>0点・減点にならないために</b><br>・質問は必ず<b>下線部の特徴</b>(値段・大きさ・場所・人数・種類など)を聞く。関係ない質問はダメ<br>・相手が<b>メールにもう書いていること</b>は聞かない<br>・質問は指示どおり必ず<b>2つ</b><br>・最後の相手の質問に<b>必ず答える</b>。「I think so.」だけで終わらせず、質問の文を使って答える</div>
+    <h3>下線部への質問が思いつかないとき</h3>
+    <div class="card">
+      <p>この「特徴を聞く質問」から選ぶだけ。</p>
+      <div class="phr"><div class="en">How much is it? / Is it expensive?</div><span>いくら?/高いの?(値段)</span></div>
+      <div class="phr"><div class="en">How big is it?</div><span>どのくらいの大きさ?</span></div>
+      <div class="phr"><div class="en">Is it far from your house?</div><span>家から遠いの?(場所)</span></div>
+      <div class="phr"><div class="en">How many people are there?</div><span>何人いるの?(人数)</span></div>
+      <div class="phr"><div class="en">How often do you go there?</div><span>どのくらい行くの?(頻度)</span></div>
+      <div class="phr"><div class="en">How long does it take?</div><span>どのくらい時間がかかる?</span></div>
+      <div class="phr"><div class="en">What kind of ~ is it?</div><span>どんな種類の~?</span></div>
+      <div class="phr"><div class="en">Is it difficult? / Can anyone join it?</div><span>難しいの?/誰でも参加できる?</span></div>
+    </div>
+  </div>
+
+  <div id="learn-op" hidden>
+    <div class="card">
+      <p><b>どんな問題?</b> 質問(QUESTION)に自分の意見と<b>理由2つ</b>を書く。語数は<b>50〜60語</b>。</p>
+      <p class="mut">本当の気持ちじゃなくてOK。<b>理由と説明を書きやすい方</b>を選ぶのがコツ。</p>
+    </div>
+    <h2>この型を覚えるだけ</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>意見</b>(QUESTIONの文をそのまま使う)<div class="en">I think <span class="blank">~</span>. I have two reasons.</div><div class="mut">反対なら I do not think ~.</div></div></div>
+      <div class="step"><div class="num">2</div><div><b>理由1+説明1文</b><div class="en">First, <span class="blank">理由</span>. <span class="blank">説明</span>.</div><div class="mut">説明=それで「どうなるのか」や具体例。<b>毎回必ず書く。</b></div></div></div>
+      <div class="step"><div class="num">3</div><div><b>理由2+説明1文</b><div class="en">Second, <span class="blank">理由</span>. <span class="blank">説明</span>.</div><div class="mut">理由1とちがう内容にする。</div></div></div>
+      <div class="step"><div class="num">4</div><div><b>まとめ</b><div class="en">For these reasons, <span class="blank">~</span>.</div><div class="mut">これらの理由で、~。</div></div></div>
+    </div>
+    <h3>説明のつけ方の例</h3>
+    <div class="card">
+      <p class="en">✕ Second, it is cheap.</p>
+      <p class="en">○ Second, it is cheap. <b>People can save money for other things.</b></p>
+      <p class="mut">「安い」だけでは足りない。安いと「どうなるのか」まで書く。</p>
+      <p class="en">○ First, it is convenient. <b>For example, people can buy things at night.</b></p>
+      <p class="mut">「便利」なら、どう便利なのか例をあげる。</p>
+    </div>
+    <h3>QUESTIONの形が違うとき</h3>
+    <div class="card">
+      <div class="phr"><div class="en">Do you think ~?</div><span>→ I think ~. / I do not think ~.</span></div>
+      <div class="phr"><div class="en">Should students ~?</div><span>→ I think students should ~.</span></div>
+      <div class="phr"><div class="en">Is it a good idea for ~ to ~?</div><span>→ I think it is a good idea for ~ to ~.</span></div>
+    </div>
+    <div class="warn"><b>よくある減点</b><br>・理由に説明がない(「安いから」だけ、など)<br>・自分や家族の体験だけを理由にする(体験は例として使う)<br>・理由が意見と反対になっている/2つの理由がほぼ同じ<br>・質問とずれた内容(0点になることもある)<br>・「Because it is fun.」のように because だけの文</div>
+    <div class="tip"><b>採点のポイント</b>:意見の問題は「内容・構成・語彙・文法」の4つの観点で採点されます。型どおりに書くと「構成」で点がとりやすくなります。</div>
+  </div>
+
+  <div id="learn-mis" hidden>
+    <p class="mut">準2級の作文でよく減点される文法ミス。書き終わったら、ここを見直そう。</p>
+    <div class="card" id="misList"></div>
+  </div>
+</section>
+
+<section id="v-phr" hidden>
+  <div class="row"><p class="mut grow">英文をかくして、日本語から言えるか練習できます(タップで表示)。</p><button class="btn" id="hidePhr" aria-pressed="false">英文をかくす</button></div>
+  <div id="phrList"></div>
+</section>
+
+<section id="v-quiz" hidden>
+  <div class="row"><div class="prog grow" id="qProg"></div><button class="btn" id="qRestart">最初から</button></div>
+  <div class="card">
+    <div class="mut" id="qType"></div>
+    <div class="q en" id="qText"></div>
+    <div class="mut" id="qJa"></div>
+    <div class="opts" id="qOpts" style="margin-top:12px"></div>
+    <div class="fb" id="qFb" aria-live="polite"></div>
+    <div class="row" style="margin-top:12px"><span class="grow"></span><button class="btn pri" id="qNext" hidden>次へ</button></div>
+  </div>
+</section>
+
+<section id="v-prac" hidden>
+  <div class="seg" role="group" aria-label="問題の種類">
+    <button data-k="mail" aria-pressed="true">Eメール</button>
+    <button data-k="op" aria-pressed="false">意見</button>
+  </div>
+  <div class="row"><button class="btn" id="pPrev" aria-label="前の問題">←</button><div class="prog grow" id="pProg" style="text-align:center"></div><button class="btn" id="pNext" aria-label="次の問題">→</button></div>
+  <div id="pPrompt" style="margin-top:10px"></div>
+  <div class="row" style="margin:6px 0"><button class="btn" id="pTr">問題の日本語訳</button></div>
+  <div class="mut" id="pTrText" hidden></div>
+  <div class="reply-top" id="pTop"></div>
+  <textarea id="pText" aria-label="解答を書く欄" placeholder="ここに英文を書こう(紙に書いてもOK)" autocapitalize="sentences" spellcheck="false"></textarea>
+  <div class="reply-bot" id="pBot"></div>
+  <div class="row" style="margin:8px 0"><span class="wc" id="pWc" aria-live="polite"></span><span class="grow"></span><button class="btn" id="pTpl">型を入れる</button></div>
+  <div class="card checks" id="pChecks"></div>
+  <button class="btn pri" id="pShow" style="width:100%">解答例を見る</button>
+  <div class="card model" id="pModel" hidden></div>
+  <p class="mut">自分で書いた英文は、大人の人や先生、AIに見てもらうと、自分では気づけない文法のミスがわかります。</p>
+</section>
+</div>
+
+<nav class="tabs" aria-label="メニュー">
+  <button data-v="learn" aria-pressed="true"><b>①</b>書き方</button>
+  <button data-v="phr" aria-pressed="false"><b>②</b>表現</button>
+  <button data-v="quiz" aria-pressed="false"><b>③</b>穴埋め</button>
+  <button data-v="prac" aria-pressed="false"><b>④</b>練習</button>
+</nav>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+var MIS=[
+ ['三単現のs','He play tennis every day.','He plays tennis every day.','主語が he / she / it / 1人の人のとき、現在の文は動詞に s。'],
+ ['複数形','I have many friend.','I have many friends.','many / two などのあとは複数形。'],
+ ['There is / are','There is many people in the park.','There are many people in the park.','後ろが複数なら are。'],
+ ['becauseだけの文','I like it. Because it is fun.','I like it because it is fun.','Because ~. だけの文は減点。前の文とつなげる。'],
+ ['I think のあと','I think good.','I think it is good.','I think のあとは「主語+動詞」のある文。'],
+ ['agree','I am agree with this idea.','I agree with this idea.','agree は動詞なので am はいらない。'],
+ ['go there','I went to there last year.','I went there last year.','there / home の前に to はいらない。'],
+ ['大文字','students can learn a lot.','Students can learn a lot.','文の最初と I はいつも大文字。']
+];
+(function(){var L=$('misList');MIS.forEach(function(m){var d=el('div','mis');d.append(el('b',null,m[0]),el('div','en ng','✕ '+m[1]),el('div','en ok','○ '+m[2]),el('div','mut',m[3]));L.append(d)})})();
+
+var PHR=[
+ ['Eメール:感想',[
+  ['That sounds fun!','楽しそうだね!'],
+  ['That sounds exciting.','わくわくするね。'],
+  ['It’s great that you ~.','~なんてすごいね。'],
+  ['I’m glad to hear that.','それを聞いてうれしいよ。'],
+  ['I want to try it too.','ぼくもやってみたい。'],
+  ['I’d like to visit it someday.','いつか行ってみたいな。'],
+  ['I have two questions.','質問が2つあるよ。']]],
+ ['Eメール:特徴を聞く質問',[
+  ['How much did it cost?','いくらかかったの?'],
+  ['Is it expensive?','高いの?'],
+  ['How big is it?','どのくらいの大きさ?'],
+  ['Is it far from your house?','家から遠いの?'],
+  ['How many people were there?','何人いたの?'],
+  ['How often do you go there?','どのくらいの頻度で行くの?'],
+  ['How long does it take?','どのくらい時間がかかるの?'],
+  ['What kind of ~ is it?','どんな種類の~なの?'],
+  ['Is it difficult?','難しいの?'],
+  ['Can anyone join it?','誰でも参加できるの?']]],
+ ['答える・意見',[
+  ['As for your question, I think ~.','あなたの質問についてだけど、~と思う。'],
+  ['I think (that) ~.','~だと思う。'],
+  ['I do not think (that) ~.','~だとは思わない。'],
+  ['I think students should ~.','生徒は~するべきだと思う。'],
+  ['I think it is a good idea to ~.','~するのは良い考えだと思う。'],
+  ['I have two reasons.','理由は2つあります。'],
+  ['First, ~. Second, ~.','まず~。次に~。'],
+  ['For these reasons, ~.','これらの理由で~。']]],
+ ['理由に説明をつなげる言葉',[
+  ['For example, ~.','例えば~。'],
+  ['As a result, ~.','その結果~。'],
+  ['Then, ~.','そうすると~。'],
+  ['~, so ~.','~なので~。'],
+  ['This is good for ~.','これは~にとって良い。'],
+  ['This will be useful in the future.','これは将来役に立つ。']]],
+ ['どの問題にも使える理由ネタ(+説明を足す)',[
+  ['It is good for our health.','健康に良い。'],
+  ['It is good for the environment.','環境に良い。'],
+  ['We can save money.','お金を節約できる。'],
+  ['We can save time.','時間を節約できる。'],
+  ['It is convenient.','便利だ。'],
+  ['We can make new friends.','新しい友達ができる。'],
+  ['We can learn many things.','多くのことを学べる。'],
+  ['It helps us relax.','リラックスできる。'],
+  ['It costs a lot of money.','お金がたくさんかかる。'],
+  ['It takes a lot of time.','時間がたくさんかかる。'],
+  ['It can be dangerous.','危険なこともある。'],
+  ['It is bad for our eyes.','目に悪い。']]]
+];
+var hidePhr=false;
+function renderPhr(){
+  var L=$('phrList');L.innerHTML='';L.className=hidePhr?'hide':'';
+  PHR.forEach(function(g){
+    L.append(el('h3',null,g[0]));
+    var c=el('div','card');
+    g[1].forEach(function(p){
+      var r=el('div','phr'),e=el('div','en',p[0]);
+      e.addEventListener('click',function(){if(hidePhr)e.classList.toggle('show')});
+      r.append(e,el('span',null,p[1]));c.append(r);
+    });
+    L.append(c);
+  });
+}
+$('hidePhr').addEventListener('click',function(){hidePhr=!hidePhr;this.setAttribute('aria-pressed',hidePhr);renderPhr()});
+
+var QZ=[
+ ['Eメール','I want ___ try it too.','ぼくもやってみたい。',['to','for','at'],0,'want to+動詞の原形=「~したい」。'],
+ ['Eメール','That ___ fun!','楽しそうだね!',['sounds','listens','hears'],0,'「~そうだね」は That sounds ~. 。'],
+ ['Eメール','I have two ___.','質問が2つあるよ。',['questions','question','asks'],0,'2つなので複数形の questions。'],
+ ['Eメール','How ___ do you go there?','どのくらいの頻度で行くの?',['often','many','old'],0,'頻度は How often。'],
+ ['Eメール','How ___ people were there?','何人いたの?',['many','much','long'],0,'数えられる人の数は How many。'],
+ ['Eメール','How ___ did it cost?','いくらかかったの?',['much','many','often'],0,'金額は How much。'],
+ ['Eメール','How long does it ___?','どのくらい時間がかかるの?',['take','make','have'],0,'時間がかかる=take。'],
+ ['Eメール','___ for your question, I think more people will cook at home.','あなたの質問についてだけど、家で料理する人は増えると思う。',['As','So','Because'],0,'As for ~ =「~については」。質問の文を使って答えよう。'],
+ ['Eメール','Is it far ___ your house?','それは家から遠いの?',['from','to','at'],0,'far from ~ =「~から遠い」。'],
+ ['意見','QUESTION: Should students wear uniforms?\nI think students ___ wear uniforms.','生徒は制服を着るべきだと思います。',['should','are','do'],0,'Should ~? と聞かれたら should を使ってそのまま答える。'],
+ ['意見','I ___ two reasons.','理由は2つあります。',['have','am','do'],0,'I have two reasons. は毎回使う決まり文句。'],
+ ['意見','First, it is cheap. People can save money ___ other things.','まず、安いです。ほかのことにお金を使えます。',['for','to','by'],0,'save money for ~ =「~のためにお金をとっておく」。理由のあとに説明を足すのが大事。'],
+ ['意見','___, we can buy things at night.','例えば、夜に物を買えます。',['For example','But','Finally'],0,'具体例は For example,。'],
+ ['意見','For ___ reasons, I think it is a good idea.','これらの理由で、良い考えだと思います。',['these','this','that'],0,'reasons(複数)なので these。'],
+ ['意見','I do not ___ students should have smartphones.','生徒がスマホを持つべきだとは思いません。',['think','thinks','thinking'],0,'do not のあとは動詞の原形 think。'],
+ ['意見','It ___ good for the environment.','それは環境に良いです。',['is','are','be'],0,'主語が It なので is。'],
+ ['意見','My father ___ to work by bus.','父はバスで通勤しています。',['goes','go','going'],0,'主語が3人称単数(My father)の現在形は動詞に s/es。'],
+ ['意見','There ___ many parks in my city.','私の町にはたくさんの公園があります。',['are','is','be'],0,'後ろが複数(many parks)なので are。'],
+ ['意見','I like it ___ it is fun.','楽しいので好きです。',['because','. Because','so'],0,'because でつなげる。「. Because ~.」だけの文は減点。'],
+ ['意見','People can buy things ___ going out.','人々は外出せずに物を買えます。',['without','with','for'],0,'without ~ing =「~せずに」。']
+];
+var qOrder=[],qi=0,qScore=0;
+function qStart(){qOrder=QZ.map(function(_,i){return i});for(var i=qOrder.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=qOrder[i];qOrder[i]=qOrder[j];qOrder[j]=t}qi=0;qScore=0;qShow()}
+function qShow(){
+  var fb=$('qFb'),O=$('qOpts');fb.textContent='';O.innerHTML='';$('qNext').hidden=true;
+  if(qi>=qOrder.length){$('qType').textContent='';$('qText').textContent='おつかれさま!';$('qJa').textContent=QZ.length+'問中 '+qScore+'問 正解';$('qProg').textContent='';return}
+  var q=QZ[qOrder[qi]];
+  $('qProg').textContent=(qi+1)+' / '+QZ.length+'　正解 '+qScore;
+  $('qType').textContent=q[0];$('qText').textContent=q[1];$('qJa').textContent=q[2];
+  var idx=[0,1,2];for(var i=2;i>0;i--){var j=Math.random()*(i+1)|0,t=idx[i];idx[i]=idx[j];idx[j]=t}
+  idx.forEach(function(k){
+    var b=el('button',null,q[3][k]);
+    b.addEventListener('click',function(){
+      if(!$('qNext').hidden)return;
+      var ok=k===q[4];if(ok)qScore++;
+      b.className=ok?'ok':'ng';
+      if(!ok)O.children[idx.indexOf(q[4])].className='ok';
+      fb.textContent=(ok?'⭕ 正解! ':'❌ 正解は「'+q[3][q[4]]+'」。')+q[5];
+      $('qText').textContent=q[1].replace('___',q[3][q[4]]);
+      $('qNext').hidden=false;$('qNext').focus();
+    });
+    O.append(b);
+  });
+}
+$('qNext').addEventListener('click',function(){qi++;qShow()});
+$('qRestart').addEventListener('click',qStart);
+
+// MAIL: 「Thank you for your e-mail.」は印刷済みなので解答に含めない
+var MAIL=[
+ ['Alex','I started going to a [[cooking class]] last month. I learn how to make food from different countries there. Last week, I made Italian pasta, and my family loved it. Do you think more young people will start cooking at home in the future?',
+  '先月から料理教室に通い始めたよ。そこでいろいろな国の料理の作り方を習っているんだ。先週はイタリアのパスタを作って、家族が大喜びしたよ。将来、家で料理を始める若い人は増えると思う?',
+  [[1,'It’s great that you are learning to cook. Your pasta sounds delicious!'],[2,'I have two questions. How often do you go to the class? Is it expensive?'],[3,'As for your question, I think more young people will cook at home.'],[4,'It is cheaper and healthier than eating out.']],
+  '料理を習っているなんてすごいね。パスタ、おいしそう! 質問が2つあるよ。教室にはどのくらい通っているの? 高いの? あなたの質問だけど、家で料理する若い人は増えると思うよ。外食より安くて健康的だからね。'],
+ ['Emma','A [[new park]] opened near my house last week. There is a big pond and many flowers, so I go there every day with my dog. Many people visit it on weekends. Do you think cities should make more parks?',
+  '先週、家の近くに新しい公園ができたよ。大きな池とたくさんの花があるから、毎日犬と行っているんだ。週末はたくさんの人が来るよ。都市はもっと公園を作るべきだと思う?',
+  [[1,'That sounds like a nice place. I’d like to visit it someday.'],[2,'I have two questions about the park. How big is it? Can people play sports there?'],[3,'As for your question, I think cities should make more parks.'],[4,'People can relax and enjoy nature without going far.']],
+  'すてきな場所だね。いつか行ってみたいな。公園について質問が2つあるよ。どのくらい広いの? そこでスポーツはできるの? あなたの質問だけど、都市はもっと公園を作るべきだと思うよ。遠くに行かなくても、くつろいで自然を楽しめるからね。'],
+ ['Tom','I joined [[a volunteer club]] at my school. We clean the beach and help at a children’s library. It’s hard work, but I feel happy when people thank us. Do you think students should do volunteer work?',
+  '学校のボランティア部に入ったよ。海岸の掃除をしたり、子ども図書館の手伝いをしたりしているんだ。大変だけど、お礼を言われるとうれしくなるよ。学生はボランティア活動をするべきだと思う?',
+  [[1,'That’s wonderful! I’m glad you enjoy your new club.'],[2,'I have two questions. How many members are there in the club? How often do you do the activities?'],[3,'As for your question, I think students should do volunteer work.'],[4,'They can learn a lot by helping other people.']],
+  'すばらしいね! 新しい部活を楽しんでいてうれしいよ。質問が2つあるよ。部員は何人いるの? 活動はどのくらいの頻度でしているの? あなたの質問だけど、学生はボランティア活動をするべきだと思うよ。人を助けることで多くを学べるからね。'],
+ ['Lisa','I bought [[an electric bike]] last month. Now I ride it to school every day. It is easy to climb hills, and I don’t need to take the bus anymore. Do you think more people will use bikes in the future?',
+  '先月、電動自転車を買ったよ。今は毎日それで学校に行っているんだ。坂道も楽に登れるし、もうバスに乗らなくていいの。将来、自転車を使う人は増えると思う?',
+  [[1,'Your new bike sounds great. I want one too!'],[2,'I have two questions. How long does it take to charge the battery? Was it expensive?'],[3,'As for your question, I think more people will use bikes.'],[4,'Riding a bike is good for our health and the environment.']],
+  '新しい自転車、すごく良さそうだね。ぼくもほしい! 質問が2つあるよ。バッテリーの充電にはどのくらい時間がかかるの? 高かった? あなたの質問だけど、自転車を使う人は増えると思うよ。自転車に乗るのは健康にも環境にも良いからね。'],
+ ['Mike','Last Sunday, I went to [[a language exchange event]] in my city. I talked with people from Japan, Spain, and Brazil. It was a little difficult, but very exciting. Do you think it is important to learn foreign languages?',
+  '先週の日曜日、市の語学交流イベントに行ったよ。日本やスペイン、ブラジルの人と話したんだ。少し難しかったけど、すごく楽しかった。外国語を学ぶことは大切だと思う?',
+  [[1,'That sounds exciting. I want to go to an event like that.'],[2,'I have two questions. How many people were there? Was it free?'],[3,'As for your question, I think it is important to learn foreign languages.'],[4,'We can make friends with people from other countries.']],
+  'わくわくするね。ぼくもそういうイベントに行ってみたい。質問が2つあるよ。何人いたの? 無料だった? あなたの質問だけど、外国語を学ぶことは大切だと思うよ。外国の人と友達になれるからね。'],
+ ['Ben','This summer, I went to [[a summer camp]] in the mountains for a week. We cooked our meals outside and watched the stars at night. I made many new friends there. Do you think children should spend more time in nature?',
+  'この夏、山のサマーキャンプに1週間行ったよ。外でごはんを作って、夜は星を見たんだ。新しい友達もたくさんできたよ。子どもはもっと自然の中で過ごすべきだと思う?',
+  [[1,'Your summer camp sounds wonderful. I’m sure the stars were beautiful.'],[2,'I have two questions. How many people were at the camp? How much did it cost?'],[3,'As for your question, I think children should spend more time in nature.'],[4,'They can stay healthy and learn many things there.']],
+  'サマーキャンプ、すばらしそうだね。星はきっときれいだっただろうね。質問が2つあるよ。キャンプには何人いたの? いくらかかったの? あなたの質問だけど、子どもはもっと自然の中で過ごすべきだと思うよ。自然の中なら健康でいられるし、多くのことを学べるからね。']
+];
+// OP label 1=意見・まとめ 2=理由 3=説明
+var OP=[
+ ['Do you think students should have homework every day?','生徒は毎日宿題をするべきだと思いますか。',
+  [[1,'I think students should have homework every day. I have two reasons.'],[2,'First, homework helps students remember what they learned in class.'],[3,'For example, they can review new words at home.'],[2,'Second, homework teaches students how to manage their time.'],[3,'This skill will be useful in the future.'],[1,'For these reasons, I think daily homework is necessary.']],
+  '生徒は毎日宿題をするべきだと思います。理由は2つあります。まず、宿題は授業で学んだことを覚えるのに役立ちます。例えば、家で新しい単語を復習できます。次に、宿題で時間の使い方を学べます。この力は将来役に立ちます。これらの理由で、毎日の宿題は必要だと思います。'],
+ ['Do you think it is good for children to have smartphones?','子どもがスマートフォンを持つのは良いことだと思いますか。',
+  [[1,'I do not think it is good for children to have smartphones. I have two reasons.'],[2,'First, children may spend too much time on games.'],[3,'This is bad for their eyes and their studies.'],[2,'Second, they may get into trouble online.'],[3,'For example, they may meet dangerous people on social media.'],[1,'For these reasons, children should not have smartphones.']],
+  '子どもがスマホを持つのは良くないと思います。理由は2つあります。まず、ゲームに時間を使いすぎるかもしれません。これは目にも勉強にも悪いです。次に、ネットでトラブルにあうかもしれません。例えば、SNSで危険な人と出会うかもしれません。これらの理由で、子どもはスマホを持つべきではありません。'],
+ ['Do you think more people will shop online in the future?','将来、オンラインで買い物をする人は増えると思いますか。',
+  [[1,'I think more people will shop online in the future. I have two reasons.'],[2,'First, online shopping is convenient.'],[3,'People can buy things at any time without going out.'],[2,'Second, prices online are often cheaper than in stores,'],[3,'so people can save money.'],[1,'For these reasons, I think online shopping will become more popular.']],
+  '将来、ネットで買い物をする人は増えると思います。理由は2つあります。まず、ネット通販は便利です。外出せずにいつでも物を買えます。次に、ネットの価格はお店より安いことが多いので、お金を節約できます。これらの理由で、ネット通販はもっと広まると思います。'],
+ ['Do you think schools should start later in the morning?','学校は朝もっと遅く始まるべきだと思いますか。',
+  [[1,'I think schools should start later in the morning. I have two reasons.'],[2,'First, many students feel sleepy in morning classes.'],[3,'If they sleep longer, they can concentrate better.'],[2,'Second, teachers can have more time to prepare for their lessons.'],[3,'As a result, their classes will improve.'],[1,'For these reasons, starting school later is a good idea.']],
+  '学校は朝もっと遅く始まるべきだと思います。理由は2つあります。まず、多くの生徒は朝の授業で眠くなります。長く眠れば、もっと集中できます。次に、先生が授業の準備をする時間が増えます。その結果、授業が良くなります。これらの理由で、学校を遅く始めるのは良い考えです。'],
+ ['Do you think people should use public transportation more?','人々は公共交通機関をもっと使うべきだと思いますか。',
+  [[1,'I think people should use public transportation more. I have two reasons.'],[2,'First, it is good for the environment.'],[3,'Buses and trains produce less CO2 than cars do.'],[2,'Second, it can reduce traffic jams in big cities.'],[3,'As a result, people can get to work or school on time.'],[1,'For these reasons, public transportation is a good choice.']],
+  '人々は公共交通機関をもっと使うべきだと思います。理由は2つあります。まず、環境に良いです。バスや電車は車よりCO2を出しません。次に、大都市の交通渋滞を減らせます。その結果、時間どおりに会社や学校に着けます。これらの理由で、公共交通機関は良い選択です。'],
+ ['Do you think high school students should have part-time jobs?','高校生はアルバイトをするべきだと思いますか。',
+  [[1,'I think high school students should have part-time jobs. I have two reasons.'],[2,'First, they can learn how hard it is to earn money.'],[3,'Then, they will use money more carefully.'],[2,'Second, they can talk with many kinds of people at work.'],[3,'This experience will help them in the future.'],[1,'For these reasons, part-time jobs are good for them.']],
+  '高校生はアルバイトをするべきだと思います。理由は2つあります。まず、お金を稼ぐ大変さを学べます。そうすると、お金をもっと大切に使うようになります。次に、職場でいろいろな人と話せます。この経験は将来役に立ちます。これらの理由で、アルバイトは高校生にとって良いです。'],
+ ['Is it a good idea for students to study abroad?','学生が留学するのは良い考えですか。',
+  [[1,'I think it is a good idea for students to study abroad. I have two reasons.'],[2,'First, they can improve their language skills quickly.'],[3,'They have to use the language every day.'],[2,'Second, they can learn about different cultures by living in another country.'],[3,'This helps them understand other people.'],[1,'For these reasons, studying abroad is a good idea.']],
+  '学生が留学するのは良い考えだと思います。理由は2つあります。まず、語学力を早く伸ばせます。毎日その言葉を使わなければならないからです。次に、外国で暮らすことで違う文化を学べます。これは他の人を理解するのに役立ちます。これらの理由で、留学は良い考えです。'],
+ ['Do you think people will read more e-books in the future?','将来、人々は電子書籍をもっと読むようになると思いますか。',
+  [[1,'I think people will read more e-books in the future. I have two reasons.'],[2,'First, e-books are easy to carry.'],[3,'People can keep many books on one small device.'],[2,'Second, e-books are often cheaper than paper books,'],[3,'so people can buy more books.'],[1,'For these reasons, I think e-books will become more popular.']],
+  '将来、人々は電子書籍をもっと読むようになると思います。理由は2つあります。まず、電子書籍は持ち運びが簡単です。小さな端末1つにたくさんの本を入れられます。次に、電子書籍は紙の本より安いことが多いので、より多くの本を買えます。これらの理由で、電子書籍はもっと人気になると思います。'],
+ ['Should students wear school uniforms?','生徒は制服を着るべきですか。',
+  [[1,'I think students should wear school uniforms. I have two reasons.'],[2,'First, students do not have to choose their clothes every morning.'],[3,'They can save time and get ready quickly.'],[2,'Second, uniforms make all students look the same.'],[3,'As a result, students will not worry about their fashion.'],[1,'For these reasons, school uniforms are a good idea.']],
+  '生徒は制服を着るべきだと思います。理由は2つあります。まず、毎朝着る服を選ばなくてすみます。時間を節約して、すぐに準備ができます。次に、制服だと全員が同じ見た目になります。その結果、生徒はファッションのことで悩まなくなります。これらの理由で、制服は良い考えです。'],
+ ['Should families make time to eat dinner together?','家族は一緒に夕食を食べる時間を作るべきですか。',
+  [[1,'I think families should make time to eat dinner together. I have two reasons.'],[2,'First, family members can talk about their day.'],[3,'This helps them understand each other better.'],[2,'Second, children can learn good table manners from their parents.'],[3,'These manners will be useful when they become adults.'],[1,'For these reasons, eating dinner together is important.']],
+  '家族は一緒に夕食を食べる時間を作るべきだと思います。理由は2つあります。まず、家族がその日のことを話せます。これはお互いをもっと理解するのに役立ちます。次に、子どもは親から良い食事のマナーを学べます。このマナーは大人になったときに役立ちます。これらの理由で、一緒に夕食を食べることは大切です。']
+];
+var CHK={
+ mail:['感想を2文書いた','下線部の「特徴」について質問を2つ書いた(メールに書いてあることは聞かない)','相手の最後の質問に、質問の文を使って答えた','答えの理由を書いた','40〜50語に収まっている(印刷済みの文は数えない)','文の最初は大文字、最後はピリオドか「?」'],
+ op:['最初に意見をはっきり書いた(QUESTIONの文を使う)','理由を2つ書いた(First / Second)','それぞれの理由に説明を1文つけた','2つの理由は別の内容になっている','最後にまとめを書いた','50〜60語に収まっている','Because だけの文がない・三単現のs・つづりを見直した']
+};
+var LBL={mail:{1:'感想',2:'質問2つ',3:'答え',4:'理由'},op:{1:'意見・まとめ',2:'理由',3:'説明'}};
+var TPL={mail:'That sounds  ! I want to  .\nI have two questions.  ?  ?\nAs for your question, I think  .\n .',op:'I think  . I have two reasons.\nFirst,  .  .\nSecond,  .  .\nFor these reasons,  .'};
+var pk='mail',pi={mail:0,op:0};
+function count(t){return t.split(/\s+/).filter(function(w){return /[A-Za-z0-9]/.test(w)}).length}
+function key(){return 'w3_'+pk+'_'+pi[pk]}
+function pShow(){
+  var list=pk==='mail'?MAIL:OP,i=pi[pk],d=list[i],P=$('pPrompt');
+  $('pProg').textContent=(pk==='mail'?'Eメール ':'意見 ')+(i+1)+' / '+list.length;
+  P.innerHTML='';$('pTrText').hidden=true;$('pModel').hidden=true;$('pShow').textContent='解答例を見る';
+  if(pk==='mail'){
+    P.append(el('p','mut','下線部の特徴について質問を2つして、最後の質問に答えよう。40〜50語。'));
+    var m=el('div','mail');m.append(document.createTextNode('Hi!\n\n'));
+    d[1].split(/(\[\[.*?\]\])/).forEach(function(s){if(/^\[\[/.test(s))m.append(el('u',null,s.slice(2,-2)));else m.append(document.createTextNode(s))});
+    m.append(document.createTextNode('\n\nYour friend,\n'+d[0]));
+    P.append(m);$('pTrText').textContent=d[2];
+    $('pTop').textContent='Hi, '+d[0]+'!\nThank you for your e-mail.';$('pBot').textContent='Best wishes,';
+  }else{
+    P.append(el('p','mut','意見と理由を2つ書こう。理由には説明を1文ずつ。50〜60語。'));
+    var c=el('div','card');c.append(el('div','mut','QUESTION'),el('div','en q',d[0]));P.append(c);
+    $('pTrText').textContent=d[1];$('pTop').textContent='';$('pBot').textContent='';
+  }
+  $('pText').value=store(key())||'';wc();
+  var C=$('pChecks');C.innerHTML='';C.append(el('div','mut','書き終わったらチェック'));
+  CHK[pk].forEach(function(t){var l=el('label'),b=document.createElement('input');b.type='checkbox';l.append(b,document.createTextNode(t));C.append(l)});
+}
+function wc(){
+  var n=count($('pText').value),lo=pk==='mail'?40:50,hi=pk==='mail'?50:60,w=$('pWc');
+  w.textContent=n+'語(目安 '+lo+'〜'+hi+')'+(n<lo?' あと'+(lo-n)+'語':n>hi?' '+(n-hi)+'語オーバー':' OK!');
+  w.className='wc'+(n>=lo&&n<=hi?' good':'');
+}
+var tmr;$('pText').addEventListener('input',function(){wc();clearTimeout(tmr);var v=this.value,k=key();tmr=setTimeout(function(){store(k,v)},300)});
+$('pTpl').addEventListener('click',function(){var t=$('pText');t.value=t.value.trim()?t.value+'\n'+TPL[pk]:TPL[pk];store(key(),t.value);wc();t.focus()});
+$('pTr').addEventListener('click',function(){$('pTrText').hidden=!$('pTrText').hidden});
+$('pShow').addEventListener('click',function(){
+  var M=$('pModel');
+  if(!M.hidden){M.hidden=true;this.textContent='解答例を見る';return}
+  var list=pk==='mail'?MAIL:OP,d=list[pi[pk]],parts=pk==='mail'?d[3]:d[2],ja=pk==='mail'?d[4]:d[3];
+  M.innerHTML='';M.append(el('div','mut','解答例(色は型のパーツ)'));
+  var e=el('div','en'),all=[];
+  if(pk==='mail')e.append(el('div','pre','Hi, '+d[0]+'!'),el('div','pre','Thank you for your e-mail.'));
+  var body=el('div');parts.forEach(function(p){body.append(el('span','p'+p[0],p[1]+' '));all.push(p[1])});e.append(body);
+  if(pk==='mail')e.append(el('div','pre','Best wishes,'));
+  M.append(e);
+  var lg=el('div','legend');Object.keys(LBL[pk]).forEach(function(k){lg.append(el('i','p'+k,'■ '+LBL[pk][k]))});
+  if(pk==='mail')lg.append(el('i','pre','■ 印刷済み(語数に入らない)'));
+  M.append(lg);
+  M.append(el('p','mut',count(all.join(' '))+'語'));
+  M.append(el('h3',null,'日本語訳'),el('p',null,ja));
+  M.hidden=false;this.textContent='解答例をかくす';
+});
+function move(d){var n=(pk==='mail'?MAIL:OP).length;pi[pk]=(pi[pk]+d+n)%n;store('w3_pos',pi);pShow()}
+$('pPrev').addEventListener('click',function(){move(-1)});$('pNext').addEventListener('click',function(){move(1)});
+
+function seg(sec,fn){sec.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){sec.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});fn(b.dataset.k)})})}
+seg($('v-learn'),function(k){['mail','op','mis'].forEach(function(x){$('learn-'+x).hidden=x!==k})});
+seg($('v-prac'),function(k){pk=k;pShow()});
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  ['learn','phr','quiz','prac'].forEach(function(v){$('v-'+v).hidden=v!==b.dataset.v});
+  store('w3_tab',b.dataset.v);window.scrollTo(0,0);
+})});
+var sp=store('w3_pos');if(sp&&typeof sp.mail==='number'){pi.mail=Math.min(sp.mail,MAIL.length-1);pi.op=Math.min(sp.op||0,OP.length-1)}
+renderPhr();qStart();pShow();
+var st=store('w3_tab');if(st){var tb=document.querySelector('.tabs button[data-v="'+st+'"]');if(tb)tb.click()}
+})();
+</script>
+</body>
+</html>
