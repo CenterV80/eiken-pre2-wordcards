@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="準2級リスニング">
+<meta name="theme-color" content="#0f6b5c">
+<title>準2級 リスニング</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2330;--mut:#667180;--line:#d7dde4;--ac:#0f6b5c;--aci:#fff;--soft:#e3f2ee;--warn:#b5590f;--warnsoft:#fdf0e3;--s:#2563c9;--ss:#dfe9fb;--v:#c2410c;--vs:#fde7dc;--o:#0f7a3c;--os:#dcf3e5;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323d;--ac:#45d1b2;--aci:#0b1210;--soft:#163a34;--warn:#f0a35e;--warnsoft:#3a2a1a;--s:#7aa7f0;--ss:#1d2b45;--v:#f28b5b;--vs:#3d2418;--o:#5fd38d;--os:#173826}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 30px) calc(env(safe-area-inset-left) + 14px)}
+.lnk{display:inline-block;font-size:.85rem;font-weight:700;color:var(--ac);text-decoration:none;margin:0 0 8px}
+h1{font-size:1.15rem;margin:0 0 4px}
+h3{font-size:.98rem;margin:16px 0 6px;color:var(--ac)}
+.mut{color:var(--mut);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;font:inherit;padding:7px 4px;border-radius:7px;font-size:.84rem;font-weight:700;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--aci)}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin:10px 0}
+.dia svg{display:block;width:100%;height:auto}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-size:13px;fill:var(--ink)}
+svg .sm{font-size:11px;fill:var(--mut)} svg .b{font-weight:700}
+svg .cs{fill:var(--ss);stroke:var(--s);stroke-width:1.5} svg .cv{fill:var(--vs);stroke:var(--v);stroke-width:1.5} svg .co{fill:var(--os);stroke:var(--o);stroke-width:1.5}
+svg .ts{fill:var(--s)} svg .tv{fill:var(--v)} svg .to{fill:var(--o)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.btn{font:inherit;font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;cursor:pointer}
+.btn.pri{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.play{width:100%;font-size:1.05rem;padding:16px}
+select{font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;font:inherit;font-family:ui-serif,Georgia,serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer}
+.opts button.ok{border-color:var(--ac);background:var(--soft)}
+.opts button.ng{border-color:var(--warn);background:var(--warnsoft)}
+.fb{margin-top:10px;font-size:.92rem}
+.script{font-family:ui-serif,Georgia,serif;white-space:pre-wrap;line-height:1.7}
+.ja{color:var(--mut);font-size:.9rem;white-space:pre-wrap;margin-top:8px}
+.warn{background:var(--warnsoft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.tip{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<a class="lnk" href="../">← 準2級 学習アプリ トップ</a>
+<h1>準2級 リスニング</h1>
+<p class="mut">スマホの英語読み上げ機能で音声を流します。音が出ない場合はマナーモードと音量を確認してください。</p>
+<div class="warn" id="noTts" hidden>この端末・ブラウザでは読み上げ機能が使えません。iPhoneのSafariやChromeで開いてください。スクリプトを見ながらの練習はできます。</div>
+
+<div class="dia" role="img" aria-label="リスニング第1部から第3部の構成図">
+<svg viewBox="0 0 340 124" xmlns="http://www.w3.org/2000/svg">
+ <rect x="6" y="6" width="328" height="34" rx="8" class="cs"/><text x="16" y="28" class="b ts">第1部</text><text x="70" y="28">会話 → 最後の発言への応答を選ぶ</text><text x="326" y="28" text-anchor="end" class="b">10問</text>
+ <rect x="6" y="46" width="328" height="34" rx="8" class="cv"/><text x="16" y="68" class="b tv">第2部</text><text x="70" y="68">会話 → 質問に答える</text><text x="326" y="68" text-anchor="end" class="b">10問</text>
+ <rect x="6" y="86" width="328" height="34" rx="8" class="co"/><text x="16" y="108" class="b to">第3部</text><text x="70" y="108">短い文章 → 質問に答える</text><text x="326" y="108" text-anchor="end" class="b">10問</text>
+</svg></div>
+
+<div class="seg" role="group" aria-label="パート">
+  <button data-p="0" aria-pressed="true">第1部</button>
+  <button data-p="1" aria-pressed="false">第2部</button>
+  <button data-p="2" aria-pressed="false">第3部</button>
+</div>
+<div class="tip" id="partTip"></div>
+
+<div class="row"><span class="mut grow" id="pos"></span><label class="mut">速さ <select id="rate"><option value="0.75">ゆっくり</option><option value="0.9" selected>ふつう</option><option value="1">本番に近い</option></select></label></div>
+<div class="card">
+  <button class="btn pri play" id="playBtn">▶ 音声を流す</button>
+  <div class="opts" id="opts"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="showOpt" hidden>選択肢を文字で見る</button></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div id="after" hidden>
+    <h3>スクリプト</h3><div class="script" id="script"></div>
+    <div class="ja" id="ja"></div>
+  </div>
+</div>
+<div class="row"><button class="btn grow" id="prev">← 前</button><button class="btn grow" id="next">次 →</button></div>
+<p class="mut" id="score"></p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+/* 第1部: [会話[[話者,文]...], [選択肢3つ], 正解, 和訳] W=女性 M=男性 */
+var P1=[
+ [[['W','Hi, Tom. Are you going to the school festival this weekend?'],['M','Yes, I’m going to sing with my band.'],['W','Really? What time will you perform?']],['At two o’clock in the gym.','I bought a new guitar.','It was a lot of fun.'],0,'女:こんにちは、トム。今週末の文化祭に行く?\n男:うん、バンドで歌うんだ。\n女:本当? 何時に出るの?\n→ 正解:体育館で2時だよ。'],
+ [[['M','Excuse me. I’m looking for a gift for my mother.'],['W','How about this scarf? It’s very popular.'],['M','It’s nice. How much is it?']],['It’s thirty dollars.','It’s made of wool.','You can pay by card.'],0,'男:すみません。母へのプレゼントを探しています。\n女:このスカーフはいかがですか。とても人気です。\n男:いいですね。いくらですか。\n→ 正解:30ドルです。'],
+ [[['W','Dad, can you drive me to the station?'],['M','Sure. What time is your train?'],['W','It leaves at seven fifteen.']],['OK. Let’s leave home at seven.','The station is very big.','I took the train yesterday.'],0,'女:お父さん、駅まで車で送ってくれる?\n男:いいよ。電車は何時?\n女:7時15分発だよ。\n→ 正解:わかった。7時に家を出よう。'],
+ [[['M','Hello. I’d like to make a reservation for dinner tonight.'],['W','Certainly. How many people?'],['M','Four, please.']],['What time would you like to come?','We are closed on Mondays.','The steak is very good.'],0,'男:もしもし。今夜の夕食の予約をしたいのですが。\n女:かしこまりました。何名様ですか。\n男:4人です。\n→ 正解:何時にいらっしゃいますか。'],
+ [[['W','You look happy, Ken.'],['M','I passed my driving test today!'],['W','Congratulations! When will you get a car?']],['Maybe next year, when I save enough money.','I practiced very hard.','My father drives a red car.'],0,'女:うれしそうね、ケン。\n男:今日、運転免許の試験に受かったんだ!\n女:おめでとう! 車はいつ買うの?\n→ 正解:たぶん来年、お金が十分たまったらね。'],
+ [[['M','Mom, I can’t find my soccer shoes.'],['W','Did you look under your bed?'],['M','Yes, but they weren’t there.']],['Then check the front door.','You should buy new socks.','Your game was exciting.'],0,'男:お母さん、サッカーシューズが見つからないよ。\n女:ベッドの下は見た?\n男:うん、でもなかった。\n→ 正解:じゃあ玄関を見てみて。'],
+ [[['W','Excuse me. Does this bus go to the city library?'],['M','No, it doesn’t. You need to take bus number five.'],['W','Where can I catch it?']],['At the bus stop across the street.','It takes about twenty minutes.','The library closes at six.'],0,'女:すみません。このバスは市立図書館に行きますか。\n男:いいえ、行きません。5番のバスに乗る必要があります。\n女:どこで乗れますか。\n→ 正解:通りの向こう側のバス停です。'],
+ [[['M','Lisa, have you finished the science report?'],['W','Not yet. It’s harder than I thought.'],['M','Do you want to work on it together after school?']],['That would be great. Thanks.','I finished it last week.','Science is my favorite subject.'],0,'男:リサ、理科のレポートは終わった?\n女:まだ。思ったより難しくて。\n男:放課後、一緒にやらない?\n→ 正解:それはありがたいな。ありがとう。']
+];
+/* 第2部: [会話, 質問, [選択肢4], 正解, 和訳] */
+var P2=[
+ [[['W','Hi, Mike. How was your weekend?'],['M','Not so good. I wanted to go camping, but it rained all weekend.'],['W','That’s too bad. What did you do instead?'],['M','I stayed home and watched movies with my brother.']],'What did Mike do last weekend?',['He watched movies at home.','He went camping.','He visited his brother.','He went to the cinema.'],0,'女:こんにちは、マイク。週末はどうだった?\n男:いまいち。キャンプに行きたかったけど、週末ずっと雨だったんだ。\n女:残念だったね。代わりに何をしたの?\n男:家で弟と映画を見たよ。\n質問:マイクは先週末何をしましたか。'],
+ [[['M','Excuse me. I bought this shirt here yesterday, but it’s too small.'],['W','I’m sorry. Would you like a larger size?'],['M','Yes, please. Do you have it in large?'],['W','Let me check. Yes, here you are.']],'What is the man’s problem?',['His shirt is too small.','He lost his receipt.','The shirt is too expensive.','The store is closed.'],0,'男:すみません。昨日ここでこのシャツを買ったのですが、小さすぎて。\n女:申し訳ありません。大きいサイズになさいますか。\n男:はい、お願いします。Lサイズはありますか。\n女:確認します。はい、こちらです。\n質問:男性の問題は何ですか。'],
+ [[['W','Ken, you’re late again.'],['M','Sorry, Ms. Smith. I missed the bus this morning.'],['W','You should get up earlier.'],['M','I will. I’ll set two alarms tonight.']],'Why was Ken late?',['He missed the bus.','He forgot his homework.','His alarm was broken.','He was sick.'],0,'女:ケン、また遅刻ね。\n男:すみません、スミス先生。今朝バスに乗り遅れました。\n女:もっと早く起きなさい。\n男:そうします。今夜は目覚ましを2つかけます。\n質問:ケンはなぜ遅刻しましたか。(目覚ましは「これからかける」話なので、こわれたわけではない)'],
+ [[['M','Honey, what should we have for dinner tonight?'],['W','How about curry?'],['M','We had curry last night. Let’s go out for sushi.'],['W','Good idea. I’ll call the restaurant.']],'What will the woman do next?',['Call a restaurant.','Make curry.','Buy some fish.','Go to the supermarket.'],0,'男:ねえ、今夜の夕食は何にしようか。\n女:カレーはどう?\n男:昨日の夜カレーだったよ。お寿司を食べに行こう。\n女:いいわね。お店に電話するわ。\n質問:女性は次に何をしますか。'],
+ [[['W','Hello, Green Hotel.'],['M','Hi. I have a reservation for tomorrow, but I need to change it to Friday.'],['W','Certainly. May I have your name?'],['M','It’s John Baker.']],'Why is the man calling?',['To change his reservation.','To cancel his reservation.','To ask about the price.','To find the hotel.'],0,'女:はい、グリーンホテルです。\n男:もしもし。明日の予約をしているのですが、金曜日に変更したいんです。\n女:かしこまりました。お名前をうかがえますか。\n男:ジョン・ベイカーです。\n質問:男性はなぜ電話していますか。(cancel=取り消しではなく change=変更)'],
+ [[['M','Emma, are you going to join the tennis club?'],['W','I was thinking about it, but I joined the art club instead.'],['M','Why? You’re good at tennis.'],['W','I know, but I want to try something new.']],'Why did Emma join the art club?',['She wanted to try something new.','She is not good at tennis.','Her friend asked her to.','The tennis club was full.'],0,'男:エマ、テニス部に入るの?\n女:考えていたけど、代わりに美術部に入ったの。\n男:どうして? テニス上手なのに。\n女:そうだけど、何か新しいことに挑戦したいの。\n質問:エマはなぜ美術部に入りましたか。'],
+ [[['W','Excuse me. Is this seat taken?'],['M','No, it’s free. Please sit down.'],['W','Thanks. Are you also going to the concert?'],['M','Yes, I am. I’m a big fan of the band.']],'Where are they probably going?',['To a concert.','To a soccer game.','To a movie theater.','To a museum.'],0,'女:すみません。この席は空いていますか。\n男:はい、空いています。どうぞ。\n女:ありがとう。あなたもコンサートに行くんですか。\n男:はい。そのバンドの大ファンなんです。\n質問:2人はおそらくどこへ行くところですか。'],
+ [[['M','Mom, can I borrow some money? I want to buy a new video game.'],['W','You got your allowance last week. Did you spend it all?'],['M','Yes, I bought some comic books.'],['W','Then you’ll have to wait until next month.']],'What does the mother tell the boy?',['He has to wait until next month.','He can buy the game today.','He should sell his comic books.','He can borrow money from his father.'],0,'男:お母さん、お金を貸してくれない? 新しいゲームを買いたいんだ。\n女:先週おこづかいをもらったでしょう。全部使ったの?\n男:うん、漫画を買ったんだ。\n女:じゃあ来月まで待たないとね。\n質問:母親は男の子に何と言っていますか。']
+];
+/* 第3部: [文章, 質問, [選択肢4], 正解, 和訳] */
+var P3=[
+ ['Yuka likes animals very much. Last summer, she worked as a volunteer at a zoo. She cleaned the animals’ cages and gave them food. She enjoyed the work so much that she now wants to become a zookeeper in the future.','What does Yuka want to do in the future?',['Work at a zoo.','Become a doctor.','Open a pet shop.','Travel abroad.'],0,'ユカは動物が大好きだ。去年の夏、動物園でボランティアとして働いた。動物のおりを掃除し、エサをあげた。その仕事がとても楽しかったので、今は将来動物園の飼育員になりたいと思っている。\n質問:ユカは将来何をしたいですか。(zookeeper=動物園で働く人)'],
+ ['Attention, shoppers. Thank you for shopping at City Mart. Today only, all fruits and vegetables are twenty percent off. Also, if you spend more than fifty dollars, you will get a free shopping bag. The store will close at nine tonight.','What will shoppers get if they spend more than fifty dollars?',['A free shopping bag.','Free fruit.','Twenty dollars.','A discount on meat.'],0,'お客様にお知らせします。シティマートでのお買い物ありがとうございます。本日限り、果物と野菜はすべて20%引きです。また、50ドル以上お買い上げの方には、買い物袋を無料で差し上げます。当店は今夜9時に閉店します。\n質問:50ドル以上買い物をすると何がもらえますか。'],
+ ['Tom’s family moved to a new town last month. At first, he felt lonely because he didn’t know anyone. Then he joined the basketball team at his new school. Now he has many friends and enjoys practicing with them after school.','How did Tom make friends?',['He joined a basketball team.','He moved to a new town.','He went to a party.','He called his old friends.'],0,'トムの家族は先月新しい町に引っ越した。最初、彼は知り合いがいなくて寂しかった。それから新しい学校のバスケットボール部に入った。今では友達がたくさんいて、放課後一緒に練習するのを楽しんでいる。\n質問:トムはどうやって友達を作りましたか。'],
+ ['Penguins are birds, but they cannot fly. Instead, they are very good swimmers. They use their wings like fins to move quickly through the water. Some penguins can stay under water for more than twenty minutes to catch fish.','What is one thing we learn about penguins?',['They use their wings to swim.','They can fly short distances.','They only eat plants.','They cannot stay under water.'],0,'ペンギンは鳥だが、飛ぶことはできない。その代わり、泳ぐのがとても上手だ。翼をひれのように使って、水中をすばやく進む。魚をとるために20分以上水中にいられるペンギンもいる。\n質問:ペンギンについてわかることの1つは何ですか。'],
+ ['Mr. Kato is a high school teacher. Every morning, he gets up at five and goes jogging in the park. He says jogging helps him feel fresh before work. On weekends, he sometimes runs in marathons with his students.','Why does Mr. Kato go jogging?',['It helps him feel fresh.','His doctor told him to.','He wants to lose weight.','His students asked him to.'],0,'加藤先生は高校の先生だ。毎朝5時に起きて公園でジョギングをする。ジョギングをすると仕事の前にすっきりした気分になると言う。週末には、ときどき生徒と一緒にマラソン大会に出る。\n質問:加藤先生はなぜジョギングをしますか。'],
+ ['Good morning, everyone. This is your captain speaking. We will arrive in Sydney in about thirty minutes. The weather in Sydney is sunny, and the temperature is twenty-five degrees. Please fasten your seat belts and return your seats to the upright position.','Where is the speaker?',['On an airplane.','At a train station.','In a classroom.','On a bus.'],0,'皆様、おはようございます。機長です。あと約30分でシドニーに到着します。シドニーの天気は晴れ、気温は25度です。シートベルトをお締めになり、座席を元の位置にお戻しください。\n質問:話し手はどこにいますか。(captain=機長、seat belts がヒント)'],
+ ['Mika wanted to buy a new bicycle. It cost three hundred dollars, but she only had one hundred dollars. So she decided to work part-time at a bakery on weekends. After four months, she finally had enough money to buy the bicycle.','How did Mika get the money for the bicycle?',['By working at a bakery.','Her parents gave it to her.','She sold her old bicycle.','She won a contest.'],0,'ミカは新しい自転車を買いたかった。300ドルしたが、100ドルしか持っていなかった。そこで週末にパン屋でアルバイトをすることにした。4か月後、ついに自転車を買えるだけのお金がたまった。\n質問:ミカはどうやって自転車のお金を手に入れましたか。'],
+ ['In Japan, many people send New Year’s cards to their friends and family. These cards are called nengajo. In recent years, however, more people send messages by email or social media instead. Some people say this is easier, but others think paper cards are more special.','What is one thing the speaker says about nengajo?',['Some people now send messages online instead.','They are only sent to family members.','They are sent in summer.','Everyone thinks they are easier than email.'],0,'日本では、多くの人が友人や家族に新年のカードを送る。このカードは年賀状と呼ばれる。しかし近年は、その代わりにメールやSNSでメッセージを送る人が増えている。こちらの方が簡単だと言う人もいるが、紙のカードの方が特別だと考える人もいる。\n質問:話し手が年賀状について言っていることの1つは何ですか。']
+];
+var PARTS=[P1,P2,P3];
+var TIPS=['<b>本番の放送は1回だけ。</b>慣れてきたら、くり返し再生せずに1回で答える練習をしよう。<br>第1部:会話のあと、最後の発言への応答として正しいものを3つの中から選ぶ。本番では選択肢も音声だけで、問題用紙には書かれていない。<b>最後の発言(特に疑問詞)</b>に集中しよう。','第2部:会話のあとに質問が読まれる。選択肢は問題用紙に書いてある。音声が流れる前に<b>選択肢をざっと読んで</b>、何を聞かれそうか予想しよう。','第3部:短い文章のあとに質問が読まれる。選択肢は問題用紙に書いてある。<b>誰が・何を・なぜ</b>をメモするつもりで聞こう。'];
+var hasTts='speechSynthesis' in window;if(!hasTts){$('noTts').hidden=false;$('playBtn').disabled=true}
+var vW=null,vM=null;
+function pickVoices(){
+  if(!hasTts)return;var vs=speechSynthesis.getVoices().filter(function(v){return /^en[-_](US|GB|AU|CA)/i.test(v.lang)});
+  if(!vs.length)vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)});
+  var fem=/samantha|karen|victoria|zira|female|susan|allison|ava|serena|moira|tessa|fiona|google us english/i,mal=/daniel|alex|fred|david|male|tom|aaron|arthur|oliver|rishi|google uk english male/i;
+  vW=vs.filter(function(v){return fem.test(v.name)})[0]||vs[0]||null;
+  vM=vs.filter(function(v){return mal.test(v.name)&&v!==vW})[0]||vs.filter(function(v){return v!==vW})[0]||vW;
+}
+if(hasTts){pickVoices();speechSynthesis.onvoiceschanged=pickVoices}
+function utter(text,who){
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=parseFloat($('rate').value)||.9;
+  var v=who==='M'?vM:vW;if(v)u.voice=v;
+  if(vW===vM||!v)u.pitch=who==='M'?.8:1.15;
+  return u;
+}
+var part=0,idx=[0,0,0],answered={},right={},ORD={};
+function key(){return part+'-'+idx[part]}
+/* 選択肢の並び順を問題ごとにシャッフル(正解がいつも1番にならないように) */
+function order(n){var k=key();if(!ORD[k]){var a=[];for(var i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}ORD[k]=a}return ORD[k]}
+function show(){
+  var list=PARTS[part],d=list[idx[part]];
+  if(hasTts)speechSynthesis.cancel();
+  $('pos').textContent='第'+(part+1)+'部 No.'+(idx[part]+1)+' / '+list.length;
+  $('partTip').innerHTML=TIPS[part];
+  $('fb').textContent='';$('after').hidden=true;
+  var O=$('opts');O.innerHTML='';
+  var raw=part===0?d[1]:d[2],ansRaw=part===0?d[2]:d[3],ord=order(raw.length);
+  var opts=ord.map(function(i){return raw[i]}),ans=ord.indexOf(ansRaw);
+  opts.forEach(function(t,k){
+    var b=el('button',null,part===0?String(k+1):(k+1)+'. '+t);b.dataset.k=k;
+    b.addEventListener('click',function(){
+      if(answered[key()]!=null)return;answered[key()]=k;
+      var ok=k===ans;if(ok)right[key()]=1;
+      b.className=ok?'ok':'ng';O.children[ans].className='ok';
+      if(part===0)[].forEach.call(O.children,function(x,j){x.textContent=(j+1)+'. '+opts[j]});
+      $('fb').textContent=ok?'⭕ 正解!':'❌ 正解は '+(ans+1)+'。';
+      var sc=part===0?d[0]:part===1?d[0]:null;
+      $('script').textContent=(part===2?d[0]:sc.map(function(l){return (l[0]==='W'?'★ ':'☆ ')+l[1]}).join('\n'))+'\n\nQuestion: '+(part===0?'(最後の発言への応答)':d[1]);
+      $('ja').textContent=part===0?d[3]:d[4];
+      $('after').hidden=false;updScore();
+    });
+    O.append(b);
+  });
+  $('showOpt').hidden=part!==0;
+  $('prev').disabled=idx[part]===0;$('next').disabled=idx[part]===list.length-1;
+  updScore();
+}
+function updScore(){var n=PARTS[part].length,a=0,r=0;for(var i=0;i<n;i++){var k=part+'-'+i;if(answered[k]!=null)a++;if(right[k])r++}$('score').textContent='このパート:'+a+'問解答/'+r+'問正解'}
+$('showOpt').addEventListener('click',function(){var d=PARTS[0][idx[0]],ord=order(d[1].length);[].forEach.call($('opts').children,function(x,j){x.textContent=(j+1)+'. '+d[1][ord[j]]})});
+$('playBtn').addEventListener('click',function(){
+  if(!hasTts)return;speechSynthesis.cancel();
+  var d=PARTS[part][idx[part]],q=[];
+  if(part===0){var ord=order(d[1].length);d[0].forEach(function(l){q.push(utter(l[1],l[0]))});ord.forEach(function(i,k){q.push(utter('Number '+(k+1)+'. '+d[1][i],'M'))})}
+  else if(part===1){d[0].forEach(function(l){q.push(utter(l[1],l[0]))});q.push(utter('Question. '+d[1],'M'))}
+  else{q.push(utter(d[0],'W'));q.push(utter('Question. '+d[1],'M'))}
+  q.forEach(function(u){speechSynthesis.speak(u)});
+});
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});part=+b.dataset.p;show()})});
+$('prev').addEventListener('click',function(){if(idx[part]>0){idx[part]--;show()}});
+$('next').addEventListener('click',function(){if(idx[part]<PARTS[part].length-1){idx[part]++;show()}});
+show();
+})();
+</script>
+</body>
+</html>

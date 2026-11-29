@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="準2級面接">
+<meta name="theme-color" content="#0f6b5c">
+<title>準2級 面接(二次試験)</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2330;--mut:#667180;--line:#d7dde4;--ac:#0f6b5c;--aci:#fff;--soft:#e3f2ee;--warn:#b5590f;--warnsoft:#fdf0e3;--s:#2563c9;--ss:#dfe9fb;--v:#c2410c;--vs:#fde7dc;--o:#0f7a3c;--os:#dcf3e5;--c:#8b3fb0;--cs:#f1e3f8;--sky:#e8f1fb;--grass:#e2f2e2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323d;--ac:#45d1b2;--aci:#0b1210;--soft:#163a34;--warn:#f0a35e;--warnsoft:#3a2a1a;--s:#7aa7f0;--ss:#1d2b45;--v:#f28b5b;--vs:#3d2418;--o:#5fd38d;--os:#173826;--c:#d48ae6;--cs:#35213f;--sky:#18222e;--grass:#172a1c}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 30px) calc(env(safe-area-inset-left) + 14px)}
+.lnk{display:inline-block;font-size:.85rem;font-weight:700;color:var(--ac);text-decoration:none;margin:0 0 8px}
+h1{font-size:1.15rem;margin:0 0 4px}
+h3{font-size:.98rem;margin:18px 0 6px;color:var(--ac)}
+.mut{color:var(--mut);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.86rem;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin:10px 0}
+.dia svg{display:block;width:100%;height:auto}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-size:13px;fill:var(--ink)}
+svg .sm{font-size:11px;fill:var(--mut)} svg .b{font-weight:700}
+svg .cs{fill:var(--ss);stroke:var(--s);stroke-width:1.5} svg .cv{fill:var(--vs);stroke:var(--v);stroke-width:1.5} svg .co{fill:var(--os);stroke:var(--o);stroke-width:1.5} svg .cc{fill:var(--cs);stroke:var(--c);stroke-width:1.5} svg .ck{fill:var(--soft);stroke:var(--ac);stroke-width:1.5} svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .ts{fill:var(--s)} svg .tv{fill:var(--v)} svg .to{fill:var(--o)} svg .tc{fill:var(--c)} svg .ta{fill:var(--ac)}
+svg .st{stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .hd{stroke:var(--ink);stroke-width:2.2;fill:var(--card)}
+svg .pr{stroke:var(--ink);stroke-width:1.6;fill:var(--card)}
+svg .pf{stroke:var(--ink);stroke-width:1.6}
+svg .sky{fill:var(--sky)} svg .grass{fill:var(--grass)}
+svg .fl{stroke:var(--mut);stroke-width:1.5}
+svg .hint{font-size:10.5px;font-weight:700;fill:var(--v)}
+svg .rain{stroke:var(--s);stroke-width:1.5;stroke-linecap:round}
+.pass{font-family:ui-serif,Georgia,serif;font-size:1.05rem;line-height:1.75;white-space:pre-wrap}
+.ptitle{font-family:ui-serif,Georgia,serif;font-weight:700;text-align:center;font-size:1.1rem;margin-bottom:6px}
+.qa{padding:12px 0;border-top:1px solid var(--line)}
+.qa:first-child{border-top:0}
+.qe{font-family:ui-serif,Georgia,serif;font-size:1.02rem}
+.qn{font-weight:700;color:var(--ac);font-size:.9rem}
+.model{font-family:ui-serif,Georgia,serif;background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap}
+.model .ja{font-family:-apple-system,sans-serif;color:var(--mut);font-size:.86rem;display:block;margin-top:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{font:inherit;font-weight:700;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn.pri{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.timer{font-size:1.6rem;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums;min-width:3.5em}
+.tpl{padding:10px 0;border-top:1px solid var(--line)}
+.tpl:first-child{border-top:0}
+.tpl b{color:var(--ac)}
+.en{font-family:ui-serif,Georgia,serif}
+.tip{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.warn{background:var(--warnsoft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<a class="lnk" href="../">← 準2級 学習アプリ トップ</a>
+<h1>準2級 面接(二次試験)</h1>
+<p class="mut">面接は約6分。流れと答え方の型を覚えて、練習カードで声に出して練習しよう。</p>
+<nav class="tabs" role="group" aria-label="内容">
+  <button data-v="flow" aria-pressed="true">流れ</button>
+  <button data-v="tpl" aria-pressed="false">答え方の型</button>
+  <button data-v="c0" aria-pressed="false">練習カード1</button>
+  <button data-v="c1" aria-pressed="false">練習カード2</button>
+  <button data-v="c2" aria-pressed="false">練習カード3</button>
+</nav>
+
+<section id="v-flow">
+  <h3>面接の流れ</h3>
+  <div class="dia" role="img" aria-label="入室から退室までの面接の流れ図">
+  <svg viewBox="0 0 340 404" xmlns="http://www.w3.org/2000/svg" id="flowSvg"></svg></div>
+  <div class="tip"><b>態度(アティチュード)も採点されます。</b>入室から退室まで、面接官の目を見て、はっきりした声で話そう。黙ってしまうのがいちばんもったいない。</div>
+  <div class="warn">質問が聞き取れなかったら、<span class="en">"Could you repeat that, please?"</span> と聞き返してOK。何度も聞き返すのは避けよう。</div>
+</section>
+
+<section id="v-tpl" hidden>
+  <div class="card" id="tplList"></div>
+</section>
+
+<section id="v-card" hidden>
+  <div class="card">
+    <div class="row" style="margin-top:0"><span class="mut" style="flex:1">① まず20秒、黙って読む</span><span class="timer" id="timer" aria-live="polite">20</span><button class="btn pri" id="tStart">スタート</button></div>
+    <div class="ptitle" id="cTitle"></div>
+    <div class="pass" id="cPass"></div>
+    <div class="row"><button class="btn" id="readModel">▶ 音読のお手本</button><span class="mut">② 声に出して音読しよう(タイトルから読む)</span></div>
+  </div>
+  <div class="dia"><div class="mut" style="padding:0 8px">Picture A</div><div id="picA"></div></div>
+  <div class="dia"><div class="mut" style="padding:0 8px">Picture B</div><div id="picB"></div></div>
+  <div class="row" style="margin-top:0"><button class="btn" id="hintBtn" aria-pressed="false">イラストのヒントを表示</button></div>
+  <h3>③ 質問に答えよう</h3>
+  <div class="card" id="cQs"></div>
+</section>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+/* ---- 面接の流れ図 ---- */
+(function(){
+  var S=[['入室','"Hello." / "Good morning."','box'],['面接カードを渡す','"Here you are."','box'],['着席・名前を聞かれる','"My name is ~."','box'],['問題カードを受け取る','パッセージとイラストA・B','ck'],['黙読 20秒','タイトルから内容をつかむ','ck'],['音読','タイトルから読む','cs'],['No.1 パッセージの質問','According to the passage, ~?','cs'],['No.2 イラストA','人物の動作を説明','cv'],['No.3 イラストB','人物の状況を説明','cv'],['カードを裏返す','"Please turn over the card."','box'],['No.4・No.5 自分の意見','Yes / No + 理由・説明','cc'],['カードを返して退室','"Thank you. Goodbye."','box']];
+  var out='',y=6;
+  S.forEach(function(s,i){
+    out+='<rect x="8" y="'+y+'" width="324" height="28" rx="7" class="'+s[2]+'"/><text x="20" y="'+(y+19)+'" class="b">'+(i+1)+'. '+s[0]+'</text><text x="324" y="'+(y+19)+'" text-anchor="end" class="sm">'+s[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';
+    if(i<S.length-1)out+='<path d="M170 '+(y+28)+'v5" class="fl"/>';
+    y+=33;
+  });
+  $('flowSvg').innerHTML=out;
+})();
+
+/* ---- 答え方の型 ---- */
+var TPL=[
+ ['音読','タイトルから、意味のまとまりで区切って読む。わからない単語も止まらずに読み切る。','カンマ(,)とピリオド(.)で少し間をあける。'],
+ ['No.1 パッセージの質問','<b>How</b> ~? → <span class="en">By ~ing ….</span>\n<b>Why</b> ~? → <span class="en">Because they ~.</span>','答えは本文の「By doing so」「In this way」の<b>前の文</b>にあることが多い。they / it などは、文の主語に合わせて言いかえる。'],
+ ['No.2 イラストA(人物の動作)','<span class="en">A man <b>is ~ing</b> ….</span>\n<span class="en">A woman <b>is going to</b> ~.</span>(これからすること)','5人ほどの動作を、<b>現在進行形</b>で1人1文ずつ。全員分言えなくても、言える人から言う。'],
+ ['No.3 イラストB(人物の状況)','<span class="en">She <b>wants to</b> ~, <b>but</b> she can’t.</span>\n<span class="en">He <b>forgot</b> ~. / The shop <b>is closed</b>.</span>','吹き出しの中身(考えていること)と、実際の様子を<b>but</b>でつなぐと説明しやすい。'],
+ ['No.4 カードの話題についての意見','<span class="en">Do you think 〜?</span> → <span class="en">Yes. / No.</span>\n→ <span class="en">Why? / Why not?</span> と聞かれたら理由を<b>2文</b>で。','「Yes」「No」だけで終わらない。ライティングの理由ネタ(健康・お金・時間・便利・安全など)がそのまま使える。'],
+ ['No.5 自分のこと','<span class="en">Yes.</span> → <span class="en">Please tell me more.</span> → くわしく1〜2文\n<span class="en">No.</span> → <span class="en">Why not?</span> → 理由を1〜2文','本当のことでなくてOK。<b>話しやすい方</b>を選ぼう。']
+];
+(function(){var L=$('tplList');TPL.forEach(function(t){var d=el('div','tpl');d.append(el('div','qn',t[0]));var f=el('div');f.innerHTML=t[1].replace(/\n/g,'<br>');d.append(f,el('div','mut',t[2]));L.append(d)})})();
+
+/* ---- イラスト(棒人間) ---- */
+function P(x,y,o){o=o||{};var s=o.k?.8:1,sh=y+15*s,hip=y+38*s,r='';
+  r+='<line x1="'+x+'" y1="'+(y+8*s)+'" x2="'+x+'" y2="'+hip+'" class="st"/>';
+  (o.a||[[-12,18],[12,18]]).forEach(function(a){r+='<line x1="'+x+'" y1="'+sh+'" x2="'+(x+a[0]*s)+'" y2="'+(sh+a[1]*s)+'" class="st"/>'});
+  if(o.sit){r+='<polyline points="'+x+','+hip+' '+(x+15*s)+','+hip+' '+(x+15*s)+','+(hip+20*s)+'" class="st"/>'}
+  else if(o.run){r+='<polyline points="'+x+','+hip+' '+(x+14*s)+','+(hip+10*s)+' '+(x+10*s)+','+(hip+22*s)+'" class="st"/><polyline points="'+x+','+hip+' '+(x-10*s)+','+(hip+12*s)+' '+(x-20*s)+','+(hip+16*s)+'" class="st"/>'}
+  else{r+='<line x1="'+x+'" y1="'+hip+'" x2="'+(x-8*s)+'" y2="'+(hip+22*s)+'" class="st"/><line x1="'+x+'" y1="'+hip+'" x2="'+(x+8*s)+'" y2="'+(hip+22*s)+'" class="st"/>'}
+  r+='<circle cx="'+x+'" cy="'+y+'" r="'+(8*s)+'" class="hd"/>';
+  if(o.hair)r+='<path d="M'+(x-8*s)+' '+(y-1)+'q'+(8*s)+' '+(-12*s)+' '+(16*s)+' 0" class="pf" style="fill:var(--ink)"/>';
+  return r}
+function H(x,y,t){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" class="hint">'+t+'</text>'}
+function frame(inner,hints){return '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="318" height="178" rx="8" class="box"/>'+inner+'<g class="hints" style="display:none">'+hints+'</g></svg>'}
+function bubble(x,y,inner){return '<ellipse cx="'+x+'" cy="'+y+'" rx="30" ry="22" class="pr"/><circle cx="'+(x-26)+'" cy="'+(y+26)+'" r="4" class="pr"/><circle cx="'+(x-34)+'" cy="'+(y+36)+'" r="2.5" class="pr"/>'+inner}
+
+var PIC={
+ libA:frame('<line x1="6" y1="160" x2="314" y2="160" class="fl"/>'
+  +'<rect x="22" y="118" width="26" height="6" class="pr"/><line x1="24" y1="124" x2="24" y2="160" class="st"/><line x1="46" y1="124" x2="46" y2="160" class="st"/><line x1="22" y1="118" x2="22" y2="88" class="st"/>'
+  +P(32,80,{sit:1,a:[[16,14],[22,10]]})+'<rect x="46" y="84" width="28" height="34" class="pr"/><line x1="50" y1="92" x2="70" y2="92" class="fl"/><line x1="50" y1="100" x2="70" y2="100" class="fl"/>'
+  +'<rect x="96" y="40" width="44" height="120" class="pr"/><line x1="96" y1="80" x2="140" y2="80" class="fl"/><line x1="96" y1="120" x2="140" y2="120" class="fl"/><rect x="100" y="60" width="6" height="20" class="pf" style="fill:var(--ss)"/><rect x="108" y="64" width="6" height="16" class="pf" style="fill:var(--vs)"/><rect x="104" y="100" width="6" height="20" class="pf" style="fill:var(--os)"/>'
+  +P(164,98,{hair:1,a:[[-22,-14],[-10,20]]})+'<rect x="134" y="64" width="8" height="18" class="pf" style="fill:var(--cs)"/>'
+  +'<rect x="190" y="118" width="62" height="6" class="pr"/><line x1="196" y1="124" x2="196" y2="160" class="st"/><line x1="246" y1="124" x2="246" y2="160" class="st"/><rect x="214" y="94" width="30" height="22" class="pr"/><rect x="198" y="112" width="18" height="4" class="pf" style="fill:var(--line)"/>'
+  +P(204,96,{k:1,hair:1,a:[[10,12],[14,14]]})
+  +P(286,98,{k:1,a:[[14,6],[14,12]]})+'<rect x="292" y="94" width="20" height="6" class="pf" style="fill:var(--ss)"/><rect x="292" y="100" width="20" height="6" class="pf" style="fill:var(--vs)"/><rect x="292" y="106" width="20" height="6" class="pf" style="fill:var(--os)"/>',
+  H(48,176,'新聞を読む')+H(150,176,'本を棚に置く')+H(220,176,'パソコンを使う')+H(290,176,'本を運ぶ')),
+ libB:frame('<line x1="6" y1="160" x2="314" y2="160" class="fl"/><rect x="170" y="14" width="60" height="146" class="pr"/><line x1="170" y1="50" x2="230" y2="50" class="fl"/><line x1="170" y1="90" x2="230" y2="90" class="fl"/><line x1="170" y1="125" x2="230" y2="125" class="fl"/><rect x="180" y="26" width="10" height="24" class="pf" style="fill:var(--vs)"/><rect x="194" y="30" width="8" height="20" class="pf" style="fill:var(--ss)"/><rect x="186" y="66" width="8" height="24" class="pf" style="fill:var(--os)"/>'
+  +P(146,110,{k:1,hair:1,a:[[14,-26],[-10,14]]})
+  +bubble(90,54,'<rect x="84" y="44" width="12" height="20" class="pf" style="fill:var(--vs)"/>'),
+  H(160,176,'上の棚の本に手が届かない')),
+ parkA:frame('<rect x="2" y="2" width="316" height="120" class="sky"/><rect x="2" y="122" width="316" height="56" class="grass"/>'
+  +P(36,98,{hair:1,a:[[-10,18],[18,16]]})+'<path d="M54 130 Q66 140 74 146" class="fl" fill="none"/><ellipse cx="82" cy="150" rx="12" ry="7" class="pr"/><circle cx="94" cy="144" r="5" class="pr"/><line x1="76" y1="156" x2="76" y2="162" class="st"/><line x1="88" y1="156" x2="88" y2="162" class="st"/>'
+  +P(130,96,{a:[[14,-4],[14,-2]]})+'<rect x="140" y="102" width="16" height="11" rx="2" class="pr"/><circle cx="152" cy="107" r="3" class="pf" style="fill:var(--ink)"/>'
+  +'<circle cx="188" cy="150" r="13" class="pr"/><circle cx="228" cy="150" r="13" class="pr"/><polyline points="188,150 204,132 228,150 214,126 204,132" class="st"/>'+P(206,94,{k:1,hair:1,sit:1,a:[[10,14],[10,14]]})
+  +P(268,96,{hair:1,a:[[18,10],[-10,18]]})+'<rect x="282" y="116" width="14" height="12" class="pr"/><line x1="296" y1="118" x2="304" y2="112" class="st"/><circle cx="306" cy="122" r="1.5" style="fill:var(--s)"/><circle cx="304" cy="130" r="1.5" style="fill:var(--s)"/><line x1="304" y1="160" x2="304" y2="146" class="fl"/><circle cx="304" cy="143" r="4" class="pf" style="fill:var(--vs)"/><line x1="312" y1="160" x2="312" y2="150" class="fl"/><circle cx="312" cy="147" r="3.5" class="pf" style="fill:var(--cs)"/>',
+  H(52,176,'犬を散歩させる')+H(136,176,'写真を撮る')+H(208,176,'自転車に乗る')+H(278,176,'花に水をやる')),
+ parkB:frame('<line x1="6" y1="160" x2="314" y2="160" class="fl"/><rect x="170" y="30" width="130" height="130" class="pr"/><rect x="186" y="70" width="44" height="90" class="pr"/><rect x="190" y="84" width="36" height="16" rx="2" class="pf" style="fill:var(--vs)"/><text x="208" y="96" text-anchor="middle" style="font-size:8px;font-weight:700">CLOSED</text><text x="235" y="54" text-anchor="middle" class="b" style="font-size:12px">CAKE SHOP</text>'
+  +P(140,98,{hair:1,a:[[-10,18],[10,18]]})
+  +bubble(86,48,'<rect x="74" y="44" width="24" height="12" class="pf" style="fill:var(--cs)"/><rect x="74" y="40" width="24" height="4" class="pf" style="fill:var(--card)"/><circle cx="86" cy="36" r="3" style="fill:var(--v)"/>'),
+  H(160,176,'ケーキを買いたいが、店が閉まっている')),
+ stA:frame('<line x1="6" y1="160" x2="314" y2="160" class="fl"/>'
+  +P(36,96,{a:[[20,20],[-10,18]]})+'<rect x="58" y="128" width="22" height="28" rx="3" class="pr"/><line x1="58" y1="128" x2="56" y2="118" class="st"/><circle cx="62" cy="158" r="2.5" class="pf" style="fill:var(--ink)"/><circle cx="76" cy="158" r="2.5" class="pf" style="fill:var(--ink)"/>'
+  +P(120,96,{hair:1,a:[[14,2],[22,2]]})+'<rect x="128" y="92" width="34" height="26" class="pr"/><path d="M134 100 L144 108 L154 98" class="fl" fill="none"/>'
+  +P(196,104,{k:1,hair:1,a:[[14,-22],[-8,14]]})+'<path d="M214 78 q4 -4 8 0 M216 70 q5 -5 10 0" class="fl" fill="none"/>'
+  +P(266,104,{k:1,run:1,a:[[14,-6],[-14,14]]})+'<line x1="236" y1="110" x2="248" y2="110" class="fl"/><line x1="232" y1="120" x2="246" y2="120" class="fl"/>',
+  H(52,176,'スーツケースを引く')+H(136,176,'地図を読む')+H(200,176,'手をふる')+H(270,176,'走る')),
+ stB:frame('<g>'+(function(){var r='';for(var i=0;i<26;i++){var x=10+(i*37)%300,y=10+((i*53)%120);r+='<line x1="'+x+'" y1="'+y+'" x2="'+(x-4)+'" y2="'+(y+10)+'" class="rain"/>'}return r})()+'</g><line x1="6" y1="160" x2="314" y2="160" class="fl"/><rect x="200" y="60" width="110" height="100" class="pr"/><text x="255" y="84" text-anchor="middle" class="b" style="font-size:12px">STATION</text>'
+  +P(170,98,{a:[[-6,-14],[6,-14]]})
+  +bubble(110,46,'<path d="M92 50 a18 14 0 0 1 36 0 z" class="pf" style="fill:var(--ss)"/><line x1="110" y1="50" x2="110" y2="62" class="st"/>'),
+  H(160,176,'雨が降っているが、かさを持っていない'))
+};
+
+/* ---- 練習カード ---- */
+var CARDS=[
+ {t:'Libraries for Everyone',p:'Many towns in Japan have public libraries. People can borrow books and magazines there for free. Recently, some libraries have started to hold events such as reading classes for children. By doing so, they are attracting more people. Libraries are becoming important places for local communities.',a:'libA',b:'libB',
+  q:[['No.1','According to the passage, how are some libraries attracting more people?','By holding events such as reading classes for children.','子ども向けの読み聞かせ教室などのイベントを開くことによって。(By doing so の前の文がヒント)'],
+     ['No.2','Now, please look at the people in Picture A. They are doing different things. Tell me as much as you can about what they are doing.','A man is reading a newspaper.\nA woman is putting a book on the shelf.\nA girl is using a computer.\nA boy is carrying some books.','男性が新聞を読んでいる。女性が本を棚に置いている。女の子がパソコンを使っている。男の子が本を運んでいる。'],
+     ['No.3','Now, look at the girl in Picture B. Please describe the situation.','She wants to get a book, but she can’t reach it because it is on the top shelf.','彼女は本を取りたいが、いちばん上の棚にあるので手が届かない。'],
+     ['No.4','Do you think people will read more e-books than paper books in the future?','Yes. → (Why?)\nE-books are easy to carry. People can read many books on one small device.','はい。→ 電子書籍は持ち運びが簡単です。小さな端末1つでたくさんの本を読めます。'],
+     ['No.5','Do you like to read books in your free time?','Yes. → (Please tell me more.)\nI like reading mystery novels. I usually read them before I go to bed.','はい。→ 推理小説を読むのが好きです。たいてい寝る前に読みます。\n(No の例:No. I like playing sports with my friends better.)']]},
+ {t:'Parks in the City',p:'Many cities have parks where people can relax. Some people go jogging or walk their dogs there, and families enjoy picnics on weekends. Recently, some cities have started to plant more trees in their parks. By doing so, they are making the air cleaner and cooler in summer.',a:'parkA',b:'parkB',
+  q:[['No.1','According to the passage, how are some cities making the air cleaner and cooler in summer?','By planting more trees in their parks.','公園にもっと木を植えることによって。(By doing so の前の文がヒント)'],
+     ['No.2','Now, please look at the people in Picture A. They are doing different things. Tell me as much as you can about what they are doing.','A woman is walking her dog.\nA man is taking a picture.\nA girl is riding a bicycle.\nA woman is watering the flowers.','女性が犬を散歩させている。男性が写真を撮っている。女の子が自転車に乗っている。女性が花に水をやっている。'],
+     ['No.3','Now, look at the woman in Picture B. Please describe the situation.','She wants to buy a cake, but the shop is closed.','彼女はケーキを買いたいが、店が閉まっている。'],
+     ['No.4','Do you think cities should make more parks?','Yes. → (Why?)\nParks are good places for people to relax. Also, children can play there safely.','はい。→ 公園は人々がくつろげる良い場所です。それに、子どもが安全に遊べます。'],
+     ['No.5','Do you often help your family at home?','Yes. → (Please tell me more.)\nI usually wash the dishes after dinner. I also clean the bathroom on weekends.','はい。→ たいてい夕食後に皿を洗います。週末にはお風呂の掃除もします。\n(No の例:No. I’m busy with club activities, but I want to help more.)']]},
+ {t:'Information for Tourists',p:'Many tourists from abroad visit Japan every year. However, some of them have trouble finding their way at big stations. Now, many stations have information centers with staff who can speak foreign languages. By doing so, they help tourists travel around Japan more easily.',a:'stA',b:'stB',
+  q:[['No.1','According to the passage, how do many stations help tourists travel around Japan more easily?','By having information centers with staff who can speak foreign languages.','外国語を話せるスタッフがいる案内所を置くことによって。(By doing so の前の文がヒント)'],
+     ['No.2','Now, please look at the people in Picture A. They are doing different things. Tell me as much as you can about what they are doing.','A man is pulling a suitcase.\nA woman is reading a map.\nA girl is waving her hand.\nA boy is running.','男性がスーツケースを引いている。女性が地図を読んでいる。女の子が手をふっている。男の子が走っている。'],
+     ['No.3','Now, look at the man in Picture B. Please describe the situation.','It is raining, but he doesn’t have an umbrella.','雨が降っているが、彼はかさを持っていない。'],
+     ['No.4','Do you think more foreign tourists will visit Japan in the future?','Yes. → (Why?)\nJapan has many beautiful places to visit. Also, many people around the world like Japanese food.','はい。→ 日本には訪れるべき美しい場所がたくさんあります。それに、世界中の多くの人が和食を好きです。'],
+     ['No.5','Have you ever traveled abroad?','No. → (Why not?)\nI haven’t had a chance yet. But I want to visit Australia someday because I like animals.','いいえ。→ まだ機会がありません。でも動物が好きなので、いつかオーストラリアに行きたいです。\n(Yes の例:Yes. I went to Hawaii with my family last year.)']]}
+];
+var hasTts='speechSynthesis' in window,voice=null;
+function pv(){try{var vs=speechSynthesis.getVoices();voice=vs.filter(function(v){return /^en-US/i.test(v.lang)})[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null}catch(e){}}
+if(hasTts){pv();speechSynthesis.onvoiceschanged=pv}
+function say(t){if(!hasTts)return;speechSynthesis.cancel();t.replace(/→ \([^)]*\)/g,'').split('\n').forEach(function(line){if(!line.trim())return;var u=new SpeechSynthesisUtterance(line.replace(/→/g,''));u.lang='en-US';u.rate=.85;if(voice)u.voice=voice;speechSynthesis.speak(u)})}
+var curCard=0,hint=false,tmr=null;
+function showCard(i){
+  curCard=i;var c=CARDS[i];stopTimer();$('timer').textContent='20';
+  $('cTitle').textContent=c.t;$('cPass').textContent=c.p;
+  $('picA').innerHTML=PIC[c.a];$('picB').innerHTML=PIC[c.b];applyHint();
+  var Q=$('cQs');Q.innerHTML='';
+  c.q.forEach(function(q,qi){
+    var d=el('div','qa');d.append(el('div','qn',q[0]+(qi===3?'(カードを裏返したあと)':'')),el('div','qe',q[1]));
+    var r=el('div','row');var b1=el('button','btn','▶ 質問を聞く'),b2=el('button','btn','解答例を見る');
+    if(!hasTts)b1.hidden=true;
+    var m=el('div','model');m.hidden=true;m.append(document.createTextNode(q[2]));var ja=el('span','ja',q[3]);m.append(ja);
+    var b3=el('button','btn','▶ 解答例を聞く');b3.hidden=true;if(!hasTts)b3.style.display='none';
+    b1.addEventListener('click',function(){say(q[1])});
+    b2.addEventListener('click',function(){m.hidden=!m.hidden;b3.hidden=m.hidden;b2.textContent=m.hidden?'解答例を見る':'解答例をかくす'});
+    b3.addEventListener('click',function(){say(q[2])});
+    r.append(b1,b2,b3);d.append(r,m);Q.append(d);
+  });
+}
+function applyHint(){document.querySelectorAll('.hints').forEach(function(g){g.style.display=hint?'':'none'});$('hintBtn').setAttribute('aria-pressed',hint);$('hintBtn').textContent=hint?'ヒントをかくす':'イラストのヒントを表示'}
+$('hintBtn').addEventListener('click',function(){hint=!hint;applyHint()});
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}$('tStart').textContent='スタート'}
+$('tStart').addEventListener('click',function(){
+  if(tmr){stopTimer();return}
+  var n=20;$('timer').textContent=n;$('tStart').textContent='止める';
+  tmr=setInterval(function(){n--;$('timer').textContent=n;if(n<=0){stopTimer();$('timer').textContent='音読!'}},1000);
+});
+$('readModel').addEventListener('click',function(){say(CARDS[curCard].t+'.\n'+CARDS[curCard].p)});
+if(!hasTts)$('readModel').hidden=true;
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});var v=b.dataset.v;
+  $('v-flow').hidden=v!=='flow';$('v-tpl').hidden=v!=='tpl';$('v-card').hidden=v.charAt(0)!=='c';
+  if(v.charAt(0)==='c')showCard(+v.charAt(1));
+  if(hasTts)speechSynthesis.cancel();window.scrollTo(0,0);
+})});
+})();
+</script>
+</body>
+</html>

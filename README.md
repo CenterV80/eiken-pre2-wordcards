@@ -1,19 +1,23 @@
-# 英検準2級 単語カード & ライティング練習
+# 英検準2級 学習アプリ
 
-英検準2級対策のミニWebアプリ2つです。
+英検準2級対策のミニWebアプリ集です。トップページ(親ページ)から各アプリ(子ページ)に進みます。
 
-トップページ(親ページ): https://centerv80.github.io/eiken-pre2-wordcards/
+トップページ: https://centerv80.github.io/eiken-pre2-wordcards/
 
-| アプリ | URL | ファイル | 内容 |
+| おすすめ順 | アプリ | URL | 内容 |
 |---|---|---|---|
-| 単語カード | https://centerv80.github.io/eiken-pre2-wordcards/wordcards/ | `wordcards/index.html` | 英単語 3,692 語(12分野) |
-| ライティング練習 | https://centerv80.github.io/eiken-pre2-wordcards/writing/ | `writing/index.html` | Eメール問題・意見論述の型、表現集、穴埋め、練習問題 |
+| 1 | 文法(図解) | https://centerv80.github.io/eiken-pre2-wordcards/grammar/ | 16単元を図解・例文(読み上げ)・確認問題で |
+| 2 | 単語カード | https://centerv80.github.io/eiken-pre2-wordcards/wordcards/ | 英単語 3,692 語(12分野) |
+| 2 | 熟語カード | https://centerv80.github.io/eiken-pre2-wordcards/idioms/ | 熟語 204(5分野) |
+| 3 | 読解 | https://centerv80.github.io/eiken-pre2-wordcards/reading/ | 大問1〜4の解き方の図解と練習問題・和訳 |
+| 3 | リスニング | https://centerv80.github.io/eiken-pre2-wordcards/listening/ | 第1部〜第3部を端末の読み上げ音声で練習 |
+| 4 | ライティング練習 | https://centerv80.github.io/eiken-pre2-wordcards/writing/ | Eメール問題・意見論述の型、練習問題 |
+| 5 | 面接(二次試験) | https://centerv80.github.io/eiken-pre2-wordcards/interview/ | 流れの図解、答え方の型、イラスト付き練習カード |
 
-トップページ(`index.html`)から各アプリへ進み、各アプリの「← 準2級 学習アプリ トップ」で戻れます。旧URLの `writing.html` は `writing/` へ転送します。
-
-- どちらもHTMLファイル1つだけ。ライブラリ・外部フォント・ビルド作業は不要
+- どれもHTMLファイル1つだけ(各フォルダの `index.html`)。ライブラリ・外部フォント・ビルド作業は不要
 - iPhone / Android / PC のブラウザで動作(ダークモード・ノッチ対応)
-- 進み具合・下書きはブラウザ(localStorage)に保存
+- 進み具合・下書きはブラウザ(localStorage)に保存。リスニングと例文の音声はブラウザの読み上げ機能(Web Speech API)を使用
+- 旧URLの `writing.html` は `writing/` へ転送します
 
 ## 使い方
 

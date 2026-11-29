@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="準2級読解">
+<meta name="theme-color" content="#0f6b5c">
+<title>準2級 読解(リーディング)</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2330;--mut:#667180;--line:#d7dde4;--ac:#0f6b5c;--aci:#fff;--soft:#e3f2ee;--warn:#b5590f;--warnsoft:#fdf0e3;--s:#2563c9;--ss:#dfe9fb;--v:#c2410c;--vs:#fde7dc;--o:#0f7a3c;--os:#dcf3e5;--c:#8b3fb0;--cs:#f1e3f8;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323d;--ac:#45d1b2;--aci:#0b1210;--soft:#163a34;--warn:#f0a35e;--warnsoft:#3a2a1a;--s:#7aa7f0;--ss:#1d2b45;--v:#f28b5b;--vs:#3d2418;--o:#5fd38d;--os:#173826;--c:#d48ae6;--cs:#35213f}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 30px) calc(env(safe-area-inset-left) + 14px)}
+.lnk{display:inline-block;font-size:.85rem;font-weight:700;color:var(--ac);text-decoration:none;margin:0 0 8px}
+h1{font-size:1.15rem;margin:0 0 4px}
+h3{font-size:.98rem;margin:18px 0 6px;color:var(--ac)}
+.mut{color:var(--mut);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.85rem;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin:10px 0}
+.dia svg{display:block;width:100%;height:auto}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-size:13px;fill:var(--ink)}
+svg .en{font-family:ui-serif,Georgia,serif;font-size:13.5px}
+svg .sm{font-size:11px;fill:var(--mut)} svg .b{font-weight:700}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .cs{fill:var(--ss);stroke:var(--s);stroke-width:1.5} svg .cv{fill:var(--vs);stroke:var(--v);stroke-width:1.5} svg .co{fill:var(--os);stroke:var(--o);stroke-width:1.5} svg .cc{fill:var(--cs);stroke:var(--c);stroke-width:1.5} svg .ck{fill:var(--soft);stroke:var(--ac);stroke-width:1.5}
+svg .ts{fill:var(--s)} svg .tv{fill:var(--v)} svg .to{fill:var(--o)} svg .tc{fill:var(--c)} svg .ta{fill:var(--ac)}
+svg .ln{stroke:var(--ac);stroke-width:2;fill:none} svg .lm{stroke:var(--mut);stroke-width:1.5;fill:none}
+.tip{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.pass{font-family:ui-serif,Georgia,serif;font-size:1.03rem;line-height:1.75;white-space:pre-wrap}
+.pass b{font-family:-apple-system,sans-serif;color:var(--ac)}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.qs{font-family:ui-serif,Georgia,serif;font-size:1.03rem;margin-bottom:8px;white-space:pre-wrap}
+.opts{display:grid;gap:7px}
+.opts button{text-align:left;font:inherit;font-family:ui-serif,Georgia,serif;font-size:.98rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opts button.ok{border-color:var(--ac);background:var(--soft)}
+.opts button.ng{border-color:var(--warn);background:var(--warnsoft)}
+.fb{font-size:.88rem;margin-top:6px}
+.fb .ja{color:var(--mut);display:block;margin-top:2px}
+.btn{font:inherit;font-weight:700;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tr{font-size:.9rem;color:var(--mut);white-space:pre-wrap;margin-top:8px}
+.score{font-weight:700;color:var(--ac);margin:10px 0}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<a class="lnk" href="../">← 準2級 学習アプリ トップ</a>
+<h1>準2級 読解(リーディング)</h1>
+<p class="mut">筆記のリーディングは全29問。大問ごとに解き方を図で確認してから、練習問題に挑戦しよう。</p>
+<nav class="tabs" role="group" aria-label="大問">
+  <button data-v="how" aria-pressed="true">解き方</button>
+  <button data-v="p1" aria-pressed="false">大問1 語句</button>
+  <button data-v="p2" aria-pressed="false">大問2 会話</button>
+  <button data-v="p3" aria-pressed="false">大問3 長文空所</button>
+  <button data-v="p4" aria-pressed="false">大問4 内容一致</button>
+</nav>
+
+<section id="v-how">
+  <h3>リーディングの全体像</h3>
+  <div class="dia" role="img" aria-label="大問1から4の問題数と内容の図">
+  <svg viewBox="0 0 340 196" xmlns="http://www.w3.org/2000/svg">
+   <rect x="6" y="6" width="328" height="40" rx="8" class="cs"/><text x="16" y="31" class="b ts">大問1</text><text x="72" y="31">短い文の空所に語句を入れる</text><text x="326" y="31" text-anchor="end" class="b">15問</text>
+   <rect x="6" y="52" width="328" height="40" rx="8" class="cv"/><text x="16" y="77" class="b tv">大問2</text><text x="72" y="77">会話文の空所に文を入れる</text><text x="326" y="77" text-anchor="end" class="b">5問</text>
+   <rect x="6" y="98" width="328" height="40" rx="8" class="co"/><text x="16" y="123" class="b to">大問3</text><text x="72" y="123">長文の空所に語句を入れる</text><text x="326" y="123" text-anchor="end" class="b">2問</text>
+   <rect x="6" y="144" width="328" height="40" rx="8" class="cc"/><text x="16" y="169" class="b tc">大問4</text><text x="72" y="169">長文を読んで質問に答える</text><text x="326" y="169" text-anchor="end" class="b">7問</text>
+  </svg></div>
+  <div class="tip">筆記はライティングと合わせて80分。ライティングに時間を残すため、リーディングは<b>大問1〜3を手早く</b>、大問4にじっくり時間を使うのがおすすめです。</div>
+
+  <h3>大問1・大問2:空所の「種類」を見分ける</h3>
+  <div class="dia" role="img" aria-label="空所問題を単語・熟語・文法の3種類に見分ける流れ図">
+  <svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
+   <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--ac)"/></marker></defs>
+   <rect x="95" y="6" width="150" height="32" rx="8" class="ck"/><text x="170" y="27" text-anchor="middle" class="b ta">選択肢を見る</text>
+   <path d="M170 38V52M55 52H285M55 52V64M170 52V64M285 52V64" class="lm"/>
+   <rect x="6" y="64" width="100" height="98" rx="10" class="cs"/><text x="56" y="86" text-anchor="middle" class="b ts">単語</text><text x="56" y="106" text-anchor="middle" class="sm">意味がバラバラ</text><text x="56" y="130" text-anchor="middle" class="sm">→ 文全体の意味</text><text x="56" y="148" text-anchor="middle" class="sm">から選ぶ</text>
+   <rect x="120" y="64" width="100" height="98" rx="10" class="co"/><text x="170" y="86" text-anchor="middle" class="b to">熟語</text><text x="170" y="106" text-anchor="middle" class="sm">前置詞などが並ぶ</text><text x="170" y="130" text-anchor="middle" class="sm">→ 空所の前後と</text><text x="170" y="148" text-anchor="middle" class="sm">セットで考える</text>
+   <rect x="234" y="64" width="100" height="98" rx="10" class="cc"/><text x="284" y="86" text-anchor="middle" class="b tc">文法</text><text x="284" y="106" text-anchor="middle" class="sm">同じ語の形ちがい</text><text x="284" y="130" text-anchor="middle" class="sm">→ 時制・主語</text><text x="284" y="148" text-anchor="middle" class="sm">・文の形を見る</text>
+  </svg></div>
+  <div class="tip">会話文(大問2)は、<b>空所のすぐ後の返事</b>が最大のヒント。返事と話がつながる選択肢を選ぶ。</div>
+
+  <h3>大問3:つなぎの言葉がヒント</h3>
+  <div class="dia" role="img" aria-label="空所の前後の文の関係を表すつなぎ言葉の図">
+  <svg viewBox="0 0 340 176" xmlns="http://www.w3.org/2000/svg">
+   <rect x="6" y="8" width="92" height="30" rx="6" class="box"/><text x="52" y="28" text-anchor="middle">前の文</text>
+   <rect x="124" y="8" width="92" height="30" rx="6" class="ck"/><text x="170" y="28" text-anchor="middle" class="b ta">(  空所  )</text>
+   <rect x="242" y="8" width="92" height="30" rx="6" class="box"/><text x="288" y="28" text-anchor="middle">後ろの文</text>
+   <path d="M98 23H124M216 23H242" class="ln"/>
+   <text x="12" y="62" class="sm b">前の文と後ろの文の関係を見る</text>
+   <text x="12" y="88" class="en b tv">However</text><text x="110" y="88">しかし(反対の内容)</text>
+   <text x="12" y="112" class="en b ts">For example</text><text x="110" y="112">例えば(具体例)</text>
+   <text x="12" y="136" class="en b to">As a result</text><text x="110" y="136">その結果(原因 → 結果)</text>
+   <text x="12" y="160" class="en b tc">In addition</text><text x="110" y="160">さらに(同じ方向の追加)</text>
+  </svg></div>
+
+  <h3>大問4:設問を先に読む</h3>
+  <div class="dia" role="img" aria-label="設問の順番と段落の順番が対応していることを示す図">
+  <svg viewBox="0 0 340 176" xmlns="http://www.w3.org/2000/svg">
+   <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--ac)"/></marker></defs>
+   <text x="60" y="18" text-anchor="middle" class="sm b">設問</text><text x="270" y="18" text-anchor="middle" class="sm b">本文</text>
+   <rect x="10" y="28" width="100" height="28" rx="6" class="ck"/><text x="60" y="47" text-anchor="middle">No.1</text>
+   <rect x="10" y="64" width="100" height="28" rx="6" class="ck"/><text x="60" y="83" text-anchor="middle">No.2</text>
+   <rect x="10" y="100" width="100" height="28" rx="6" class="ck"/><text x="60" y="119" text-anchor="middle">No.3</text>
+   <rect x="10" y="136" width="100" height="28" rx="6" class="ck"/><text x="60" y="155" text-anchor="middle">No.4(全体)</text>
+   <rect x="220" y="28" width="110" height="28" rx="6" class="box"/><text x="275" y="47" text-anchor="middle">第1段落</text>
+   <rect x="220" y="64" width="110" height="28" rx="6" class="box"/><text x="275" y="83" text-anchor="middle">第2段落</text>
+   <rect x="220" y="100" width="110" height="28" rx="6" class="box"/><text x="275" y="119" text-anchor="middle">第3段落</text>
+   <rect x="220" y="136" width="110" height="28" rx="6" class="box"/><text x="275" y="155" text-anchor="middle">第4段落</text>
+   <path d="M110 42H218M110 78H218M110 114H218" class="ln" marker-end="url(#a2)"/><path d="M110 150H218" class="lm" stroke-dasharray="4 4" marker-end="url(#a2)"/>
+  </svg></div>
+  <div class="tip">設問はだいたい<b>段落の順番どおり</b>。①設問を読む → ②その段落を読む → ③本文の言いかえになっている選択肢を選ぶ。本文と同じ単語がある選択肢がワナのことも。</div>
+</section>
+
+<section id="v-p1" hidden>
+  <div class="row"><span class="mut" style="flex:1">短い文の空所に入る語句を選ぶ。1問30秒が目安。</span><button class="btn" id="p1set">セットB へ</button></div>
+  <div class="card" id="p1q"></div><div class="score" id="p1s" aria-live="polite"></div>
+</section>
+<section id="v-p2" hidden>
+  <p class="mut">会話の空所に入る文を選ぶ。空所の<b>後</b>の返事を必ず見よう。</p>
+  <div class="card" id="p2q"></div><div class="score" id="p2s" aria-live="polite"></div>
+</section>
+<section id="v-p3" hidden>
+  <p class="mut">長文の空所に入る語句を選ぶ。空所の前後の文の関係を考えよう。</p>
+  <div id="p3q"></div>
+</section>
+<section id="v-p4" hidden>
+  <p class="mut">先に設問を読んでから本文を読もう。答えたあとで和訳を確認できます。</p>
+  <div id="p4q"></div>
+</section>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+/* q: [問題文, [選択肢], 正解index, 解説, 和訳] */
+var P1={A:[
+ ['My sister is good at (   ) pictures. She wants to be an artist.',['drawing','building','catching','cleaning'],0,'be good at 〜ing「〜が得意」。画家になりたい → 絵を描く drawing。','姉は絵を描くのが得意だ。彼女は画家になりたいと思っている。'],
+ ['The (   ) of the soccer game was 3 to 1.',['score','price','rule','view'],0,'「3対1」は試合の得点 → score。','そのサッカーの試合のスコアは3対1だった。'],
+ ['Ken was very (   ) when he lost his wallet.',['upset','proud','polite','brave'],0,'財布をなくして「動揺した」→ upset。','ケンは財布をなくしてとても動揺した。'],
+ ['We had to (   ) the picnic because of the heavy rain.',['cancel','invite','borrow','repair'],0,'大雨のためにピクニックを「中止」→ cancel。','大雨のため、私たちはピクニックを中止しなければならなかった。'],
+ ['This museum is (   ) for its old paintings.',['famous','similar','absent','afraid'],0,'be famous for 〜「〜で有名だ」。','この美術館は古い絵画で有名だ。'],
+ ['Please (   ) in this form with your name and address.',['fill','take','look','bring'],0,'fill in 〜「〜に記入する」。','この用紙にあなたの名前と住所を記入してください。'],
+ ['A: Can you help me with my homework?\nB: Sure. I’m free (   ) now.',['right','very','quite','still'],0,'right now「今すぐ・ちょうど今」。','A:宿題を手伝ってくれる? B:いいよ。ちょうど今ひまだよ。'],
+ ['I’m looking forward to (   ) you again.',['seeing','see','saw','seen'],0,'look forward to 〜ing。この to は前置詞なので 〜ing。','またあなたに会えるのを楽しみにしています。'],
+ ['The train was late (   ) the snow.',['because of','instead of','in front of','according to'],0,'「雪のせいで」(理由)→ because of。','雪のせいで電車が遅れた。'],
+ ['Mr. Brown is the teacher (   ) teaches us English.',['who','which','whose','what'],0,'先行詞が人(the teacher)→ who。','ブラウン先生は私たちに英語を教えている先生だ。'],
+ ['She has (   ) in Japan for three years.',['lived','live','living','lives'],0,'has + 過去分詞(現在完了の継続)→ lived。','彼女は3年間日本に住んでいる。'],
+ ['My grandfather (   ) take a walk every morning, but now he doesn’t.',['used to','has to','wants to','needs to'],0,'「以前はよく〜した(今はしない)」→ used to。','祖父は以前は毎朝散歩していたが、今はしていない。'],
+ ['The store was so crowded (   ) we couldn’t move.',['that','when','if','because'],0,'so 〜 that …「とても〜なので…」。','その店はとても混んでいたので、私たちは動けなかった。'],
+ ['Lisa practiced the piano every day, and (   ) she won the contest.',['at last','at least','at once','by mistake'],0,'毎日練習して「ついに」優勝 → at last。','リサは毎日ピアノを練習し、ついにコンテストで優勝した。'],
+ ['If I (   ) you, I would buy the blue shirt.',['were','am','be','will be'],0,'仮定法過去「もし私があなたなら」→ were。','もし私があなたなら、青いシャツを買うだろう。']
+],B:[
+ ['Tom (   ) his friends to his birthday party.',['invited','arrived','happened','belonged'],0,'invite 人 to 〜「人を〜に招待する」。','トムは友達を誕生日パーティーに招待した。'],
+ ['The two cities are a long (   ) apart, so it takes five hours by car.',['distance','chance','reason','habit'],0,'a long distance apart「遠く離れて」。車で5時間 → distance(距離)。','2つの都市は遠く離れているので、車で5時間かかる。'],
+ ['Water (   ) at 100 degrees Celsius.',['boils','freezes','melts','grows'],0,'水はセ氏100度で「沸騰する」→ boils。','水はセ氏100度で沸騰する。'],
+ ['The students were (   ) about the school trip to Kyoto.',['excited','exciting','boring','tired'],0,'人の気持ち「わくわくしていた」→ excited。','生徒たちは京都への修学旅行にわくわくしていた。'],
+ ['Please be (   ). The baby is sleeping.',['quiet','loud','angry','busy'],0,'赤ちゃんが寝ている → 「静かに」quiet。','静かにしてください。赤ちゃんが寝ています。'],
+ ['I couldn’t (   ) the question, so I asked the teacher.',['understand','invite','wash','visit'],0,'先生に聞いた → 質問が「理解」できなかった。','その問題が理解できなかったので、先生に聞いた。'],
+ ['My father gave (   ) smoking last year.',['up','out','off','in'],0,'give up 〜ing「〜をやめる」。','父は去年たばこをやめた。'],
+ ['We need to (   ) care of the environment.',['take','make','have','do'],0,'take care of 〜「〜を大切にする・世話をする」。','私たちは環境を大切にする必要がある。'],
+ ['She was absent (   ) school yesterday because she had a cold.',['from','for','at','with'],0,'be absent from 〜「〜を欠席する」。','彼女は風邪をひいていたので、昨日学校を休んだ。'],
+ ['This is the restaurant (   ) I had dinner with my family.',['where','when','which','who'],0,'場所(the restaurant)+ 後ろが完全な文 → where。','ここは私が家族と夕食を食べたレストランだ。'],
+ ['The castle (   ) about 400 years ago.',['was built','built','is building','has built'],0,'城は「建てられた」→ 受動態 was built。','その城は約400年前に建てられた。'],
+ ['I don’t know (   ) to use this computer.',['how','what','which','who'],0,'how to 〜「〜のしかた」。','私はこのコンピューターの使い方がわからない。'],
+ ['Ken is the (   ) runner in our class.',['fastest','faster','fast','most fast'],0,'the + 最上級。fast の最上級は fastest。','ケンはクラスでいちばん速いランナーだ。'],
+ ['You (   ) bring your lunch tomorrow. We will eat at a restaurant.',['don’t have to','must','should','have to'],0,'レストランで食べる → お弁当は「持ってこなくてよい」。','明日はお弁当を持ってこなくていいです。レストランで食べます。'],
+ ['A: Have you finished your report (   )?\nB: No, not yet.',['yet','since','ago','still'],0,'疑問文の「もう」は yet。','A:もうレポートは終わった? B:ううん、まだ。']
+]};
+var P2=[
+ ['A: Excuse me. Is there a post office near here?\nB: Yes. (   )\nA: Thank you very much.',['Go straight and turn left at the second corner.','I don’t have any stamps.','I’m sorry, I’m busy now.','It opens at nine tomorrow.'],0,'郵便局の場所を聞かれて Yes と答え、相手がお礼 → 道順を教えている。','A:すみません。この近くに郵便局はありますか。 B:はい。まっすぐ行って、2つ目の角を左に曲がってください。 A:どうもありがとうございます。'],
+ ['A: Mom, can I go to the park with Ken?\nB: (   ) Your piano lesson starts at four.\nA: OK. I’ll be back by three thirty.',['Sure, but don’t be late.','No, Ken is sick today.','Yes, take your umbrella.','I’ll buy you a new piano.'],0,'4時にレッスン → 「遅れないで」。後ろの「3時半までに戻る」とつながる。','A:ママ、ケンと公園に行ってもいい? B:いいけど、遅れないでね。ピアノのレッスンは4時からよ。 A:わかった。3時半までに戻るね。'],
+ ['A: I’d like to buy this jacket.\nB: (   )\nA: Medium, please.',['What size would you like?','How would you like to pay?','What color do you like?','Would you like a bag?'],0,'返事が Medium(Mサイズ)→ サイズを聞いている。','A:このジャケットを買いたいのですが。 B:サイズはいかがなさいますか。 A:Mをお願いします。'],
+ ['A: You look tired, Lisa.\nB: Yes. (   )\nA: You should go to bed early tonight.',['I stayed up late studying for the test.','I slept for ten hours last night.','I had a great time at the party.','I’m going to the gym now.'],0,'「今夜は早く寝たほうがいい」→ 寝不足の理由が入る。','A:疲れているみたいだね、リサ。 B:うん。テスト勉強で夜ふかししたの。 A:今夜は早く寝たほうがいいよ。'],
+ ['A: How was your trip to Hokkaido?\nB: It was great, but (   )\nA: That’s too bad. Did you take a warm coat?',['it was much colder than I expected.','the food was delicious.','I made many friends there.','the hotel was very cheap.'],0,'but のあとは良くないこと。「暖かいコート」とつながる → 寒かった。','A:北海道旅行はどうだった? B:すごく良かったけど、思っていたよりずっと寒かった。 A:それは大変だったね。暖かいコートは持っていった?'],
+ ['A: Hello, this is Mike. May I speak to Emma?\nB: Sorry, she’s out right now. (   )\nA: Yes, please tell her to call me back.',['Can I take a message?','Who’s calling, please?','What time is it now?','Could you speak more slowly?'],0,'「折り返し電話するよう伝えて」→ 伝言を聞いている。','A:もしもし、マイクです。エマさんはいますか。 B:ごめんなさい、今出かけています。伝言をうかがいましょうか。 A:はい、折り返し電話するよう伝えてください。']
+];
+/* 大問3: [タイトル, 本文(空所は (1)(2)), 和訳, [設問...]] */
+var P3=[
+ ['A Community Garden','Mika lives in a big city. Last spring, her city opened a community garden near the station. People can rent a small space there and grow vegetables. At first, Mika was not interested because she thought gardening was difficult. However, her neighbor, Mrs. Tanaka, ( 1 ). She showed Mika how to plant tomatoes and cucumbers.\n\nNow Mika goes to the garden every weekend. She has made friends with many people there, including elderly people and small children. They often share their vegetables and cooking ideas. Mika says, "Before, I didn’t know anyone in my town. The garden ( 2 )."',
+  'ミカは大都市に住んでいる。去年の春、市が駅の近くに市民農園を開いた。人々はそこで小さな区画を借りて野菜を育てることができる。最初、ミカは園芸は難しいと思っていたので興味がなかった。しかし、近所の田中さんが手伝おうと申し出てくれた。田中さんはミカにトマトとキュウリの植え方を教えてくれた。\n\n今ではミカは毎週末農園に行く。そこでお年寄りや小さな子どもを含め、たくさんの人と友達になった。彼らはよく野菜や料理のアイデアを分け合う。ミカは「以前は町に知り合いが1人もいなかった。農園が私を近所の人たちとつないでくれた」と言う。',
+  [['( 1 )',['offered to help her','asked her to move','sold her a house','told her to stop'],0,'However(しかし)の前は「興味がなかった」。後ろは「植え方を教えてくれた」→ 手伝いを申し出た。'],
+   ['( 2 )',['has connected me with my neighbors','is too far from my house','needs more money','was closed last year'],0,'「以前は誰も知らなかった」と対比 → 農園で近所の人とつながった。']]],
+ ['Recycling Old Phones','Many people buy a new smartphone every few years. But what happens to their old phones? Some people just keep them in a drawer. Others throw them away with other trash. ( 1 ), old phones contain small amounts of valuable metals such as gold and silver.\n\nSome companies now collect old phones and take out these metals. The metals can be used again to make new products. In Japan, metals from old phones and other electronics were used to make the medals for the Tokyo Olympics. By recycling old phones, we can ( 2 ) and protect the environment at the same time.',
+  '多くの人が数年ごとに新しいスマートフォンを買う。でも、古い携帯電話はどうなるのだろう。引き出しにしまっておくだけの人もいる。ほかのごみと一緒に捨ててしまう人もいる。しかし、古い携帯電話には金や銀などの貴重な金属が少しずつ含まれている。\n\n今では古い携帯電話を回収して、これらの金属を取り出す会社がある。金属は新しい製品を作るのに再び使われる。日本では、古い携帯電話などの電子機器から取り出した金属が、東京オリンピックのメダル作りに使われた。古い携帯電話をリサイクルすることで、天然資源を節約し、同時に環境を守ることができる。',
+  [['( 1 )',['However','For example','As a result','In addition'],0,'前は「捨ててしまう人もいる」、後ろは「貴重な金属が入っている」→ 反対の流れなので However。'],
+   ['( 2 )',['save natural resources','make more trash','buy cheaper phones','use phones longer'],0,'金属を再利用する → 天然資源の節約。and のあとの「環境を守る」とも同じ方向。']]]
+];
+/* 大問4: [種類, タイトル, 本文, 和訳, [設問...]] */
+var P4=[
+ ['Eメール','Visit in August','From: Sarah Lee\nTo: Yuki Tanaka\nSubject: Visit in August\n\nHi Yuki,\nThank you for inviting me to stay with your family this summer. I’m so excited to visit Japan for the first time! My flight will arrive at Narita Airport on August 3 at 2 p.m. My mother asked me to tell you that I can’t eat eggs.\n\nI have a question. You said that there is a summer festival in your town. When is it? I want to wear a yukata if possible. My friend told me that yukata are beautiful but difficult to put on. Could you or your mother help me?\n\nAlso, I’d like to bring a present for your family. What do your parents like? I’m thinking of buying some maple syrup because it’s famous here in Canada.\n\nSee you soon,\nSarah',
+  'ユキへ\n今年の夏、あなたの家族の家に泊まるよう招待してくれてありがとう。初めて日本に行けるのですごくわくわくしています! 私の飛行機は8月3日午後2時に成田空港に着きます。母から、私が卵を食べられないことを伝えるように言われました。\n\n質問があります。あなたの町で夏祭りがあると言っていたね。それはいつ? できれば浴衣を着たいです。友達が、浴衣はきれいだけど着るのが難しいと言っていました。あなたかお母さんに手伝ってもらえますか。\n\nそれと、あなたの家族におみやげを持っていきたいです。ご両親は何が好きですか。ここカナダで有名なので、メープルシロップを買おうと思っています。\n\nではまたね\nサラ',
+  [['What did Sarah’s mother ask her to tell Yuki?',['Sarah cannot eat eggs.','Sarah will arrive late at night.','Sarah wants to stay longer.','Sarah has been to Japan before.'],0,'第1段落「母から、卵を食べられないことを伝えるよう言われた」。arrive は午後2時なので夜ではない。'],
+   ['What does Sarah want to do at the festival?',['Wear a yukata.','Buy maple syrup.','Meet Yuki’s friends.','Take pictures of fireworks.'],0,'第2段落「できれば浴衣を着たい」。'],
+   ['Sarah is thinking of buying maple syrup because',['it is famous in her country.','Yuki’s parents asked for it.','it is cheap at the airport.','her friend told her to.'],0,'第3段落「カナダで有名だから」→ her country(彼女の国)と言いかえている。']]],
+ ['説明文','The Power of Naps','Many people feel sleepy after lunch. In some countries, such as Spain, people have traditionally taken a short sleep, or nap, in the afternoon. Today, scientists are studying how naps can help people.\n\nAccording to some studies, a nap of about 20 minutes can help people feel less tired and concentrate better. However, long naps are not always good. If people sleep for more than 30 minutes, they may feel even sleepier when they wake up. Also, it may be hard for them to fall asleep at night.\n\nSome companies in Japan have started to let workers take short naps during the day. One company has set up quiet rooms where workers can rest. The company says that workers make fewer mistakes after taking a short nap.\n\nSome schools are also trying nap time. At one high school, students take a 15-minute nap after lunch. Teachers say that students are more active in afternoon classes. However, some people think that students should sleep more at night instead.',
+  '昼食後に眠くなる人は多い。スペインなど一部の国では、昔から午後に短い睡眠、つまり昼寝をする習慣がある。今日、科学者たちは昼寝が人々にどう役立つかを研究している。\n\nいくつかの研究によると、約20分の昼寝で疲れを感じにくくなり、集中力が上がるという。しかし、長い昼寝がいつも良いわけではない。30分以上眠ると、起きたときにかえって眠く感じることがある。また、夜に寝つきにくくなることもある。\n\n日本では、日中に従業員が短い昼寝をすることを認める会社が出てきた。ある会社は従業員が休める静かな部屋を作った。その会社によると、短い昼寝のあとは従業員のミスが減るという。\n\n昼寝の時間を試している学校もある。ある高校では、生徒が昼食後に15分の昼寝をする。先生たちは、午後の授業で生徒が積極的になったと言う。しかし、その代わりに生徒は夜にもっと寝るべきだと考える人もいる。',
+  [['What is one thing studies say about short naps?',['They can help people concentrate better.','They are only popular in Spain.','They should be longer than one hour.','They make people sleep less at night.'],0,'第2段落「約20分の昼寝で集中力が上がる」。'],
+   ['What may happen if people nap for more than 30 minutes?',['They may feel sleepier after waking up.','They may make fewer mistakes.','They may become more active.','They may eat more lunch.'],0,'第2段落「30分以上眠ると、起きたときにかえって眠く感じることがある」。'],
+   ['Why did one company set up quiet rooms?',['So that workers can rest during the day.','So that workers can eat lunch.','So that workers can have meetings.','So that workers can study at night.'],0,'第3段落「従業員が休める静かな部屋」。'],
+   ['Which of the following statements is true?',['Some people think students should sleep more at night.','All high schools in Japan have nap time.','Long naps help people fall asleep at night.','Spain stopped the custom of afternoon naps.'],0,'第4段落の最後と一致。All(すべての)は本文の「ある高校」と合わない。']]]
+];
+
+function shuffleIdx(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+/* 1問を描画。onDone(ok) */
+function renderQ(box,q,label,showJa,onDone){
+  var d=el('div','q');if(label)d.append(el('div','mut',label));d.append(el('div','qs',q[0]));
+  var o=el('div','opts'),fb=el('div','fb');fb.setAttribute('aria-live','polite');
+  var bs=[];
+  shuffleIdx(q[1].length).forEach(function(k){
+    var b=el('button',null,q[1][k]);bs.push([k,b]);
+    b.addEventListener('click',function(){
+      if(d.dataset.done)return;d.dataset.done=1;
+      var ok=k===q[2];b.className=ok?'ok':'ng';bs.forEach(function(p){if(p[0]===q[2])p[1].className='ok'});
+      fb.textContent=(ok?'⭕ 正解! ':'❌ 正解は「'+q[1][q[2]]+'」。')+q[3];
+      if(showJa&&q[4]){fb.append(el('span','ja','訳:'+q[4]))}
+      onDone(ok);
+    });
+    o.append(b);
+  });
+  d.append(o,fb);box.append(d);
+}
+function scoreKeeper(total,el2){var r=0,a=0;return function(ok){a++;if(ok)r++;if(a===total)el2.textContent=total+'問中 '+r+'問 正解'}}
+
+var p1set='A';
+function renderP1(){
+  var B=$('p1q');B.innerHTML='';$('p1s').textContent='';
+  var list=P1[p1set],sk=scoreKeeper(list.length,$('p1s'));
+  B.append(el('div','mut','セット'+p1set+'(15問)'));
+  list.forEach(function(q,i){renderQ(B,q,'('+(i+1)+')',true,sk)});
+  $('p1set').textContent=p1set==='A'?'セットB へ':'セットA へ';
+}
+$('p1set').addEventListener('click',function(){p1set=p1set==='A'?'B':'A';renderP1();window.scrollTo(0,0)});
+function renderP2(){var B=$('p2q');B.innerHTML='';var sk=scoreKeeper(P2.length,$('p2s'));P2.forEach(function(q,i){renderQ(B,q,'('+(i+1)+')',true,sk)})}
+function passageBlock(container,title,kind,body,ja,qs){
+  var c=el('div','card');
+  if(kind)c.append(el('div','mut',kind));
+  c.append(el('h3',null,title));
+  c.append(el('div','pass',body));
+  var trb=el('button','btn','和訳を見る'),tr=el('div','tr',ja);tr.hidden=true;
+  trb.addEventListener('click',function(){tr.hidden=!tr.hidden;trb.textContent=tr.hidden?'和訳を見る':'和訳をかくす'});
+  var qb=el('div');var sc=el('div','score');var sk=scoreKeeper(qs.length,sc);
+  qs.forEach(function(q,i){renderQ(qb,q,'No.'+(i+1),false,sk)});
+  c.append(qb,sc,trb,tr);container.append(c);
+}
+function renderP3(){var B=$('p3q');B.innerHTML='';P3.forEach(function(p,i){passageBlock(B,'['+String.fromCharCode(65+i)+'] '+p[0],null,p[1],p[2],p[3])})}
+function renderP4(){var B=$('p4q');B.innerHTML='';P4.forEach(function(p){passageBlock(B,p[1],p[0],p[2],p[3],p[4])})}
+var tabs=document.querySelectorAll('.tabs button'),rendered={};
+var R={p1:renderP1,p2:renderP2,p3:renderP3,p4:renderP4};
+tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  ['how','p1','p2','p3','p4'].forEach(function(v){$('v-'+v).hidden=v!==b.dataset.v});
+  if(R[b.dataset.v]&&!rendered[b.dataset.v]){R[b.dataset.v]();rendered[b.dataset.v]=1}
+  window.scrollTo(0,0);
+})});
+})();
+</script>
+</body>
+</html>

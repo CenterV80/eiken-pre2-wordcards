@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="準2級熟語">
+<meta name="theme-color" content="#0f6b5c">
+<title>準2級 熟語カード</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2330;--mut:#667180;--line:#d7dde4;--ac:#0f6b5c;--aci:#fff;--soft:#e3f2ee;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323d;--ac:#45d1b2;--aci:#0b1210;--soft:#163a34}}
+[hidden]{display:none!important}
+.lnk{display:inline-block;font-size:.85rem;font-weight:700;color:var(--ac);text-decoration:none;margin:0 0 8px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 14px)}
+header{display:flex;gap:8px;align-items:center}
+h1{font-size:1.05rem;margin:0;flex:1;white-space:nowrap}
+select,input,button{font:inherit;color:var(--ink)}
+select,input[type=search]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font-size:.88rem;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--aci)}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.opt{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--mut);white-space:nowrap}
+.opt input{width:18px;height:18px;accent-color:var(--ac)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.meta{font-size:.8rem;color:var(--mut);margin-top:6px;display:flex;justify-content:space-between}
+#cardView{flex:1;display:flex;flex-direction:column;margin-top:12px}
+.card{flex:1;min-height:260px;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;cursor:pointer;user-select:none;touch-action:pan-y;transition:transform .15s}
+.w{font-size:clamp(2rem,9vw,2.8rem);font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.m{margin-top:18px;font-size:1.2rem;min-height:1.6em;overflow-wrap:anywhere}
+.m.h{color:transparent;background:var(--bg);border-radius:8px;min-width:60%}
+.hint{font-size:.78rem;color:var(--mut);margin-top:14px}
+.tag{font-size:.75rem;color:var(--mut);margin-bottom:10px}
+.done-mark{color:var(--ac);font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btns button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;font-weight:700;font-size:1rem}
+.btns .ok{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+#listView{margin-top:12px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:10px}
+.it{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it b{flex:0 0 42%;overflow-wrap:anywhere}
+.it span{flex:1;font-size:.9rem;overflow-wrap:anywhere}
+.it.k b,.it.k span{color:var(--mut);text-decoration:line-through}
+.ck{flex:0 0 30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:none;color:var(--aci);font-weight:700}
+.it.k .ck{background:var(--ac);border-color:var(--ac)}
+.more{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:700}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="lnk" href="../">← 準2級 学習アプリ トップ</a>
+  <header>
+    <h1>準2級 熟語</h1>
+    <div class="seg" role="group" aria-label="表示">
+      <button id="mCard" aria-pressed="true">カード</button>
+      <button id="mList" aria-pressed="false">一覧</button>
+    </div>
+  </header>
+  <div class="row">
+    <select id="cat" aria-label="分野"></select>
+  </div>
+  <div class="row">
+    <label class="opt"><input type="checkbox" id="todo">未習得のみ</label>
+    <label class="opt"><input type="checkbox" id="shuf">シャッフル</label>
+    <label class="opt"><input type="checkbox" id="rev">日→英</label>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="meta"><span id="pos"></span><span id="stat"></span></div>
+
+  <section id="cardView">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="タップで答えを表示">
+      <div class="tag" id="tag"></div>
+      <div class="w" id="cw"></div>
+      <div class="m h" id="cm"></div>
+      <div class="hint" id="hint">タップで答え・左右スワイプで移動</div>
+    </div>
+    <div class="btns">
+      <button id="again">まだ</button>
+      <button id="ok" class="ok">覚えた</button>
+    </div>
+  </section>
+
+  <section id="listView" hidden>
+    <input type="search" id="q" placeholder="熟語・意味で検索" aria-label="検索">
+    <div class="list" id="list"></div>
+    <button class="more" id="more" hidden></button>
+  </section>
+</div>
+<script id="d" type="text/plain">#動詞+前置詞・副詞(句動詞)
+ask for ~|~を求める
+believe in ~|~の存在を信じる、~を信頼する
+break down|故障する
+bring up ~|~を育てる、(話題)を持ち出す
+call back|折り返し電話する
+call off ~|~を中止する
+calm down|落ち着く
+care for ~|~の世話をする
+carry out ~|~を実行する
+catch up with ~|~に追いつく
+check in|チェックインする
+check out ~|~を調べる、(ホテルを)チェックアウトする
+cheer up ~|~を元気づける
+come across ~|~に偶然出会う
+come back|戻る
+come true|実現する
+come up with ~|~を思いつく
+cut down on ~|~を減らす
+deal with ~|~を扱う、~に対処する
+depend on ~|~に頼る、~次第である
+do without ~|~なしで済ます
+drop by ~|~に立ち寄る
+eat out|外食する
+fall down|転ぶ
+fill in ~|~に記入する
+fill out ~|(用紙)に記入する
+find out ~|~を見つけ出す、~とわかる
+get along with ~|~と仲良くやっていく
+get back|戻る
+get in touch with ~|~と連絡をとる
+get off ~|(乗り物)を降りる
+get on ~|(乗り物)に乗る
+get over ~|~を乗り越える、(病気)から回復する
+get rid of ~|~を取り除く
+get up|起きる
+give up ~|~をあきらめる、~をやめる
+go on ~ing|~し続ける
+go out|外出する
+go through ~|~を経験する
+grow up|成長する
+hand in ~|~を提出する
+hang up|電話を切る
+hear from ~|~から連絡がある
+help ~ with …|~の…を手伝う
+hold on|(電話を切らずに)待つ
+hurry up|急ぐ
+keep up with ~|~に遅れずについていく
+leave ~ behind|~を置き忘れる
+look after ~|~の世話をする
+look for ~|~を探す
+look forward to ~ing|~を楽しみに待つ
+look into ~|~を調べる
+look up ~|(辞書などで)~を調べる
+look up to ~|~を尊敬する
+make up for ~|~を埋め合わせる
+make up one's mind|決心する
+pass by ~|~のそばを通り過ぎる
+pay for ~|~の代金を払う
+pick up ~|~を拾う、~を車で迎えに行く
+point out ~|~を指摘する
+put off ~|~を延期する
+put on ~|~を身につける
+put up with ~|~を我慢する
+run away|逃げる
+run out of ~|~を使い果たす
+see ~ off|~を見送る
+set up ~|~を設立する、~を準備する
+show up|現れる
+slow down|速度を落とす
+stand for ~|~を表す
+stay up late|夜ふかしする
+take after ~|~に似ている(親など)
+take care of ~|~の世話をする
+take off ~|~を脱ぐ、(飛行機が)離陸する
+take part in ~|~に参加する
+take place|行われる、起こる
+talk to ~|~と話す
+think of ~|~のことを考える、~を思いつく
+throw away ~|~を捨てる
+try on ~|~を試着する
+turn down ~|~を断る、(音量)を下げる
+turn off ~|~を消す
+turn on ~|~をつける
+turn out to be ~|~だとわかる
+wait for ~|~を待つ
+wake up|目を覚ます
+work on ~|~に取り組む
+worry about ~|~を心配する
+#be+形容詞+前置詞
+be able to ~|~することができる
+be about to ~|まさに~しようとしている
+be absent from ~|~を欠席している
+be afraid of ~|~を怖がる
+be anxious about ~|~を心配している
+be aware of ~|~に気づいている
+be busy with ~|~で忙しい
+be different from ~|~と異なる
+be eager to ~|しきりに~したがっている
+be familiar with ~|~をよく知っている
+be famous for ~|~で有名である
+be filled with ~|~でいっぱいである
+be fond of ~|~が好きである
+be full of ~|~でいっぱいである
+be good at ~|~が得意である
+be interested in ~|~に興味がある
+be known for ~|~で知られている
+be likely to ~|~しそうである
+be made from ~|~から作られている(原料)
+be made of ~|~でできている(材料)
+be proud of ~|~を誇りに思う
+be ready for ~|~の準備ができている
+be responsible for ~|~に責任がある
+be satisfied with ~|~に満足している
+be short of ~|~が不足している
+be similar to ~|~に似ている
+be sure to ~|きっと~する
+be tired of ~|~にうんざりしている
+be used to ~ing|~することに慣れている
+be willing to ~|~するのをいとわない
+be worried about ~|~を心配している
+#時・頻度を表す表現
+after a while|しばらくして
+all day long|一日中
+all of a sudden|突然
+as soon as ~|~するとすぐに
+at first|最初は
+at last|ついに
+at once|すぐに
+at the moment|今のところ、ちょうど今
+at the same time|同時に
+before long|まもなく
+by the time ~|~するまでに
+for a long time|長い間
+for a while|しばらくの間
+for the first time|初めて
+from now on|これからは
+in the end|最後には、結局
+in the future|将来
+in time|間に合って
+on time|時間どおりに
+once a week|週に1回
+right away|すぐに
+so far|今までのところ
+sooner or later|遅かれ早かれ
+the other day|先日
+these days|最近
+until now|今まで
+#前置詞で始まる表現
+according to ~|~によれば
+ahead of ~|~の前に、~より先に
+along with ~|~と一緒に
+as a result|その結果
+at least|少なくとも
+at most|多くても
+because of ~|~のために(理由)
+by mistake|間違って
+by the way|ところで
+for example|例えば
+for free|無料で
+in addition|さらに、加えて
+in advance|前もって
+in fact|実は
+in front of ~|~の前に
+in general|一般に
+in order to ~|~するために
+in public|人前で
+in spite of ~|~にもかかわらず
+instead of ~|~の代わりに
+on purpose|わざと
+on the other hand|他方では
+on the way to ~|~へ行く途中で
+out of order|故障して
+#数量・程度・その他
+such as ~|例えば~のような
+thanks to ~|~のおかげで
+a couple of ~|2、3の~
+a few ~|少しの~(数えられる)
+a little ~|少しの~(数えられない)
+a lot of ~|たくさんの~
+a number of ~|いくつかの~、多くの~
+a piece of ~|1つの~、1枚の~
+all over the world|世界中で
+as ~ as possible|できるだけ~
+both A and B|AとBの両方
+each other|お互い
+either A or B|AかBのどちらか
+more and more|ますます多くの
+more than ~|~より多く
+neither A nor B|AもBも~ない
+no longer|もはや~ない
+not only A but also B|AだけでなくBも
+one after another|次々に
+plenty of ~|たくさんの~
+so that ~ can …|~が…できるように
+used to ~|以前はよく~した
+would like to ~|~したい(ていねい)
+had better ~|~したほうがよい(しないと困る。目上の人には使わない)
+have to ~|~しなければならない
+how about ~ing?|~するのはどうですか
+make friends with ~|~と友達になる
+make a mistake|間違える
+make sure ~|~を確かめる
+take a break|休憩する
+take a look at ~|~を見る
+have a good time|楽しく過ごす
+do one's best|全力を尽くす
+spend 時間 ~ing|~して(時間)を過ごす
+It takes 時間 to ~|~するのに(時間)がかかる</script>
+<script>
+(function(){
+var W=[],C=[],cur='';
+document.getElementById('d').textContent.split('\n').forEach(function(l){
+  if(!l)return;
+  if(l[0]==='#'){cur=l.slice(1);C.push(cur);return;}
+  var i=l.indexOf('|');W.push({w:l.slice(0,i),m:l.slice(i+1),c:cur});
+});
+var K='pre2idioms',kn={};
+try{kn=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(kn))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+var cat=$('cat'),todo=$('todo'),shuf=$('shuf'),rev=$('rev'),q=$('q');
+var o=document.createElement('option');o.value='';o.textContent='すべて（'+W.length+'語）';cat.append(o);
+C.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c+'（'+W.filter(function(w){return w.c===c}).length+'語）';cat.append(o)});
+var mode='card',deck=[],p=0,shown=false,lim=150;
+try{var s=JSON.parse(localStorage.getItem('pre2idui')||'{}');if(s.cat!=null)cat.value=s.cat;todo.checked=!!s.todo;shuf.checked=!!s.shuf;rev.checked=!!s.rev}catch(e){}
+function saveUi(){try{localStorage.setItem('pre2idui',JSON.stringify({cat:cat.value,todo:todo.checked,shuf:shuf.checked,rev:rev.checked}))}catch(e){}}
+function scope(){return W.filter(function(w){return !cat.value||w.c===cat.value})}
+function stats(){
+  var s=scope(),d=s.filter(function(w){return kn[w.w]}).length;
+  $('stat').textContent='覚えた '+d+' / '+s.length;
+  $('prog').style.width=(s.length?d/s.length*100:0)+'%';
+}
+function build(){
+  deck=scope().filter(function(w){return !todo.checked||!kn[w.w]});
+  if(shuf.checked)for(var i=deck.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=deck[i];deck[i]=deck[j];deck[j]=t}
+  p=0;show();
+}
+function show(){
+  shown=false;stats();
+  if(!deck.length){$('cw').textContent=todo.checked?'全部覚えました！':'単語がありません';$('cm').textContent='';$('tag').textContent='';$('pos').textContent='';return}
+  var w=deck[p];
+  $('cw').textContent=rev.checked?w.m:w.w;
+  $('cm').textContent=rev.checked?w.w:w.m;
+  $('cm').className='m h';
+  $('tag').textContent=w.c;
+  if(kn[w.w]){var s=document.createElement('span');s.className='done-mark';s.textContent=' ・覚えた';$('tag').append(s)}
+  $('pos').textContent=(p+1)+' / '+deck.length;
+}
+function flip(){if(!deck.length)return;shown=!shown;$('cm').className=shown?'m':'m h'}
+function next(d){if(!deck.length)return;p=(p+d+deck.length)%deck.length;show()}
+$('card').addEventListener('click',flip);
+$('card').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+$('ok').addEventListener('click',function(){
+  if(!deck.length)return;var w=deck[p];kn[w.w]=1;save();
+  if(todo.checked){deck.splice(p,1);if(p>=deck.length)p=0;show()}else next(1);
+});
+$('again').addEventListener('click',function(){
+  if(!deck.length)return;var w=deck[p];if(kn[w.w]){delete kn[w.w];save()}next(1);
+});
+var sx=0,sy=0;
+$('card').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('card').addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();next(dx<0?1:-1)}
+});
+document.addEventListener('keydown',function(e){if(mode!=='card'||e.target===q)return;if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1)});
+
+function list(){
+  stats();
+  var t=q.value.trim().toLowerCase();
+  var a=scope().filter(function(w){return(!todo.checked||!kn[w.w])&&(!t||w.w.toLowerCase().indexOf(t)>-1||w.m.indexOf(t)>-1)});
+  var L=$('list');L.innerHTML='';
+  $('pos').textContent=a.length+'語';
+  if(!a.length){var e=document.createElement('div');e.className='empty';e.textContent='該当なし';L.append(e)}
+  var f=document.createDocumentFragment();
+  a.slice(0,lim).forEach(function(w){
+    var r=document.createElement('div');r.className='it'+(kn[w.w]?' k':'');
+    var b=document.createElement('b');b.textContent=w.w;
+    var s=document.createElement('span');s.textContent=w.m;
+    var c=document.createElement('button');c.className='ck';c.textContent=kn[w.w]?'✓':'';
+    c.setAttribute('aria-label',w.w+' 覚えた');c.setAttribute('aria-pressed',kn[w.w]?'true':'false');
+    c.addEventListener('click',function(){if(kn[w.w])delete kn[w.w];else kn[w.w]=1;save();
+      r.className='it'+(kn[w.w]?' k':'');c.textContent=kn[w.w]?'✓':'';c.setAttribute('aria-pressed',kn[w.w]?'true':'false');stats()});
+    r.append(b,s,c);f.append(r);
+  });
+  L.append(f);
+  var m=$('more');m.hidden=a.length<=lim;m.textContent='さらに表示（残り'+(a.length-lim)+'語）';
+}
+$('more').addEventListener('click',function(){lim+=300;list()});
+var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){lim=150;list()},150)});
+
+function setMode(m){
+  mode=m;$('mCard').setAttribute('aria-pressed',m==='card');$('mList').setAttribute('aria-pressed',m==='list');
+  $('cardView').hidden=m!=='card';$('listView').hidden=m!=='list';
+  rev.parentNode.hidden=shuf.parentNode.hidden=m!=='card';
+  refresh();
+}
+function refresh(){saveUi();lim=150;if(mode==='card')build();else list()}
+$('mCard').addEventListener('click',function(){setMode('card')});
+$('mList').addEventListener('click',function(){setMode('list')});
+[cat,todo,shuf].forEach(function(el){el.addEventListener('change',refresh)});
+rev.addEventListener('change',function(){saveUi();show()});
+setMode('card');
+})();
+</script>
+</body>
+</html>
